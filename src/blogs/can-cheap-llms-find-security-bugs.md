@@ -17,7 +17,7 @@ with cybersecurity capabilities, there is [initiative](https://trailofbits.com/p
 project to find and fix bugs using it. However, what about the projects that didn't apply to get access or may be rejected for some reasons? Would it be enough if they
 opt for less expensive LLM to find bugs?
 
-I've been testing cheap LLM that cost less than $0.6/output to do code review for existing codebase. All models were released
+I've been testing cheap LLM which cost less than equal to $0.5/output to do code review for existing codebase. All models were released
 in 2026. This test is done to answer my question after [analyzing](../analyzing-scada-software-cve) CVE reports in an
 open-source project. What I did here is, I checked out to early commit where the security bugs existed and let the LLM review
 the codebase. I wanted to know if it could discover all the bugs in the CVE reports I analyzed before. My focus is spending
@@ -34,7 +34,25 @@ LLM provider. I'm using [Letta Code](https://github.com/letta-ai/letta-code) ver
 been using it for a while. Any coding agent CLI is fine as long as it has tools that I mentioned earlier.
 
 Another thing that I use for this test is agent skill to do code review. I have made one that I'm using for my coding agent
-that I share it here: https://codeberg.org/ky64/agent-skills/src/branch/main/code-review
-What this skill does is as guide for the LLM to review a codebase from investigating the dependency, understanding context
+which I share in repository ([link](https://codeberg.org/ky64/agent-skills/src/branch/main/code-review)).
+What this skill does is guiding the agent to review a codebase from investigating the dependency, understanding context
 between lines of code and testing its assumption. Despite agent skill is not 100% guaranteed to be followed by LLM, at least
-this helps to prevent me from writing verbose prompt over and over to get consistent output structure.
+this helps to prevent me from writing verbose prompt over and over to get consistent output structure. Later, this skill is
+used by typing `/code-review`.
+
+The project that I'm testing is FUXA, a web-based SCADA software which I have written about its security bugs [before](../analyzing-scada-software-cve).
+The security bugs existed on commit [5d8463f](https://github.com/frangoteam/FUXA/tree/5d8463f5d1cf6fac512ff3f4c6889901330c4c21)
+which was part of release v1.2.8. Let's switch to that commit first before we start:
+
+```
+> git checkout 5d8463f
+HEAD is now at 5d8463f5 Build for release
+```
+
+## Reviewing Security Bugs
+
+How do we do this test is by giving it the same prompt for every model:
+
+```
+/code-review review for security risk in @server/integrations/node-red/index.js
+```
