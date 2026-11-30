@@ -26,3 +26,15 @@ less cost as possible to see how many security bugs it could find.
 > **Notes**:
 >
 > _From now on, I will refer LLM as "model" so it is (anecdotically) easier to read it loud inside our head._
+
+## Setting Up
+
+For this test, I'm using a coding agent CLI since it offers tools to read file, run command, manage context, and connect to
+LLM provider. I'm using [Letta Code](https://github.com/letta-ai/letta-code) version 0.34.69, it's just preference and I've
+been using it for a while. Any coding agent CLI is fine as long as it has tools that I mentioned earlier.
+
+Another thing that I use for this test is agent skill to do code review. I have made one that I'm using for my coding agent
+that I share it here: https://codeberg.org/ky64/agent-skills/src/branch/main/code-review
+What this skill does is as guide for the LLM to review a codebase from investigating the dependency, understanding context
+between lines of code and testing its assumption. Despite agent skill is not 100% guaranteed to be followed by LLM, at least
+this helps to prevent me from writing verbose prompt over and over to get consistent output structure.
