@@ -15,4 +15,14 @@ being misused for malicious purpose. Meanwhile, frontier LLM [has](https://www.b
 been used to find bugs and patching it. Though only certain organisation with enough budget that could access the frontier LLM
 with cybersecurity capabilities, there is [initiative](https://trailofbits.com/patch-the-planet) to give access to open-source
 project to find and fix bugs using it. However, what about the projects that didn't apply to get access or may be rejected for some reasons? Would it be enough if they
-opt for less expensive model to find bugs?
+opt for less expensive LLM to find bugs?
+
+I've been testing cheap LLM that cost less than $0.6/output to do code review for existing codebase. All models were released
+in 2026. This test is done to answer my question after [analyzing](../analyzing-scada-software-cve) CVE reports in an
+open-source project. What I did here is, I checked out to early commit where the security bugs existed and let the LLM review
+the codebase. I wanted to know if it could discover all the bugs in the CVE reports I analyzed before. My focus is spending
+less cost as possible to see how many security bugs it could find.
+
+> **Notes**:
+>
+> _From now on, I will refer LLM as "model" so it is (anecdotically) easier to read it loud inside our head._
