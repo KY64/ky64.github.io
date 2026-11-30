@@ -15,29 +15,9 @@ issue related to `letta --import`.
 
 There is one more, it says.
 
-Before discussing the issue, let's understand what `letta --import` is. I've briefly explained how Letta
-import works on previous [post](../first-exploit-poc#going-red). I'll copy paste here for convenient and
-we can focus on what is the issue.
-
-## Letta 'Import' Feature
-
-Letta Code has a feature to import an agent. It is by importing **.af** file or so called [Agent File](https://docs.letta.com/guides/core-concepts/agent-file).
-_"It provides a portable way to share agents with persistent memory and behavior across different environments."_
-according to their docs. There are two ways to import an agent, from a file or Letta registry. User only need
-to run
-
-```
-# import from local file
-letta --import <filepath>
-
-# import from Letta registry
-letta --import <@author/name>
-```
-
-then it will import the agent memory, skills, and personality to be available in the user machine. Let's
-focus on the skills part. The agent file include `skills` section to tell what skills the agent have.
-There are 2 ways to import skill, from filepath and from GitHub repository. I'm focusing the example for
-importing skill from filepath. It looks like this
+Before discussing the issue, a quick recap. The full walkthrough of `letta --import` is in the
+[previous post](../first-exploit-poc#going-red). Here we only need one part: an agent file can list skills, and a skill
+can be loaded from a local file. Each skill entry looks like this:
 
 ```json
 {
