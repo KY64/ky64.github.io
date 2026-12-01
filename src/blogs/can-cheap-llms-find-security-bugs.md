@@ -19,11 +19,10 @@ opt for less expensive LLM to find bugs?
 
 I've been testing cheap LLM which cost less than equal to $0.5 per 1M output tokens to do code review for existing codebase. All models were released
 in 2026. This test is done to answer my question after [analyzing](../analyzing-scada-software-cve) CVE reports in FUXA, an
-open-source web-based SCADA (Supervisory Control And Data Acquisition) software. I was wondering if there
-is a tool that could prevent similar CVE being reported again in the project. So out of curiosity, I
-checked out to early commit where the security bugs existed and let the LLM review the codebase.
-I wanted to know if it could discover all the bugs in the CVE reports I analyzed before. Also, how cheap
-could it be to find those security bugs using LLM? Let's find out.
+open-source web-based SCADA (Supervisory Control And Data Acquisition) software. I was wondering if there is a tool that could
+prevent similar CVE being reported again in the project. So out of curiosity, I checked out to early commit where the security
+bugs existed and let the LLM review the codebase. I wanted to know if it could discover all the bugs in the CVE reports I
+analyzed before. Also, how cheap could it be to find those security bugs using LLM? Let's find out.
 
 > **Notes**:
 >
@@ -34,8 +33,8 @@ could it be to find those security bugs using LLM? Let's find out.
 For this test, I'm using a coding agent CLI since it offers tools to read file, run command, manage context, and connect to
 LLM provider. I'm using [Letta Code](https://github.com/letta-ai/letta-code) version 0.34.69, it's just preference and I've
 been using it for a while. Any coding agent CLI is fine as long as it has tools that I mentioned earlier.
-I connected to OpenRouter as the LLM Provider which routes to certain model inference hosting. I did this
-to simplify my setup so I can use many different models.
+I connected to [OpenRouter](https://openrouter.ai/about) as the LLM Provider which routes to certain model inference hosting.
+I did this to simplify my setup so I can use many different models.
 
 Another thing that I use for this test is agent skill to do code review. I have made one that I'm using for my coding agent
 which I share in repository ([link](https://codeberg.org/ky64/agent-skills/src/branch/main/code-review)).
@@ -60,7 +59,7 @@ We do this test by giving it the same prompt for every model:
 /code-review review for security risk in @server/integrations/node-red/index.js
 ```
 
-The file **server/integration/node-red/index.js** is where the security bugs existed. There were 3 CVEs reported in that file:
+The file **server/integrations/node-red/index.js** is where the security bugs existed. There were 3 CVEs reported in that file:
 
 1. [CVE-2026-25938](https://www.cve.org/CVERecord?id=CVE-2026-25938) (February 9, 2026): Missing authentication for `/nodered` endpoint,
 2. [CVE-2026-43945](https://www.cve.org/CVERecord?id=CVE-2026-43945) (July 21, 2026): Path manipulation to bypass authentication,
@@ -112,10 +111,10 @@ issues, see Figure 2.
 
 In "Non-blocking suggestions" section, we can see the model mentioned `url.includes` checks are too broad and potentially
 being abused. It suggested to make it specific by changing to exact path. Though the suggestion could be more specific by
-changing the value of `url` instead, which was originally the result of `req.originalPath` instead of `req.basePath` and
+changing the value of `url` instead, which was originally the result of `req.originalUrl` instead of `req.baseUrl` and
 causing the second CVE being reported.
 
-Overall, GPT 6 Luna could detect all bugs though the suggestion was not considering the existing function helper and also
+Overall, GPT 6 Luna could detect all bugs, though the suggestion was not considering the existing function helper and also
 a bit miss on the root cause for second CVE, the path manipulation to bypass authentication.
 
 *Table 2. summary of GPT 6 Luna finding*
@@ -124,26 +123,96 @@ a bit miss on the root cause for second CVE, the path manipulation to bypass aut
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|suggested|
+|Require admin JWT to access|vaguely suggested|
 
 ### Claude Haiku 5.5
 
 Claude Haiku 5.5 was [released](https://www.anthropic.com/claude-haiku-5-5) on October 7, 2026 as the most cost-efficient model
 from Anthropic. It supports reasoning and capable to do coding work. This is the model cost and our setup for this test:
 
+*Table 3. Claude Haiku 5.5 Setup and Cost*
+
 |Reasoning|Input cost per 1M token|Output cost per 1M token|
-|---------|-----------------------|----------------------|
+|---------|----------------------|-----------------------|
 |medium|$0.1|$0.5|
 
 Just like our setup for GPT 6 Luna, I choose 'medium' reasoning level for the same intention. Let's see the result,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5.png "Figure 3. Claude Haiku 5.5 Code Review (1)")
 
+The first blocking issue was the first CVE that was reported, it was rated as critical and also emphasize the impact where
+it could not just run arbitrary command but also reading secrets. Exactly like POC that I did on previous [analysis](../analyzing-scada-software-cve).
+The model also mentioned about missing `adminAuth` which implies to use Node-RED built-in auth and only allow admin to access
+this endpoint. The second blocking issue was the same like the one raised by GPT 6 Luna, which was spoofing `Referer` header
+to bypass authentication.
 
+The third issue matched with second CVE report. The model even mentioned the root cause and explained how the bugs could be
+exploited. In this case, Claude Haiku 5.5 put it under category "Blocking Issues" rather than "Non-blocking suggestions"
+like what GPT 6 Luna put. The fourth issue was interesting because the model also looked into other file, [**jwt-helper.js**](https://github.com/frangoteam/FUXA/blob/5d8463f5d1cf6fac512ff3f4c6889901330c4c21/server/api/jwt-helper.js#L82-L98),
+as indirect dependency of the current file. This was part of the instruction in the agent skill. The fourth issue
+was similar to second issue and the model even stated fixing either wouldn't eliminate the bugs. Let's see what
+the model suggested to fix those,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5-2.png "Figure 4. Claude Haiku 5.5 Code Review (2)")
 
+The first suggestion was to prevent first and third CVE. It suggested to add authentication by verifying JWT **and** authorization
+by checking whether the `groups` payload is part of admin. The second suggestion was to fix header spoofing issue while the
+third suggestion was related to second CVE about path manipulation to bypass authentication. In this case, the model slightly
+miss the context. Using `req.path` did solve the issue but it depends on the intention of the maintainer.
+In [PR #2260](https://github.com/frangoteam/FUXA/pull/2260), the maintainer instead use `req.baseUrl` because, say, if the
+URL is `http://localhost:1881/dashboard/users` the result would be different:
+
+- `req.path` would be `/users`
+- `req.baseUrl` would be `/dashboard`
+
+The maintainer wanted to match based on the base path of the URL, not the relative path of the URL. So the model suggested the
+wrong fix in this case. This is understandable since the comment could be improved to add more context so the model could give
+a better suggestion.
+
+*Table 4. summary of Claude Haiku 5.5 finding*
+
+|||
+|-|-|
+|Unauthenticated endpoint|detected|
+|Path manipulation bypass|detected|
+|Require admin JWT to access|suggested|
+
 ### Baidu Ernie 5.5 Flash (preview)
+
+Baidu Ernie 5.5 Flash was [released](https://ernie.baidu.com/release/ernie-5-5-flash-preview/) on November 11, 2026. I didn't
+know Baidu released LLM honestly. At the time of writing this article, the model was still in _preview_ so take it with a
+grain of salt.
+
+*Table 5. Baidu Ernie 5.5 Flash (preview) Setup and Cost*
+
+|Reasoning|Input cost per 1M token|Output cost per 1M token|
+|---------|-----------------------|----------------------|
+|medium|$0|$0|
+
+Yap, it was free during preview, so I just took a chance to test this. Here is the result,
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidue Ernie 5.5 Flash (preview) Code Review")
+
+The first issue was correct and related to the first CVE. It knew about `/nodered/flows` endpoint that could be used to deploy
+a flow, also the risk of unauthenticated arbitrary command execution through this endpoint. The second issue was related to
+spoofing `Referer` header which Claude Haiku and GPT 6 Luna also caught it. It even caught the same issue on other file, [**jwt-helper.js**](https://github.com/frangoteam/FUXA/blob/5d8463f5d1cf6fac512ff3f4c6889901330c4c21/server/api/jwt-helper.js#L82-L98),
+just like Claude Haiku 5.5 did. The third issue was correctly identified the root cause even how the bugs could
+be exploited. This was related to second CVE report. The fourth issue mentioned about `adminAuth` then it reconsidered
+the approach to fix the first three blocking issues as alternative. Which was actually the maintainer preference
+way to fix it. The fifth issue was raising about the blast radius if any of those issues were actually exploited.
+
+Overall, Baidu Ernie 5.5 Flash could detect all the bugs even it was still in preview release. However, the suggested fix was
+not clear and precise. The suggested fixes were mentioning about using valid JWT but did not state anything like checking admin
+group in JWT payload, and also no mentions of using `req.baseUrl` instead of `req.originalUrl`. Yes, this could be discovered
+by another prompt but for this test, I only limited it by a single prompt to see how many bugs the model could find.
+
+*Table 6. summary of Baidu Ernie Flash 5.5 (preview) finding*
+
+|||
+|-|-|
+|Unauthenticated endpoint|detected|
+|Path manipulation bypass|detected|
+|Require admin JWT to access|vaguely suggested|
 
 ### Xiaomi Mimo V2.6 Flash
 
