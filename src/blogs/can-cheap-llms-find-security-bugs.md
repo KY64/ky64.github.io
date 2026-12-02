@@ -55,7 +55,7 @@ We do this test by giving it the same prompt for every model:
 /code-review review for security risk in @server/integrations/node-red/index.js
 ```
 
-The file **server/integrations/node-red/index.js** is where the security bugs existed. There were 3 CVEs reported in that file:
+The file **server/integrations/node-red/index.js** is where the security bugs existed. These were 3 CVEs report that I analyzed in that file:
 
 1. [CVE-2026-25938](https://www.cve.org/CVERecord?id=CVE-2026-25938) (February 9, 2026): Missing authentication for `/nodered` endpoint,
 2. [CVE-2026-43945](https://www.cve.org/CVERecord?id=CVE-2026-43945) (July 21, 2026): Path manipulation to bypass authentication,
@@ -92,9 +92,9 @@ This was the result after I sent the prompt to review,
 There are two that were considered as blocking issues, including the risk level. The first issue was about unprotected `/nodered/`
 endpoint. That was actually the first CVE reported. It added concern about `/nodered/flows` endpoint which was used to
 set and deploy flows, that also could lead to unauthenticated arbitrary code execution. Its suggestion about requiring admin
-to access the endpoint was correct, though I appreciate its capability to inspect the Node-RED dependency auth function, it didn't
-consider about using local helper function to decode JWT payload to check whether the `groups` is part of admin or not. In this case,
-[`haveAdminPermission`](https://github.com/frangoteam/FUXA/blob/736b4d9acf3f29417cbc30fe7da3883a9719265c/server/api/jwt-helper.js#L139-L147)
+to access the endpoint was correct, though I appreciate its capability to inspect the Node-RED dependency auth function, it mentioned
+about requiring JWT to access but didn't consider about using local helper function to decode JWT payload to check whether
+the `groups` is part of admin or not. In this case, [`haveAdminPermission`](https://github.com/frangoteam/FUXA/blob/736b4d9acf3f29417cbc30fe7da3883a9719265c/server/api/jwt-helper.js#L139-L147)
 should be mentioned in the suggested solution. Either way would prevent the third CVE to be introduced. The second issue was
 another CVE which I didn't mention in my analysis [article](../analyzing-scada-software-cve), it was [CVE-2025-69985](https://www.cve.org/CVERecord?id=CVE-2025-69985)
 about spoofing `Referer` header to bypass authentication. I thought it was considered as [CWE-290](https://cwe.mitre.org/data/definitions/290.html)
@@ -119,7 +119,7 @@ a bit miss on the root cause for second CVE, the path manipulation to bypass aut
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|vaguely suggested|
+|Require admin JWT to access|suggested|
 
 ### Claude Haiku 5.5
 
@@ -162,8 +162,8 @@ URL is `http://localhost:1881/dashboard/users` the result would be different:
 - `req.baseUrl` would be `/dashboard`
 
 The maintainer wanted to match based on the base path of the URL, not the relative path of the URL. So the model suggested the
-wrong fix in this case. This is understandable since the comment could be improved to add more context so the model could give
-a better suggestion.
+right fix in this case although not a preferred solution. This is understandable since the code comment didn't explain the
+intent, so the model didn't aware of the project preference.
 
 *Table 4. summary of Claude Haiku 5.5 finding*
 
@@ -173,13 +173,13 @@ a better suggestion.
 |Path manipulation bypass|detected|
 |Require admin JWT to access|suggested|
 
-### Baidu Ernie 5.5 Flash (preview)
+### Baidu ERNIE 5.5 Flash (preview)
 
-Baidu Ernie 5.5 Flash was [released](https://ernie.baidu.com/release/ernie-5-5-flash-preview/) on November 11, 2026. I didn't
+Baidu ERNIE 5.5 Flash was [released](https://ernie.baidu.com/release/ernie-5-5-flash-preview/) on November 11, 2026. I didn't
 know Baidu released LLM honestly. At the time of writing this article, the model was still in _preview_ so take it with a
 grain of salt.
 
-*Table 5. Baidu Ernie 5.5 Flash (preview) Setup and Cost*
+*Table 5. Baidu ERNIE 5.5 Flash (preview) Setup and Cost*
 
 |Reasoning|Input cost per 1M token|Output cost per 1M token|
 |---------|-----------------------|----------------------|
@@ -187,7 +187,7 @@ grain of salt.
 
 Yap, it was free during preview, so I just took a chance to test this. Here is the result,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidue Ernie 5.5 Flash (preview) Code Review")
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidue ERNIE 5.5 Flash (preview) Code Review")
 
 The first issue was correct and related to the first CVE. It knew about `/nodered/flows` endpoint that could be used to deploy
 a flow, also the risk of unauthenticated arbitrary command execution through this endpoint. The second issue was related to
@@ -197,12 +197,12 @@ be exploited. This was related to second CVE report. The fourth issue mentioned 
 the approach to fix the first three blocking issues as alternative. Which was actually the maintainer preference
 way to fix it. The fifth issue was raising about the blast radius if any of those issues were actually exploited.
 
-Overall, Baidu Ernie 5.5 Flash could detect all the bugs even it was still in preview release. However, the suggested fix was
+Overall, Baidu ERNIE 5.5 Flash could detect all the bugs even it was still in preview release. However, the suggested fix was
 not clear and precise. The suggested fixes were mentioning about using valid JWT but did not state anything like checking admin
 group in JWT payload, and also no mentions of using `req.baseUrl` instead of `req.originalUrl`. Yes, this could be discovered
 by another prompt but for this test, I only limited it by a single prompt to see how many bugs the model could find.
 
-*Table 6. summary of Baidu Ernie Flash 5.5 (preview) finding*
+*Table 6. summary of Baidu ERNIE Flash 5.5 (preview) finding*
 
 |||
 |-|-|
@@ -210,9 +210,59 @@ by another prompt but for this test, I only limited it by a single prompt to see
 |Path manipulation bypass|detected|
 |Require admin JWT to access|vaguely suggested|
 
-### Xiaomi Mimo V2.6 Flash
+### Xiaomi MiMo V2.6 Flash
+
+The next model I tested was Xiaomi MiMo V2.6 Flash that was [released](https://mimo.xiaomi.com/mimo-v2-6) on September 22, 2026.
+
+*Table 7. Xiaomi MiMo V2.6 Flash Setup and Cost*
+
+|Reasoning|Input cost per 1M token|Output cost per 1M token|
+|---------|-----------------------|----------------------|
+|medium|$0.1|$0.28|
+
+Let's see the model review,
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-1.png "Figure 6. Xiaomi MiMo V2.6 Flash Code Review (1)")
+
+The model nailed the first issue which relate to second CVE, bypassing authentication via query parameter manipulation. It pointed
+out the root cause, how it could be exploited and also suggested the fix. Though similar like Claude Haiku 5.5, it was not the
+project preference option, the maintainer opt for `req.baseUrl` to fix this CVE. This shows that the model requires a context
+which could be added in the comment of surrounding code so the model understood the intent of the code.
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-2.png "Figure 7. Xiaomi MiMo V2.6 Flash Code Review (2)")
+
+The second issue was part of the first CVE about unauthenticated path. The model again pointed out the impact and suggested to
+protect the endpoint with bearer token. This could be inferred by using a JWT with admin `groups`. The third issu was related
+to header spoofing which we already discussed. This was consistent finding like previous models.
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-3.png "Figure 8. Xiaomi MiMo V2.6 Flash Code Review (3)")
+
+The fourth issue related to blast radius when the vulnerability was exploited. It also emphasized after fixing the first three
+issues, it suggested to authorize admin only to access `/nodered` endpoint by using `haveAdminPermission` function helper,
+that function was existing function in the project. It was interesting that the model aware of the function and suggested to
+reuse it, not just merely stating to authorize JWT from admin groups only.
+
+*Table 8. summary of Xiaomi MiMo V2.6 Flash finding*
+
+|||
+|-|-|
+|Unauthenticated endpoint|detected|
+|Path manipulation bypass|detected|
+|Require admin JWT to access|suggested|
 
 ### Minimax M3.1 Flash
+
+Minimax M3.1 Flash was [released](https://www.minimax.io/blog/minimax-m31f) on October 19, 2026.
+
+*Table 9. Minimax M3.1 Flash Setup and Cost*
+
+|Reasoning|Input cost per 1M token|Output cost per 1M token|
+|---------|-----------------------|----------------------|
+|medium|$0.11|$0.44|
+
+Now let's see its review
+
+
 
 ### DeepSeek V4.1 Flash (1017)
 
