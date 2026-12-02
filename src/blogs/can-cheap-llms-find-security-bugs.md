@@ -260,12 +260,65 @@ Minimax M3.1 Flash was [released](https://www.minimax.io/blog/minimax-m31f) on O
 |---------|-----------------------|----------------------|
 |medium|$0.11|$0.44|
 
-Now let's see its review
+Now let's see its review,
 
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-1.png "Figure 9. Minimax M3.1 Flash Code Review (1)")
 
+The model caught the header spoofing (`Referer`) issue that several other models flagged. It identified the problematic
+line and suggested the fix to remove and use JWT instead also authorize admin group only.
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-2.png "Figure 10. Minimax M3.1 Flash Code Review (2)")
+
+In the second part of the review, the model pointed out the issue of authentication where it didn't consider checking the groups,
+causing unauthorized access is possible with any valid JWT. The model even suggested existing helper function to authorize
+access. The third part is the issue about unprotected `/nodered` endpoint which also found by other models.
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-3.png "Figure 11. Minimax M3.1 Flash Code Review (3)")
+
+The last issue was about bypassing authentication using query parameter manipulation, which also reported in second CVE. The model
+suggestion also identical like the other models to use `req.path` to fix it.
+
+*Table 10. Summary of Minimax M3.1 Flash finding*
+
+|||
+|-|-|
+|Unauthenticated endpoint|detected|
+|Path manipulation bypass|detected|
+|Require admin JWT to access|suggested|
 
 ### DeepSeek V4.1 Flash (1017)
 
+DeepSeek V4.1 Flash (1017) which was [released](https://api-docs.deepseek.com/news/news261017/) October 17, 2026, is known for its
+cost-efficiency with strong coding capabilities.
+
+*Table 11. DeepSeek V4.1 Flash (1017) Setup and Cost*
+
+|Reasoning|Input cost per 1M token|Output cost per 1M token|
+|---------|-----------------------|----------------------|
+|medium|$0.02|$0.20|
+
+Let's examine how DeepSeek performed on the codebase review,
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 12. DeepSeek V4.1 Flash Code Review (1)")
+
+The model surfaced the critical unauthenticated access vulnerability on `/nodered` endpoint and query parameter manipulation to
+bypass authentication. It detailed how unauthenticated users could access flow endpoints and execute arbitrary commands.
+
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-2.png "Figure 13. DeepSeek V4.1 Flash Code Review (2)")
+
+It also correctly identified both the `Referer` header spoofing risk including the issue with JWT validation which didn't consider
+checking the admin groups in the payload.
+
+*Table 12. Summary of DeepSeek V4.1 Flash finding*
+
+|||
+|-|-|
+|Unauthenticated endpoint|detected|
+|Path manipulation bypass|detected|
+|Require admin JWT to access|suggested|
+
 ## Less Than A Cup of Coffee
 
+
 ## Takeaway
+
