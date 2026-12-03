@@ -85,7 +85,7 @@ to do code review.
 
 This was the result after I sent the prompt to review,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-1.png "Figure 1. GPT 6 Luna Code Review (1)")
+![Screenshot of GPT 6 Luna code review output listing two blocking issues: unauthenticated /nodered endpoint including /nodered/flows, and Referer header spoofing to bypass authentication](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-1.png "Figure 1. GPT 6 Luna Code Review (1)")
 
 There are two that were considered as blocking issues, including their risk levels. The first issue was about unprotected `/nodered/`
 endpoint. That was actually the first CVE reported. It also raised concerns about `/nodered/flows` endpoint which is used to
@@ -101,7 +101,7 @@ in the first CVE, my bad I missed that.
 
 What about the second CVE? The one about path manipulation to bypass authentication? See Figure 2.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-2.png "Figure 2. GPT 6 Luna Code Review (2)")
+![Screenshot of GPT 6 Luna non-blocking suggestions, including that url.includes checks are too broad and suggesting exact path matching instead](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-2.png "Figure 2. GPT 6 Luna Code Review (2)")
 
 In "Non-blocking suggestions" section, we can see that the model mentioned `url.includes` checks as too broad and potentially
 being abused. It suggested to make it specific by changing to exact path. Though the suggestion could be more specific by
@@ -130,7 +130,7 @@ from Anthropic. It supports reasoning and can perform coding work. This is the m
 
 Just like our setup for GPT 6 Luna, I choose 'medium' reasoning level for the same intention. Let's see the result,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5.png "Figure 3. Claude Haiku 5.5 Code Review (1)")
+![Screenshot of Claude Haiku 5.5 blocking issues: critical unauthenticated /nodered endpoint mentioning missing adminAuth, Referer header spoofing, path manipulation root cause, and a related issue in jwt-helper.js](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5.png "Figure 3. Claude Haiku 5.5 Code Review (1)")
 
 The first blocking issue was the first CVE that was reported, it was rated as critical and also emphasize the impact where
 it could not just run arbitrary command but also reading secrets. Exactly like POC that I did on previous [analysis](../analyzing-scada-software-cve).
@@ -145,7 +145,7 @@ as indirect dependency of the current file. This was part of the instruction in 
 was similar to second issue and the model even stated fixing either wouldn't eliminate the bugs. Let's see what
 the model suggested to fix these issues,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5-2.png "Figure 4. Claude Haiku 5.5 Code Review (2)")
+![Screenshot of Claude Haiku 5.5 suggested fixes: verify JWT and check the groups payload for admin, fix header spoofing, and use req.path to fix path manipulation](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5-2.png "Figure 4. Claude Haiku 5.5 Code Review (2)")
 
 The first suggestion was to prevent first and third CVEs. It suggested to add authentication by verifying JWT **and** authorization
 by checking whether the `groups` payload is part of admin. The second suggestion was to fix header spoofing issue while the
@@ -183,7 +183,7 @@ grain of salt.
 
 Yap, it was free during the preview release, so I just took a chance to test this. Here is the result,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidu ERNIE 5.5 Flash (preview) Code Review")
+![Screenshot of Baidu ERNIE 5.5 Flash review listing five issues: unauthenticated flows endpoint, Referer spoofing also in jwt-helper.js, path manipulation root cause, adminAuth as alternative fix, and blast radius](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidu ERNIE 5.5 Flash (preview) Code Review")
 
 The first issue was correctly identified and related to the first CVE. It knew that `/nodered/flows` endpoint could be used to deploy
 a flow, also the risk of unauthenticated arbitrary command execution. The second issue was related to
@@ -219,20 +219,20 @@ The next model I tested was Xiaomi MiMo V2.6 Flash, that was [released](https://
 
 Let's look at the model's review,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-1.png "Figure 6. Xiaomi MiMo V2.6 Flash Code Review (1)")
+![Screenshot of Xiaomi MiMo V2.6 Flash review's first issue: authentication bypass via query parameter manipulation, with root cause and suggested fix](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-1.png "Figure 6. Xiaomi MiMo V2.6 Flash Code Review (1)")
 
 The model identified the first issue which relate to second CVE, bypassing authentication via query parameter manipulation. It pointed
 out the root cause, how it could be exploited and also suggested the fix. Though similar like Claude Haiku 5.5, it was not the
 maintainer's preferred option, the maintainer opt for `req.baseUrl` to fix this CVE. This suggests that the model would
 benefit from additional context, which could be added in a comment near the surrounding code to explain its intent.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-2.png "Figure 7. Xiaomi MiMo V2.6 Flash Code Review (2)")
+![Screenshot of Xiaomi MiMo V2.6 Flash review showing the unauthenticated path issue with a bearer token suggestion and the header spoofing issue](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-2.png "Figure 7. Xiaomi MiMo V2.6 Flash Code Review (2)")
 
 The second issue was part of the first CVE about unauthenticated path. The model again explained the impact and suggested to
 protect the endpoint with bearer token. The third issue was related to header spoofing which we already discussed. This was
 consistent finding like previous models.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-3.png "Figure 8. Xiaomi MiMo V2.6 Flash Code Review (3)")
+![Screenshot of Xiaomi MiMo V2.6 Flash review on blast radius and using the haveAdminPermission helper to authorize admin-only access to /nodered](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-3.png "Figure 8. Xiaomi MiMo V2.6 Flash Code Review (3)")
 
 The fourth issue related to blast radius when the vulnerability was exploited. It also emphasized after fixing the first three
 issues, it suggested to authorize admin only to access `/nodered` endpoint by using `haveAdminPermission` function helper in
@@ -258,18 +258,18 @@ Minimax M3.1 Flash was [released](https://www.minimax.io/blog/minimax-m31f) on O
 
 Now let's look at its review,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-1.png "Figure 9. Minimax M3.1 Flash Code Review (1)")
+![Screenshot of first part of Minimax M3.1 Flash review: Referer header spoofing, suggesting removing the Referer check and relying on JWT with admin group only](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-1.png "Figure 9. Minimax M3.1 Flash Code Review (1)")
 
 The model caught the header spoofing (`Referer`) issue that several other models flagged. It identified the problematic
 line and suggested removing the `Referer` check, and rely on JWT instead to authorize admin group only.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-2.png "Figure 10. Minimax M3.1 Flash Code Review (2)")
+![Screenshot of Minimax M3.1 Flash review showing unauthorized access with any valid JWT because groups are not checked, and the unprotected /nodered endpoint](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-2.png "Figure 10. Minimax M3.1 Flash Code Review (2)")
 
 In the second part of the review, the model pointed out that unauthorized access was possible with any valid JWT. The model even
 suggested using an existing helper function to authorize access. The third part was the issue about unprotected `/nodered` endpoint
 which also found by other models.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-3.png "Figure 11. Minimax M3.1 Flash Code Review (3)")
+![Screenshot of Minimax M3.1 Flash review on query parameter manipulation bypass and the suggested req.path fix](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-3.png "Figure 11. Minimax M3.1 Flash Code Review (3)")
 
 The last issue was about bypassing authentication using query parameter manipulation, which was also reported in the second CVE.
 The model suggestion also identical to the other models to use `req.path` to fix it.
@@ -297,16 +297,16 @@ in this test I used 'high' reasoning level.
 In Letta Code, the reasoning options are 'low', 'high', and 'max'. The 'medium' reasoning level maps to 'high'.
 This is consistent with DeepSeek API docs as seen on Figure 12.
 
-![](/images/can-cheap-llms-find-security-bugs/deepseek-reasoning.png "Figure 12. DeepSeek Reasoning Level")
+![Screenshot of DeepSeek reasoning level options showing low, high, and max, where medium maps to high](/images/can-cheap-llms-find-security-bugs/deepseek-reasoning.png "Figure 12. DeepSeek Reasoning Level")
 
 Let's examine how DeepSeek performed the review,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 13. DeepSeek V4.1 Flash 1017 Code Review (1)")
+![Screenshot of DeepSeek V4.1 Flash review: critical unauthenticated /nodered access and query parameter manipulation bypass](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 13. DeepSeek V4.1 Flash 1017 Code Review (1)")
 
 The model identified the critical unauthenticated access vulnerability on `/nodered` endpoint and the query parameter manipulation
 to bypass authentication. It explained how unauthenticated users could access the flow endpoints and execute arbitrary commands.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-2.png "Figure 14. DeepSeek V4.1 Flash 1017 Code Review (2)")
+![Screenshot of DeepSeek V4.1 Flash review showing Referer header spoofing and JWT validation missing the admin groups payload check](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-2.png "Figure 14. DeepSeek V4.1 Flash 1017 Code Review (2)")
 
 It also correctly identified both the `Referer` header spoofing risk including the issue with JWT validation which didn't consider
 checking the admin groups in the payload.
@@ -323,7 +323,7 @@ checking the admin groups in the payload.
 
 After testing each model, I was curious how much did the review cost for each model, we can see it on Figure 15
 
-![](/images/can-cheap-llms-find-security-bugs/token-spend.png "Figure 15. Token Cost for Reviewing Security Bugs")
+![Bar chart of token spend per model review, all under $0.1: Minimax M3.1 Flash $0.05, DeepSeek V4.1 Flash $0.03, GPT 6 Luna $0.02, Claude Haiku 5.5 $0.02, Xiaomi MiMo V2.6 Flash $0.01, Baidu ERNIE $0](/images/can-cheap-llms-find-security-bugs/token-spend.png "Figure 15. Token Cost for Reviewing Security Bugs")
 
 All models cost less than $0.1 per review, though only four of them found all three reported security bugs. All these vulnerabilities were
 already reported and the test was to measure whether the model could rediscover them. It was still impressive since
