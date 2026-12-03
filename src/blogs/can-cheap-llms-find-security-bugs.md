@@ -1,7 +1,7 @@
 ---
 layout: 'blog.njk'
 title: Can Cheap LLMs Find Security Bugs?
-description: Frontier LLMs can find vulnerabilities, but they are expensive. Can cheaper models do the job?
+description: I tested 6 cheap LLMs to find 3 CVEs in open-source SCADA app FUXA. Four caught every bug for $0.05 or less per review. See how each model performed.
 image: /images/can-cheap-llms-find-security-bugs/token-spend.png
 tags: blog
 date: 2026-12-03
