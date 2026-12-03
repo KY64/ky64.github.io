@@ -2,6 +2,7 @@
 layout: 'blog.njk'
 title: Can Cheap LLMs Find Security Bugs?
 description: Frontier LLMs can find vulnerabilities, but they are expensive. Can cheaper models do the job?
+image: /images/can-cheap-llms-find-security-bugs/token-spend.png
 tags: blog
 date: 2026-12-03
 ---
