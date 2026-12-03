@@ -45,8 +45,13 @@ export default function (eleventyConfig) {
   };
 
   md.renderer.rules.link_open = function(tokens, idx, options, env, self) {
-    tokens[idx].attrSet("target", "_blank");
-    tokens[idx].attrSet("rel", "noopener");
+    // In-page anchors (#section) stay in-tab; everything else (external
+    // links and internal page links like ../other-post) opens in a new tab.
+    const href = tokens[idx].attrGet("href") || "";
+    if (!href.startsWith("#")) {
+      tokens[idx].attrSet("target", "_blank");
+      tokens[idx].attrSet("rel", "noopener");
+    }
     return defaultRender(tokens, idx, options, env, self);
   };
 
