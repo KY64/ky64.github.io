@@ -1,73 +1,74 @@
 ---
 layout: 'blog.njk'
 title: Can Cheap LLMs Find Security Bugs?
-description: We often hear about frontier LLM find vulnerabilities which cost a lot of money, can cheaper LLM do it?
+description: Frontier LLMs can find vulnerabilities, but they are expensive. Can cheaper models do the job?
 tags: blog
 date: 2026-12-03
 ---
 
 # Can Cheap LLMs Find Security Bugs?
 
-I'd been testing cheap LLM which cost $0.5 or less per 1M output tokens to do code review for existing codebase. All models were
-released in 2026. The test was done on a single file in a project, small and focused. I cloned an open-source project,
-checked out to earlier commit then let the model discovered security bugs. This was not unknown security bugs but
+I'd been testing cheap LLMs which cost $0.5 or less per 1M output tokens to review existing codebases. All models were
+released in 2026. The test focused on a single file in a project, keeping the scope small and focused. I cloned an open-source
+project, checked out an earlier commit then asked the models to discover security bugs. These were not unknown security bugs but
 reported CVEs. Yet why do I bother to test this?
 
-I was reading Symantec Threat Hunter Team blog "Cyber Predictions for 2027". In the blog, they [highlighted](https://www.security.com/threat-intelligence/cyber-ai-predictions-2027#:~:text=AI%20agents%20will%20increasingly%20handle%20reconnaissance%2C%20exploitation%2C%20credential%20theft%20and%20lateral%20movement%2C%20working%20at%20machine%20pace.%C2%A0)
+I was reading Symantec Threat Hunter Team blog "Cyber Predictions for 2027". They [highlighted](https://www.security.com/threat-intelligence/cyber-ai-predictions-2027#:~:text=AI%20agents%20will%20increasingly%20handle%20reconnaissance%2C%20exploitation%2C%20credential%20theft%20and%20lateral%20movement%2C%20working%20at%20machine%20pace.%C2%A0)
 *"AI agents will increasingly handle reconnaissance, exploitation, credential theft and lateral movement, working at machine
-pace."*. This has started happening since [ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
-being misused for malicious purpose. Meanwhile, frontier LLMs [have](https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/)
-been used to find bugs and patch bugs. Though only certain organisation with enough budget that could access the frontier LLM
-with cybersecurity capabilities, there is [initiative](https://trailofbits.com/patch-the-planet) to give access to open-source
-project to find and fix bugs using it. However, what about the projects that didn't apply to get access or might be rejected
-for some reasons? Would it be enough if they opt for less expensive LLM to find bugs?
+pace."*. This has started happening since threat actors are misusing [ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/).
+Meanwhile, frontier LLMs [have](https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/)
+been used to find and patch bugs. Although only organisation with large budgets that could access the frontier LLM
+with cybersecurity capabilities, there is an [initiative](https://trailofbits.com/patch-the-planet) to give access to open-source
+project to use these tools for finding and fixing bugs. However, what about the projects that didn't apply for access
+or might be rejected for some reasons? Would it be enough if they choose a less expensive LLM to find bugs?
 
-The project that I tested was FUXA, an open-source web-based SCADA (Supervisory Control And Data Acquisition) software.
-This was because I was [analyzing](../analyzing-scada-software-cve) their CVE reports and found 3 CVEs that existed in a
-single file. Those CVEs were related to authentication and authorization implementation. While the model was reviewing and
-stream of text generated in my terminal, my head was stuck with a single question, _"how cheap could it be to find those
-security bugs using LLM?"_ Let's find out.
+The project that I tested was FUXA, an open-source web-based SCADA (Supervisory Control And Data Acquisition) application.
+I was [analyzing](../analyzing-scada-software-cve) its CVE reports and found 3 CVEs that existed in a single file.
+Those CVEs were related to how authentication and authorization were implemented. As the models reviewed the file and streamed
+their output in my terminal, my head was stuck with a single question, _"how cheap could it be to find those security bugs
+using LLM?"_ Let's find out.
 
 ## Setting Up
 
 The security bugs existed on commit [5d8463f](https://github.com/frangoteam/FUXA/tree/5d8463f5d1cf6fac512ff3f4c6889901330c4c21)
-which was part of release v1.2.8. For this test, I'm using a coding agent CLI since it offers tools to read file, run command,
-manage context, and connect to LLM provider. I'm using [Letta Code](https://github.com/letta-ai/letta-code) version 0.34.69,
-it's just preference and I've been using it for a while. I connected to [OpenRouter](https://openrouter.ai/about) as the LLM
-Provider which routes to certain model inference hosting. I did this to simplify my setup so I can use many different models.
+which was part of release v1.2.8. For this test, I used a coding agent CLI since it offers tools to read files, run commands,
+manage context, and connect to an LLM provider. I used [Letta Code](https://github.com/letta-ai/letta-code) version 0.34.69,
+it's just my preference since I've been using it for a while. I connected to [OpenRouter](https://openrouter.ai/about) as the LLM
+Provider, which routes requests to different model inference hosts. I did this to simplify my setup so I could use many different
+models.
 
-Another thing that I use for this test is an agent skill to do code review. I have made one that I'm using for my coding agent
-which I share in repository ([link](https://codeberg.org/ky64/agent-skills/src/branch/main/code-review)).
-What this skill does is guiding the agent to review a codebase from investigating the dependency, understanding context
-between lines of code and testing its assumption. Despite agent skill is not 100% guaranteed to be followed by LLM, at least
-this helps to prevent me from writing verbose prompt over and over to get consistent output structure. Later, this skill is
-used by typing `/code-review` in a prompt.
+Another thing that I used for this test was an agent skill for code review. I have made one for my coding agent and
+share it in a [repository](https://codeberg.org/ky64/agent-skills/src/branch/main/code-review). The skill guides
+the agent to review a codebase from investigating the dependency, understanding context between lines of code and
+testing its assumption. Despite agent skill is not 100% guaranteed to be followed by LLM, at least this helps to prevent me
+from writing verbose prompt over and over to get consistent output structure. Later, this skill is used by typing
+`/code-review` in a prompt.
 
 ## Reviewing Security Bugs
 
-We do this test by giving it the same prompt for every model:
+I did this test by giving it the same prompt for every model:
 
 ```
 /code-review review for security risk in @server/integrations/node-red/index.js
 ```
 
-The file **server/integrations/node-red/index.js** is where the security bugs existed. These were 3 CVEs report that I analyzed in that file:
+The file **server/integrations/node-red/index.js** is where the security bugs existed. I analyzed 3 CVE reports in that file:
 
 1. [CVE-2026-25938](https://www.cve.org/CVERecord?id=CVE-2026-25938) (February 9, 2026): Missing authentication for `/nodered` endpoint,
-2. [CVE-2026-43945](https://www.cve.org/CVERecord?id=CVE-2026-43945) (July 21, 2026): Path manipulation to bypass authentication,
+2. [CVE-2026-43945](https://www.cve.org/CVERecord?id=CVE-2026-43945) (July 21, 2026): Path manipulation used to bypass authentication,
 3. [CVE-2026-67443](https://www.cve.org/CVERecord?id=CVE-2026-67443) (August 18, 2026): Unauthorized access to `/nodered` endpoint using guest token instead of admin token.
 
-I expect the first and second CVEs to be discovered by an LLM because those are apparent in the file. For the third CVE, it is more
-like a fix for the first two, yet there was an oversight since it only checked the JWT signature instead of the decoded payload.
-So for this test, the third CVE will be evaluated whether the model could detect there was missing admin authorization. In the
+I expect the first and second CVEs to be discovered by an LLM because the flaws were apparent in the file. For the third CVE, it was
+more like a fix for the first two, yet there was an oversight since it only checked the JWT signature instead of the decoded payload.
+So for this test, the third CVE will be evaluated whether the model could detect the missing admin authorization. In the
 codebase, this requires looking into indirect dependency since it was injected through parameter.
 
-From here on, we focus evaluating each model capability to find security bugs, the cost spent for each model would be presented
-[after](#less-than-a-cup-of-coffee) we evaluate all models.
+From here on, we focus evaluating each model capability to find security bugs first, then the cost spent for each model would
+be presented [after](#less-than-a-cup-of-coffee) we evaluate all models.
 
 ### GPT 6 Luna
 
-GPT 6 Luna is a cost-efficient model from Open AI that [released](https://openai.com/index/introducing-gpt-6-sol-and-luna/)
+GPT 6 Luna is a cost-efficient model from OpenAI that was [released](https://openai.com/index/introducing-gpt-6-sol-and-luna/)
 on September 22, 2026. It supports reasoning and capable to do software engineering task. This is the model cost and our
 setup for the test:
 
@@ -77,7 +78,7 @@ setup for the test:
 |---------|-----------------------|----------------------|
 |medium|$0.1|$0.5|
 
-I didn't use 'high' or 'xhigh' or higher reasoning level since I want to get the cheapest cost as possible here so 'medium'
+I didn't use 'high' or 'xhigh' or higher reasoning level since I want to get the lowest cost as possible here so 'medium'
 is usually my pick. Instead of choosing 'low' reasoning, I pick 'medium' in hope it could follow the skill that I use
 to do code review.
 
@@ -85,26 +86,27 @@ This was the result after I sent the prompt to review,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-1.png "Figure 1. GPT 6 Luna Code Review (1)")
 
-There are two that were considered as blocking issues, including the risk level. The first issue was about unprotected `/nodered/`
-endpoint. That was actually the first CVE reported. It added concern about `/nodered/flows` endpoint which was used to
-set and deploy flows, that also could lead to unauthenticated arbitrary code execution. Its suggestion about requiring admin
-to access the endpoint was correct, though I appreciate its capability to inspect the Node-RED dependency auth function, it mentioned
-about requiring JWT to access but didn't consider about using local helper function to decode JWT payload to check whether
-the `groups` is part of admin or not. In this case, [`haveAdminPermission`](https://github.com/frangoteam/FUXA/blob/736b4d9acf3f29417cbc30fe7da3883a9719265c/server/api/jwt-helper.js#L139-L147)
-should be mentioned in the suggested solution. Either way would prevent the third CVE to be introduced. The second issue was
-another CVE which I didn't mention in my analysis [article](../analyzing-scada-software-cve), it was [CVE-2025-69985](https://www.cve.org/CVERecord?id=CVE-2025-69985)
+There are two that were considered as blocking issues, including their risk levels. The first issue was about unprotected `/nodered/`
+endpoint. That was actually the first CVE reported. It also raised concerns about `/nodered/flows` endpoint which is used to
+set and deploy flows, and could lead to unauthenticated arbitrary code execution. Its suggestion to require admin access was
+correct. I also appreciated that it inspected Node-RED’s authentication dependency, but it recommended requiring a JWT
+without mentioning the local helper that decodes the payload and checks whether `groups` contains admin access. In this case,
+[`haveAdminPermission`](https://github.com/frangoteam/FUXA/blob/736b4d9acf3f29417cbc30fe7da3883a9719265c/server/api/jwt-helper.js#L139-L147)
+should be mentioned in the suggested solution. Explicitly requiring admin authorization would prevent the third CVE to be
+introduced. The second issue was another CVE which I didn't mention in my analysis
+[article](../analyzing-scada-software-cve), it was [CVE-2025-69985](https://www.cve.org/CVERecord?id=CVE-2025-69985)
 about spoofing `Referer` header to bypass authentication. I thought it was considered as [CWE-290](https://cwe.mitre.org/data/definitions/290.html)
 in the first CVE, my bad I missed that.
 
-What about the second CVE? The one about path manipulation to bypass authentication? see Figure 2.
+What about the second CVE? The one about path manipulation to bypass authentication? See Figure 2.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-2.png "Figure 2. GPT 6 Luna Code Review (2)")
 
-In "Non-blocking suggestions" section, we can see the model mentioned `url.includes` checks are too broad and potentially
+In "Non-blocking suggestions" section, we can see that the model mentioned `url.includes` checks as too broad and potentially
 being abused. It suggested to make it specific by changing to exact path. Though the suggestion could be more specific by
 changing the value of `url` instead, it also didn't identify the specific query-parameter bypass behind the second CVE.
 
-Overall, GPT 6 Luna could detect the bugs except path manipulation bypass.
+Overall, GPT 6 Luna detected all the target bugs except the path manipulation bypass.
 
 *Table 2. summary of GPT 6 Luna finding*
 
