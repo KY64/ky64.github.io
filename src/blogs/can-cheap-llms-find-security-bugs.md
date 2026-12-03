@@ -8,44 +8,40 @@ date: 2026-12-03
 
 # Can Cheap LLMs Find Security Bugs?
 
+I'd been testing cheap LLM which cost $0.5 or less per 1M output tokens to do code review for existing codebase. All models were
+released in 2026. The test was done by mimicking a pull request review, small and focused. I cloned an open-source project,
+checked out to earlier commit then let the LLM to discover security bugs. This was not an unknown security bugs but
+reported CVEs. Yet why do I bother to test this?
+
 I was reading Symantec Threat Hunter Team blog "Cyber Predictions for 2027". In the blog, they [highlight](https://www.security.com/threat-intelligence/cyber-ai-predictions-2027#:~:text=AI%20agents%20will%20increasingly%20handle%20reconnaissance%2C%20exploitation%2C%20credential%20theft%20and%20lateral%20movement%2C%20working%20at%20machine%20pace.%C2%A0)
 *"AI agents will increasingly handle reconnaissance, exploitation, credential theft and lateral movement, working at machine
 pace."*. This has started happening since [ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
 being misused for malicious purpose. Meanwhile, frontier LLMs [have](https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/)
 been used to find bugs and patch bugs. Though only certain organisation with enough budget that could access the frontier LLM
 with cybersecurity capabilities, there is [initiative](https://trailofbits.com/patch-the-planet) to give access to open-source
-project to find and fix bugs using it. However, what about the projects that didn't apply to get access or might be rejected for some reasons? Would it be enough if they
-opt for less expensive LLM to find bugs?
+project to find and fix bugs using it. However, what about the projects that didn't apply to get access or might be rejected
+for some reasons? Would it be enough if they opt for less expensive LLM to find bugs?
 
-I've been testing cheap LLM which cost $0.5 or less per 1M output tokens to do code review for existing codebase. All models were released
-in 2026. This test is done to answer my question after [analyzing](../analyzing-scada-software-cve) CVE reports in FUXA, an
-open-source web-based SCADA (Supervisory Control And Data Acquisition) software. I was wondering if there is a tool that could
-prevent similar CVE being reported again in the project. So out of curiosity, I checked out to early commit where the security
-bugs existed and let the LLM review the codebase. I wanted to know if it could discover all the bugs in the CVE reports I
-analyzed before. Also, how cheap could it be to find those security bugs using LLM? Let's find out.
+The project that I tested was FUXA, an open-source web-based SCADA (Supervisory Control And Data Acquisition) software.
+This was because I was [analyzing](../analyzing-scada-software-cve) their CVE reports and found 3 CVEs that existed in a
+single file. Those CVEs were related to authentication and authorization implementation. While the model was reviewing and
+stream of text generated in my terminal, my head was stuck with a single question, how cheap could it be to find those
+security bugs using LLM? Let's find out.
 
 ## Setting Up
 
-For this test, I'm using a coding agent CLI since it offers tools to read file, run command, manage context, and connect to
-LLM provider. I'm using [Letta Code](https://github.com/letta-ai/letta-code) version 0.34.69, it's just preference and I've
-been using it for a while. Any coding agent CLI is fine as long as it has tools that I mentioned earlier.
-I connected to [OpenRouter](https://openrouter.ai/about) as the LLM Provider which routes to certain model inference hosting.
-I did this to simplify my setup so I can use many different models.
+The security bugs existed on commit [5d8463f](https://github.com/frangoteam/FUXA/tree/5d8463f5d1cf6fac512ff3f4c6889901330c4c21)
+which was part of release v1.2.8. For this test, I'm using a coding agent CLI since it offers tools to read file, run command,
+manage context, and connect to LLM provider. I'm using [Letta Code](https://github.com/letta-ai/letta-code) version 0.34.69,
+it's just preference and I've been using it for a while. I connected to [OpenRouter](https://openrouter.ai/about) as the LLM
+Provider which routes to certain model inference hosting. I did this to simplify my setup so I can use many different models.
 
-Another thing that I use for this test is agent skill to do code review. I have made one that I'm using for my coding agent
+Another thing that I use for this test is an agent skill to do code review. I have made one that I'm using for my coding agent
 which I share in repository ([link](https://codeberg.org/ky64/agent-skills/src/branch/main/code-review)).
 What this skill does is guiding the agent to review a codebase from investigating the dependency, understanding context
 between lines of code and testing its assumption. Despite agent skill is not 100% guaranteed to be followed by LLM, at least
 this helps to prevent me from writing verbose prompt over and over to get consistent output structure. Later, this skill is
 used by typing `/code-review` in a prompt.
-
-The security bugs existed on commit [5d8463f](https://github.com/frangoteam/FUXA/tree/5d8463f5d1cf6fac512ff3f4c6889901330c4c21)
-which was part of release v1.2.8. Let's switch to that commit first before we start:
-
-```
-> git checkout 5d8463f
-HEAD is now at 5d8463f5 Build for release
-```
 
 ## Reviewing Security Bugs
 
