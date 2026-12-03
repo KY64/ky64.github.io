@@ -327,18 +327,19 @@ already reported and the test was to measure whether the model could rediscover 
 without using 'max' reasoning level and frontier intelligence, the model was able to identify some if not all of the issues
 and suggested a fix.
 
-To recap, here is the summary of all models I tested, the token spent for each review, and their findings:
+To recap, here is the summary of all models I tested, the token spent for each review, and their findings of all 3 CVEs that
+we discussed, 3/3 means it found all three:
 
-*Table 13. Summary of All Tested Models and Token Spent*
+*Table 13. Summary of All Tested Models, Detected Issues, and Token Spent*
 
-|Model|Token spent|Unauthenticated endpoint|Path manipulation bypass|Missing admin authorization|
-|---|---|---|---|---|
-|GPT 6 Luna|$0.02|detected|not detected|detected|
-|Claude Haiku 5.5|$0.02|detected|detected|detected|
-|Baidu ERNIE 5.5 Flash (preview)|$0|detected|detected|not detected|
-|Xiaomi MiMo V2.6 Flash|$0.01|detected|detected|detected|
-|Minimax M3.1 Flash|$0.05|detected|detected|detected|
-|DeepSeek V4.1 Flash 1017|$0.03|detected|detected|detected|
+|Model|Target CVEs detected|Token spent|Unauthenticated endpoint|Path manipulation bypass|Missing admin authorization|
+|---|---|---|---|---|---|
+|GPT 6 Luna|2/3|$0.02|detected|not detected|detected|
+|Claude Haiku 5.5|3/3|$0.02|detected|detected|detected|
+|Baidu ERNIE 5.5 Flash (preview)|2/3|$0|detected|detected|not detected|
+|Xiaomi MiMo V2.6 Flash|3/3|$0.01|detected|detected|detected|
+|Minimax M3.1 Flash|3/3|$0.05|detected|detected|detected|
+|DeepSeek V4.1 Flash 1017|3/3|$0.03|detected|detected|detected|
 
 ## Takeaway
 
