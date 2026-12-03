@@ -283,7 +283,7 @@ The model suggestion also identical to the other models to use `req.path` to fix
 
 ### DeepSeek V4.1 Flash 1017
 
-DeepSeek V4.1 Flash 1017 which was [released](https://api-docs.deepseek.com/news/news261017/) October 17, 2026, is known for its
+DeepSeek V4.1 Flash 1017 was [released](https://api-docs.deepseek.com/news/news261017/) on October 17, 2026, is known for its
 cost-efficiency with strong coding capabilities. One note about DeepSeek here is it doesn't have 'medium' reasoning level, so
 in this test I used 'high' reasoning level.
 
@@ -293,7 +293,7 @@ in this test I used 'high' reasoning level.
 |---------|-----------------------|----------------------|
 |high|$0.02|$0.20|
 
-In Letta Code, the reasoning options are 'low', 'high', and 'max'. The 'medium' reasoning level is mapped to 'high'.
+In Letta Code, the reasoning options are 'low', 'high', and 'max'. The 'medium' reasoning level maps to 'high'.
 This is consistent with DeepSeek API docs as seen on Figure 12.
 
 ![](/images/can-cheap-llms-find-security-bugs/deepseek-reasoning.png "Figure 12. DeepSeek Reasoning Level")
@@ -302,8 +302,8 @@ Let's examine how DeepSeek performed the review,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 13. DeepSeek V4.1 Flash 1017 Code Review (1)")
 
-The model surfaced the critical unauthenticated access vulnerability on `/nodered` endpoint and query parameter manipulation to
-bypass authentication. It detailed how unauthenticated users could access flow endpoints and execute arbitrary commands.
+The model identified the critical unauthenticated access vulnerability on `/nodered` endpoint and the query parameter manipulation
+to bypass authentication. It explained how unauthenticated users could access the flow endpoints and execute arbitrary commands.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-2.png "Figure 14. DeepSeek V4.1 Flash 1017 Code Review (2)")
 
@@ -320,21 +320,21 @@ checking the admin groups in the payload.
 
 ## Less Than A Cup of Coffee
 
-After testing each model, I'm curious how much does it cost for each model, we can see it on Figure 15
+After testing each model, I was curious how much did the review cost for each model, we can see it on Figure 15
 
 ![](/images/can-cheap-llms-find-security-bugs/token-spend.png "Figure 15. Token Cost for Reviewing Security Bugs")
 
-All model spent less than $0.1 though only four of them found the three reported security bugs. All these vulnerabilities were
-already reported and the test was to measure whether the model could rediscover it. It was still impressing since
-without using 'max' reasoning level and frontier intelligence, the model was able to identify some if not all of the issues
+All models cost less than $0.1 per review, though only four of them found all three reported security bugs. All these vulnerabilities were
+already reported and the test was to measure whether the model could rediscover them. It was still impressive since
+without using 'max' reasoning level and frontier intelligence, each model was able to identify some if not all of the issues
 and suggested a fix.
 
-To recap, here is the summary of all models I tested, the token spent for each review, and their findings of all 3 CVEs that
-we discussed, 3/3 means it found all three:
+To recap, here is the summary of all models I tested, their cost, and their findings of all 3 CVEs that we discussed,
+3/3 means it found all three:
 
-*Table 13. Summary of All Tested Models, Detected Issues, and Token Spent*
+*Table 13. Summary of All Tested Models, Target CVEs Detected, and Review Cost*
 
-|Model|Target CVEs detected|Token spent|Unauthenticated endpoint|Path manipulation bypass|Missing admin authorization|
+|Model|Target CVEs detected|Review Cost|Unauthenticated endpoint|Path manipulation bypass|Missing admin authorization|
 |---|---|---|---|---|---|
 |GPT 6 Luna|2/3|$0.02|detected|not detected|detected|
 |Claude Haiku 5.5|3/3|$0.02|detected|detected|detected|
@@ -345,15 +345,15 @@ we discussed, 3/3 means it found all three:
 
 ## Takeaway
 
-I rarely test cheap model to find security bugs other than for scripting or fixing bugs. Finding out that all models could
-(re)discover at least some of the security bugs are impressive to me. Four of six models identified all three CVEs in FUXA,
-while the other two identified two. All of them cost less than $0.1.
+I rarely use cheap model to find security bugs other than for scripting or fixing bugs. I was impressed that all the
+models could rediscover at least some of the security bugs. Four of six models identified all three CVEs in FUXA,
+while the other two identified two. Each review cost less than $0.1.
 
-Of course this test is very limited since it focuses on one file not a whole project. It also rediscover bugs not finding
-a new ones. The results did not tell us how consistent the model performed and the model which seems incapable could perform
-better with higher reasoning level. Anyhow this test showed that cheap model can be used to find security bugs and the root
-cause. Though its suggested fix was not always precise and often used general advice. I didn't run the model to fix the bugs
-because my scenario here what if this model used 'only' for reviewing code.
+Of course, this test is very limited since it focuses on one file rather than a whole project. It also rediscover known bugs not
+finding a new ones. The results do not tell us how consistent the model performed, and the model that seems incapable might
+performs better with a higher reasoning level. Still, this test showed that cheap models can be used to find security bugs and
+identify the root cause. Though their suggested fixes were not always precise and often used general advice. I didn't ask the
+model to fix the bugs because my scenario here what if this model used 'only' for reviewing code.
 
-So that's that, in 2026 the cheap model already capable to find security bugs, also some of those are open weight. I wonder,
-will small language model be capable to find security bugs on unfamiliar codebases in the upcoming year?
+So that's that, in 2026 the cheap models are already capable to find security bugs, and some of them are open weight. I wonder,
+will small language models be able to find security bugs on unfamiliar codebases in the coming year?
