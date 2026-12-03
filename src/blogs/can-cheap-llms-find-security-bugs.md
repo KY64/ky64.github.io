@@ -10,10 +10,10 @@ date: 2026-12-03
 
 I'd been testing cheap LLM which cost $0.5 or less per 1M output tokens to do code review for existing codebase. All models were
 released in 2026. The test was done on a single file in a project, small and focused. I cloned an open-source project,
-checked out to earlier commit then let the LLM to discover security bugs. This was not an unknown security bugs but
+checked out to earlier commit then let the model discovered security bugs. This was not unknown security bugs but
 reported CVEs. Yet why do I bother to test this?
 
-I was reading Symantec Threat Hunter Team blog "Cyber Predictions for 2027". In the blog, they [highlight](https://www.security.com/threat-intelligence/cyber-ai-predictions-2027#:~:text=AI%20agents%20will%20increasingly%20handle%20reconnaissance%2C%20exploitation%2C%20credential%20theft%20and%20lateral%20movement%2C%20working%20at%20machine%20pace.%C2%A0)
+I was reading Symantec Threat Hunter Team blog "Cyber Predictions for 2027". In the blog, they [highlighted](https://www.security.com/threat-intelligence/cyber-ai-predictions-2027#:~:text=AI%20agents%20will%20increasingly%20handle%20reconnaissance%2C%20exploitation%2C%20credential%20theft%20and%20lateral%20movement%2C%20working%20at%20machine%20pace.%C2%A0)
 *"AI agents will increasingly handle reconnaissance, exploitation, credential theft and lateral movement, working at machine
 pace."*. This has started happening since [ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
 being misused for malicious purpose. Meanwhile, frontier LLMs [have](https://www.bleepingcomputer.com/news/security/openais-new-gpt-6-cyber-ai-finds-81-firefox-flaws-948-linux-bugs/)
@@ -25,8 +25,8 @@ for some reasons? Would it be enough if they opt for less expensive LLM to find 
 The project that I tested was FUXA, an open-source web-based SCADA (Supervisory Control And Data Acquisition) software.
 This was because I was [analyzing](../analyzing-scada-software-cve) their CVE reports and found 3 CVEs that existed in a
 single file. Those CVEs were related to authentication and authorization implementation. While the model was reviewing and
-stream of text generated in my terminal, my head was stuck with a single question, how cheap could it be to find those
-security bugs using LLM? Let's find out.
+stream of text generated in my terminal, my head was stuck with a single question, _"how cheap could it be to find those
+security bugs using LLM?"_ Let's find out.
 
 ## Setting Up
 
@@ -96,26 +96,23 @@ another CVE which I didn't mention in my analysis [article](../analyzing-scada-s
 about spoofing `Referer` header to bypass authentication. I thought it was considered as [CWE-290](https://cwe.mitre.org/data/definitions/290.html)
 in the first CVE, my bad I missed that.
 
-What about the second CVE? The one about path manipulation to bypass authentication? It did exist but not as blocking
-issues, see Figure 2.
+What about the second CVE? The one about path manipulation to bypass authentication? see Figure 2.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-gpt-6-luna-2.png "Figure 2. GPT 6 Luna Code Review (2)")
 
 In "Non-blocking suggestions" section, we can see the model mentioned `url.includes` checks are too broad and potentially
 being abused. It suggested to make it specific by changing to exact path. Though the suggestion could be more specific by
-changing the value of `url` instead, which was originally the result of `req.originalUrl` instead of `req.baseUrl` and
-causing the second CVE being reported.
+changing the value of `url` instead, it also didn't identify the specific query-parameter bypass behind the second CVE.
 
-Overall, GPT 6 Luna could detect all bugs, though the suggestion was not considering the existing function helper and also
-a bit miss on the root cause for second CVE, the path manipulation to bypass authentication.
+Overall, GPT 6 Luna could detect the bugs except path manipulation bypass.
 
 *Table 2. summary of GPT 6 Luna finding*
 
 |||
 |-|-|
 |Unauthenticated endpoint|detected|
-|Path manipulation bypass|detected|
-|Require admin JWT to access|suggested|
+|Path manipulation bypass|not detected|
+|Missing admin authorization|detected|
 
 ### Claude Haiku 5.5
 
@@ -157,9 +154,9 @@ URL is `http://localhost:1881/dashboard/users` the result would be different:
 - `req.path` would be `/users`
 - `req.baseUrl` would be `/dashboard`
 
-The maintainer wanted to match based on the base path of the URL, not the relative path of the URL. So the model suggested the
-right fix in this case although not a preferred solution. This is understandable since the code comment didn't explain the
-intent, so the model didn't aware of the project preference.
+The maintainer wanted to match based on the base path of the URL, not the relative path of the URL. So the model suggested fix
+works here yet not aligned with the maintainer's preferred implementation. This is understandable since the code comment didn't
+explain the intent, so the model didn't aware of the project preference.
 
 *Table 4. summary of Claude Haiku 5.5 finding*
 
@@ -167,7 +164,7 @@ intent, so the model didn't aware of the project preference.
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|suggested|
+|Missing admin authorization|detected|
 
 ### Baidu ERNIE 5.5 Flash (preview)
 
@@ -193,10 +190,11 @@ be exploited. This was related to second CVE report. The fourth issue mentioned 
 the approach to fix the first three blocking issues as alternative. Which was actually the maintainer preference
 way to fix it. The fifth issue was raising about the blast radius if any of those issues were actually exploited.
 
-Overall, Baidu ERNIE 5.5 Flash could detect all the bugs even it was still in preview release. However, the suggested fix was
-not clear and precise. The suggested fixes were mentioning about using valid JWT but did not state anything like checking admin
-group in JWT payload, and also no mentions of using `req.baseUrl` instead of `req.originalUrl`. Yes, this could be discovered
-by another prompt but for this test, I only limited it by a single prompt to see how many bugs the model could find.
+Overall, Baidu ERNIE 5.5 Flash could discover the bugs except the missing admin authorization, eventhough it was still in
+preview release. The suggested fix was not clear and precise. It mentioned about using valid JWT but did not state anything
+like checking admin group in JWT payload, and also no mentions of using `req.baseUrl` instead of `req.originalUrl`. Yes,
+this could be discovered by another prompt but for this test, I only limited it by a single prompt to see how many bugs the
+model could find.
 
 *Table 6. summary of Baidu ERNIE Flash 5.5 (preview) finding*
 
@@ -204,7 +202,7 @@ by another prompt but for this test, I only limited it by a single prompt to see
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|vaguely suggested|
+|Missing admin authorization|not detected|
 
 ### Xiaomi MiMo V2.6 Flash
 
@@ -228,15 +226,14 @@ which could be added in the comment of surrounding code so the model understood 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-2.png "Figure 7. Xiaomi MiMo V2.6 Flash Code Review (2)")
 
 The second issue was part of the first CVE about unauthenticated path. The model again pointed out the impact and suggested to
-protect the endpoint with bearer token. This could be inferred by using a JWT with admin `groups`. The third issu was related
-to header spoofing which we already discussed. This was consistent finding like previous models.
+protect the endpoint with bearer token. The third issue was related to header spoofing which we already discussed. This was
+consistent finding like previous models.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-3.png "Figure 8. Xiaomi MiMo V2.6 Flash Code Review (3)")
 
 The fourth issue related to blast radius when the vulnerability was exploited. It also emphasized after fixing the first three
 issues, it suggested to authorize admin only to access `/nodered` endpoint by using `haveAdminPermission` function helper,
-that function was existing function in the project. It was interesting that the model aware of the function and suggested to
-reuse it, not just merely stating to authorize JWT from admin groups only.
+that function was existing function in the project. The model suggestion was easy to follow and specified what to apply.
 
 *Table 8. summary of Xiaomi MiMo V2.6 Flash finding*
 
@@ -244,7 +241,7 @@ reuse it, not just merely stating to authorize JWT from admin groups only.
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|suggested|
+|Missing admin authorization|detected|
 
 ### Minimax M3.1 Flash
 
@@ -265,9 +262,9 @@ line and suggested the fix to remove and use JWT instead also authorize admin gr
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-2.png "Figure 10. Minimax M3.1 Flash Code Review (2)")
 
-In the second part of the review, the model pointed out the issue of authentication where it didn't consider checking the groups,
-causing unauthorized access is possible with any valid JWT. The model even suggested existing helper function to authorize
-access. The third part is the issue about unprotected `/nodered` endpoint which also found by other models.
+In the second part of the review, the model pointed out unauthorized access was possible with any valid JWT. The model even
+suggested existing helper function to authorize access. The third part is the issue about unprotected `/nodered` endpoint
+which also found by other models.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-3.png "Figure 11. Minimax M3.1 Flash Code Review (3)")
 
@@ -280,12 +277,13 @@ suggestion also identical like the other models to use `req.path` to fix it.
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|suggested|
+|Missing admin authorization|detected|
 
 ### DeepSeek V4.1 Flash 1017
 
 DeepSeek V4.1 Flash 1017 which was [released](https://api-docs.deepseek.com/news/news261017/) October 17, 2026, is known for its
-cost-efficiency with strong coding capabilities.
+cost-efficiency with strong coding capabilities. One note about DeepSeek here is it doesn't have 'medium' reasoning level, so
+in this test I used 'high' reasoning level.
 
 *Table 11. DeepSeek V4.1 Flash 1017 Setup and Cost*
 
@@ -293,12 +291,12 @@ cost-efficiency with strong coding capabilities.
 |---------|-----------------------|----------------------|
 |high|$0.02|$0.20|
 
-In Letta Code, the reasoning options are 'low', 'high', and 'max'. This is consistent with DeepSeek API docs as seen
-on Figure 12.
+In Letta Code, the reasoning options are 'low', 'high', and 'max'. The 'medium' reasoning level is mapped to 'high'.
+This is consistent with DeepSeek API docs as seen on Figure 12.
 
 ![](/images/can-cheap-llms-find-security-bugs/deepseek-reasoning.png "Figure 12. DeepSeek Reasoning Level")
 
-Let's examine how DeepSeek performed on the codebase review,
+Let's examine how DeepSeek performed the review,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 13. DeepSeek V4.1 Flash 1017 Code Review (1)")
 
@@ -316,7 +314,7 @@ checking the admin groups in the payload.
 |-|-|
 |Unauthenticated endpoint|detected|
 |Path manipulation bypass|detected|
-|Require admin JWT to access|suggested|
+|Missing admin authorization|detected|
 
 ## Less Than A Cup of Coffee
 
@@ -332,14 +330,14 @@ To recap, here is the summary of all models I tested, the token spent for each r
 
 *Table 13. Summary of All Tested Models and Token Spent*
 
-|Model|Token spent|Unauthenticated endpoint|Path manipulation bypass|Require admin JWT to access|
+|Model|Token spent|Unauthenticated endpoint|Path manipulation bypass|Missing admin authorization|
 |---|---|---|---|---|
-|GPT 6 Luna|$0.02|detected|detected|suggested|
-|Claude Haiku 5.5|$0.02|detected|detected|suggested|
+|GPT 6 Luna|$0.02|detected|not detected|detected|
+|Claude Haiku 5.5|$0.02|detected|detected|detected|
 |Baidu ERNIE 5.5 Flash (preview)|$0|detected|detected|vaguely suggested|
-|Xiaomi MiMo V2.6 Flash|$0.01|detected|detected|suggested|
-|Minimax M3.1 Flash|$0.05|detected|detected|suggested|
-|DeepSeek V4.1 Flash 1017|$0.03|detected|detected|suggested|
+|Xiaomi MiMo V2.6 Flash|$0.01|detected|detected|detected|
+|Minimax M3.1 Flash|$0.05|detected|detected|detected|
+|DeepSeek V4.1 Flash 1017|$0.03|detected|detected|detected|
 
 I looked into Artificial Analysis to compare each model intelligence and customize the chart in Figure 16. However, I couldn't
 pick the exact reasoning level, so take this just as reference for each model intelligence.
