@@ -344,12 +344,14 @@ we discussed, 3/3 means it found all three:
 ## Takeaway
 
 I rarely test cheap model to find security bugs other than for scripting or fixing bugs. Finding out that all models could
-(re)discover the security bugs are impressive to me. Of course this test is very limited since it focuses on one file not
-a whole project. I'm doing this to find out tools that could find bugs that linter couldn't do. Linter is free and we can
-run it numerous times, but LLMs especially frontier models, are rarely cheap. Yet this test shows that cheap model can be
-used to find security bugs and the root cause. Though its suggested fix was not quite to the point and used general terms.
-I didn't run the model to fix the bugs because my scenario here what if this model used 'only' for reviewing code.
+(re)discover at least some of the security bugs are impressive to me. Four of six models identified all three CVEs in FUXA,
+while the other two identified two. All of them cost less than $0.1.
 
-So that's that, in 2026 the cheap model already capable to find security bugs, also some of those are open weight. The
-question here is, will the small language model capable to find security bugs in the upcoming year? In that case, the cost
-to find security bugs would be similar to run a linter.
+Of course this test is very limited since it focuses on one file not a whole project. It also rediscover bugs not finding
+a new ones. The results did not tell us how consistent the model performed and the model which seems incapable could perform
+better with higher reasoning level. Anyhow this test showed that cheap model can be used to find security bugs and the root
+cause. Though its suggested fix was not always precise and often used general advice. I didn't run the model to fix the bugs
+because my scenario here what if this model used 'only' for reviewing code.
+
+So that's that, in 2026 the cheap model already capable to find security bugs, also some of those are open weight. I wonder,
+will small language model be capable to find security bugs on unfamiliar codebases in the upcoming year?
