@@ -66,8 +66,12 @@ like a fix for the first two, yet there was an oversight since it only checked t
 So for this test, the third CVE will be evaluated based on the LLM suggestion whether it considers to validate the decoded JWT
 payload, not just the JWT signature but also authorize only admin JWT.
 
+The test here is focus on a single file because I'm mimicking how an ideal pull request should be, small and focused. Although
+the reality many pull requests are huge chunk of diff, I wanted to justify if the PR is small how much does it cost to find
+the security bugs?
+
 From here on, we focus evaluating each model capability to find security bugs, the cost spent for each model would be presented
-after we evaluate all models.
+[after](#less-than-a-cup-of-coffee) we evaluate all models.
 
 ### GPT 6 Luna
 
@@ -286,30 +290,35 @@ suggestion also identical like the other models to use `req.path` to fix it.
 |Path manipulation bypass|detected|
 |Require admin JWT to access|suggested|
 
-### DeepSeek V4.1 Flash (1017)
+### DeepSeek V4.1 Flash 1017
 
-DeepSeek V4.1 Flash (1017) which was [released](https://api-docs.deepseek.com/news/news261017/) October 17, 2026, is known for its
+DeepSeek V4.1 Flash 1017 which was [released](https://api-docs.deepseek.com/news/news261017/) October 17, 2026, is known for its
 cost-efficiency with strong coding capabilities.
 
-*Table 11. DeepSeek V4.1 Flash (1017) Setup and Cost*
+*Table 11. DeepSeek V4.1 Flash 1017 Setup and Cost*
 
 |Reasoning|Input cost per 1M token|Output cost per 1M token|
 |---------|-----------------------|----------------------|
-|medium|$0.02|$0.20|
+|high|$0.02|$0.20|
+
+In Letta Code, the reasoning options are 'low', 'high', and 'max'. This is consistent with DeepSeek API docs as seen
+on Figure 12.
+
+![](/images/can-cheap-llms-find-security-bugs/deepseek-reasoning.png "Figure 12. DeepSeek Reasoning Level")
 
 Let's examine how DeepSeek performed on the codebase review,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 12. DeepSeek V4.1 Flash Code Review (1)")
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-1.png "Figure 13. DeepSeek V4.1 Flash 1017 Code Review (1)")
 
 The model surfaced the critical unauthenticated access vulnerability on `/nodered` endpoint and query parameter manipulation to
 bypass authentication. It detailed how unauthenticated users could access flow endpoints and execute arbitrary commands.
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-2.png "Figure 13. DeepSeek V4.1 Flash Code Review (2)")
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-deepseek-v4.1-flash-1017-2.png "Figure 14. DeepSeek V4.1 Flash 1017 Code Review (2)")
 
 It also correctly identified both the `Referer` header spoofing risk including the issue with JWT validation which didn't consider
 checking the admin groups in the payload.
 
-*Table 12. Summary of DeepSeek V4.1 Flash finding*
+*Table 12. Summary of DeepSeek V4.1 Flash 1017 finding*
 
 |||
 |-|-|
@@ -319,6 +328,14 @@ checking the admin groups in the payload.
 
 ## Less Than A Cup of Coffee
 
+After testing each model, I'm curious how much does it cost for each model, we can see it on Figure 15
+
+![](/images/can-cheap-llms-find-security-bugs/token-spend.png "Figure 15. Token Cost for Reviewing Security Bugs")
+
+All models spent less than $0.1 and managed to find 4 issues in a single file. It is understandable that all those issues
+were already reported so the model here was rediscovering the vulnerability. Yet here, without using 'max' reasoning level
+and frontier intelligence, the model was able to identify the issues and suggested a fix.
 
 ## Takeaway
+
 
