@@ -322,9 +322,10 @@ After testing each model, I'm curious how much does it cost for each model, we c
 
 ![](/images/can-cheap-llms-find-security-bugs/token-spend.png "Figure 15. Token Cost for Reviewing Security Bugs")
 
-All models spent less than $0.1 and managed to find 4 issues in a single file. It is understandable that all those issues
-were already reported so the model here was rediscovering the vulnerability. Yet here, without using 'max' reasoning level
-and frontier intelligence, the model was able to identify the issues and suggested a fix.
+All model spent less than $0.1 though only four of them found the three reported security bugs. All these vulnerabilities were
+already reported and the test was to measure whether the model could rediscover it. It was still impressing since
+without using 'max' reasoning level and frontier intelligence, the model was able to identify some if not all of the issues
+and suggested a fix.
 
 To recap, here is the summary of all models I tested, the token spent for each review, and their findings:
 
@@ -334,15 +335,10 @@ To recap, here is the summary of all models I tested, the token spent for each r
 |---|---|---|---|---|
 |GPT 6 Luna|$0.02|detected|not detected|detected|
 |Claude Haiku 5.5|$0.02|detected|detected|detected|
-|Baidu ERNIE 5.5 Flash (preview)|$0|detected|detected|vaguely suggested|
+|Baidu ERNIE 5.5 Flash (preview)|$0|detected|detected|not detected|
 |Xiaomi MiMo V2.6 Flash|$0.01|detected|detected|detected|
 |Minimax M3.1 Flash|$0.05|detected|detected|detected|
 |DeepSeek V4.1 Flash 1017|$0.03|detected|detected|detected|
-
-I looked into Artificial Analysis to compare each model intelligence and customize the chart in Figure 16. However, I couldn't
-pick the exact reasoning level, so take this just as reference for each model intelligence.
-
-![](/images/can-cheap-llms-find-security-bugs/artificial-analysis-intelligence-index.png "Figure 16. Artificial Analysis Intelligence Index vs Output Price")
 
 ## Takeaway
 
