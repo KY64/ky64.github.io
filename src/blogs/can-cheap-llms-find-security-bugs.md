@@ -336,6 +336,33 @@ All models spent less than $0.1 and managed to find 4 issues in a single file. I
 were already reported so the model here was rediscovering the vulnerability. Yet here, without using 'max' reasoning level
 and frontier intelligence, the model was able to identify the issues and suggested a fix.
 
+To recap, here is the summary of all models I tested, the token spent for each review, and their findings:
+
+*Table 13. Summary of All Tested Models and Token Spent*
+
+|Model|Token spent|Unauthenticated endpoint|Path manipulation bypass|Require admin JWT to access|
+|---|---|---|---|---|
+|GPT 6 Luna|$0.02|detected|detected|suggested|
+|Claude Haiku 5.5|$0.02|detected|detected|suggested|
+|Baidu ERNIE 5.5 Flash (preview)|$0|detected|detected|vaguely suggested|
+|Xiaomi MiMo V2.6 Flash|$0.01|detected|detected|suggested|
+|Minimax M3.1 Flash|$0.05|detected|detected|suggested|
+|DeepSeek V4.1 Flash 1017|$0.03|detected|detected|suggested|
+
+I looked into Artificial Analysis to compare each model intelligence and customize the chart in Figure 16. However, I couldn't
+pick the exact reasoning level, so take this just as reference for each model intelligence.
+
+![](/images/can-cheap-llms-find-security-bugs/artificial-analysis-intelligence-index.png "Figure 16. Artificial Analysis Intelligence Index vs Output Price")
+
 ## Takeaway
 
+I rarely test cheap model to find security bugs other than for scripting or fixing bugs. Finding out that all models could
+(re)discover the security bugs are impressive to me. Of course this test is very limited since it focuses on one file not
+a whole project. I'm doing this to find out tools that could find bugs that linter couldn't do. Linter is free and we can
+run it numerous times, but LLMs especially frontier models, are rarely cheap. Yet this test shows that cheap model can be
+used to find security bugs and the root cause. Though its suggested fix was not quite to the point and used general terms.
+I didn't run the model to fix the bugs because my scenario here what if this model used 'only' for reviewing code.
 
+So that's that, in 2026 the cheap model already capable to find security bugs, also some of those are open weight. The
+question here is, will the small language model capable to find security bugs in the upcoming year? In that case, the cost
+to find security bugs would be similar to run a linter.
