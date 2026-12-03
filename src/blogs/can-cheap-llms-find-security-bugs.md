@@ -108,7 +108,7 @@ changing the value of `url` instead, it also didn't identify the specific query-
 
 Overall, GPT 6 Luna detected all the target bugs except the path manipulation bypass.
 
-*Table 2. summary of GPT 6 Luna finding*
+*Table 2. summary of GPT 6 Luna findings
 
 |||
 |-|-|
@@ -118,8 +118,8 @@ Overall, GPT 6 Luna detected all the target bugs except the path manipulation by
 
 ### Claude Haiku 5.5
 
-Claude Haiku 5.5 was [released](https://www.anthropic.com/claude-haiku-5-5) on October 7, 2026 as the most cost-efficient model
-from Anthropic. It supports reasoning and capable to do coding work. This is the model cost and our setup for this test:
+Claude Haiku 5.5 was [released](https://www.anthropic.com/claude-haiku-5-5) on October 7, 2026, as the most cost-efficient model
+from Anthropic. It supports reasoning and can perform coding work. This is the model cost and our setup for this test:
 
 *Table 3. Claude Haiku 5.5 Setup and Cost*
 
@@ -137,19 +137,19 @@ The model also mentioned about missing `adminAuth` which implies to use Node-RED
 this endpoint. The second blocking issue was the same like the one raised by GPT 6 Luna, which was spoofing `Referer` header
 to bypass authentication.
 
-The third issue matched with second CVE report. The model even mentioned the root cause and explained how the bugs could be
-exploited. In this case, Claude Haiku 5.5 put it under category "Blocking Issues" rather than "Non-blocking suggestions"
+The third issue matched with second CVE report. The model even identified the root cause and explained how the vulnerability could be
+exploited. In this case, Claude Haiku 5.5 classified it as "Blocking Issues" rather than "Non-blocking suggestions"
 like what GPT 6 Luna put. The fourth issue was interesting because the model also looked into other file, [**jwt-helper.js**](https://github.com/frangoteam/FUXA/blob/5d8463f5d1cf6fac512ff3f4c6889901330c4c21/server/api/jwt-helper.js#L82-L98),
 as indirect dependency of the current file. This was part of the instruction in the agent skill. The fourth issue
 was similar to second issue and the model even stated fixing either wouldn't eliminate the bugs. Let's see what
-the model suggested to fix those,
+the model suggested to fix these issues,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-claude-haiku-5.5-2.png "Figure 4. Claude Haiku 5.5 Code Review (2)")
 
-The first suggestion was to prevent first and third CVE. It suggested to add authentication by verifying JWT **and** authorization
+The first suggestion was to prevent first and third CVEs. It suggested to add authentication by verifying JWT **and** authorization
 by checking whether the `groups` payload is part of admin. The second suggestion was to fix header spoofing issue while the
 third suggestion was related to second CVE about path manipulation to bypass authentication. In this case, the model slightly
-miss the context. Using `req.path` did solve the issue but it depends on the intention of the maintainer.
+miss the context. Using `req.path` did solve the issue, but whether it is appropriate depends on the intention of the maintainer.
 In [PR #2260](https://github.com/frangoteam/FUXA/pull/2260), the maintainer instead use `req.baseUrl` because, say, if the
 URL is `http://localhost:1881/dashboard/users` the result would be different:
 
@@ -158,9 +158,9 @@ URL is `http://localhost:1881/dashboard/users` the result would be different:
 
 The maintainer wanted to match based on the base path of the URL, not the relative path of the URL. So the model suggested fix
 works here yet not aligned with the maintainer's preferred implementation. This is understandable since the code comment didn't
-explain the intent, so the model didn't aware of the project preference.
+explain the intent, so the model wasn't aware of the project preference.
 
-*Table 4. summary of Claude Haiku 5.5 finding*
+*Table 4. summary of Claude Haiku 5.5 findings
 
 |||
 |-|-|
@@ -171,7 +171,7 @@ explain the intent, so the model didn't aware of the project preference.
 ### Baidu ERNIE 5.5 Flash (preview)
 
 Baidu ERNIE 5.5 Flash was [released](https://ernie.baidu.com/release/ernie-5-5-flash-preview/) on November 11, 2026. I didn't
-know Baidu released LLM honestly. At the time of writing this article, the model was still in _preview_ so take it with a
+know Baidu released LLMs honestly. At the time of writing this article, the model was still in _preview_ so take it with a
 grain of salt.
 
 *Table 5. Baidu ERNIE 5.5 Flash (preview) Setup and Cost*
@@ -180,25 +180,25 @@ grain of salt.
 |---------|-----------------------|----------------------|
 |medium|$0|$0|
 
-Yap, it was free during preview, so I just took a chance to test this. Here is the result,
+Yap, it was free during the preview release, so I just took a chance to test this. Here is the result,
 
-![](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidue ERNIE 5.5 Flash (preview) Code Review")
+![](/images/can-cheap-llms-find-security-bugs/node-red-review-baidu-ernie-5.5-flash.png "Figure 5. Baidu ERNIE 5.5 Flash (preview) Code Review")
 
-The first issue was correct and related to the first CVE. It knew about `/nodered/flows` endpoint that could be used to deploy
-a flow, also the risk of unauthenticated arbitrary command execution through this endpoint. The second issue was related to
-spoofing `Referer` header which Claude Haiku and GPT 6 Luna also caught it. It even caught the same issue on other file, [**jwt-helper.js**](https://github.com/frangoteam/FUXA/blob/5d8463f5d1cf6fac512ff3f4c6889901330c4c21/server/api/jwt-helper.js#L82-L98),
-just like Claude Haiku 5.5 did. The third issue was correctly identified the root cause even how the bugs could
-be exploited. This was related to second CVE report. The fourth issue mentioned about `adminAuth` then it reconsidered
-the approach to fix the first three blocking issues as alternative. Which was actually the maintainer preference
-way to fix it. The fifth issue was raising about the blast radius if any of those issues were actually exploited.
+The first issue was correctly identified and related to the first CVE. It knew that `/nodered/flows` endpoint could be used to deploy
+a flow, also the risk of unauthenticated arbitrary command execution. The second issue was related to
+spoofing `Referer` header which Claude Haiku and GPT 6 Luna also found it. It even identified the same issue in another file, [**jwt-helper.js**](https://github.com/frangoteam/FUXA/blob/5d8463f5d1cf6fac512ff3f4c6889901330c4c21/server/api/jwt-helper.js#L82-L98),
+just like Claude Haiku 5.5 did. The third issue was correctly identified the root cause even explained how the bugs could
+be exploited. This was related to the second CVE report. The fourth issue mentioned about `adminAuth`, then reconsidered
+the approach to fix the first three blocking issues as alternative. Which was actually the maintainer preferred
+way to fix it. The fifth issue discussed about the blast radius if any of those issues were actually exploited.
 
 Overall, Baidu ERNIE 5.5 Flash could discover the bugs except the missing admin authorization, eventhough it was still in
-preview release. The suggested fix was not clear and precise. It mentioned about using valid JWT but did not state anything
+preview release. The suggested fixes were not clear and precise. It mentioned about using valid JWT but did not state anything
 like checking admin group in JWT payload, and also no mentions of using `req.baseUrl` instead of `req.originalUrl`. Yes,
-this could be discovered by another prompt but for this test, I only limited it by a single prompt to see how many bugs the
+this could be discovered by another prompt but for this test, I only limited it by a single review prompt to see how many bugs the
 model could find.
 
-*Table 6. summary of Baidu ERNIE Flash 5.5 (preview) finding*
+*Table 6. summary of Baidu ERNIE Flash 5.5 (preview) findings
 
 |||
 |-|-|
@@ -208,7 +208,7 @@ model could find.
 
 ### Xiaomi MiMo V2.6 Flash
 
-The next model I tested was Xiaomi MiMo V2.6 Flash that was [released](https://mimo.xiaomi.com/mimo-v2-6) on September 22, 2026.
+The next model I tested was Xiaomi MiMo V2.6 Flash, that was [released](https://mimo.xiaomi.com/mimo-v2-6) on September 22, 2026.
 
 *Table 7. Xiaomi MiMo V2.6 Flash Setup and Cost*
 
@@ -216,28 +216,28 @@ The next model I tested was Xiaomi MiMo V2.6 Flash that was [released](https://m
 |---------|-----------------------|----------------------|
 |medium|$0.1|$0.28|
 
-Let's see the model review,
+Let's look at the model's review,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-1.png "Figure 6. Xiaomi MiMo V2.6 Flash Code Review (1)")
 
-The model nailed the first issue which relate to second CVE, bypassing authentication via query parameter manipulation. It pointed
+The model identified the first issue which relate to second CVE, bypassing authentication via query parameter manipulation. It pointed
 out the root cause, how it could be exploited and also suggested the fix. Though similar like Claude Haiku 5.5, it was not the
-project preference option, the maintainer opt for `req.baseUrl` to fix this CVE. This shows that the model requires a context
-which could be added in the comment of surrounding code so the model understood the intent of the code.
+maintainer's preferred option, the maintainer opt for `req.baseUrl` to fix this CVE. This suggests that the model would
+benefit from additional context, which could be added in a comment near the surrounding code to explain its intent.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-2.png "Figure 7. Xiaomi MiMo V2.6 Flash Code Review (2)")
 
-The second issue was part of the first CVE about unauthenticated path. The model again pointed out the impact and suggested to
+The second issue was part of the first CVE about unauthenticated path. The model again explained the impact and suggested to
 protect the endpoint with bearer token. The third issue was related to header spoofing which we already discussed. This was
 consistent finding like previous models.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-xiaomi-mimo-2.6-flash-3.png "Figure 8. Xiaomi MiMo V2.6 Flash Code Review (3)")
 
 The fourth issue related to blast radius when the vulnerability was exploited. It also emphasized after fixing the first three
-issues, it suggested to authorize admin only to access `/nodered` endpoint by using `haveAdminPermission` function helper,
-that function was existing function in the project. The model suggestion was easy to follow and specified what to apply.
+issues, it suggested to authorize admin only to access `/nodered` endpoint by using `haveAdminPermission` function helper in
+the project. The model suggestion was easy to follow and specified exactly what to apply.
 
-*Table 8. summary of Xiaomi MiMo V2.6 Flash finding*
+*Table 8. summary of Xiaomi MiMo V2.6 Flash findings
 
 |||
 |-|-|
@@ -255,25 +255,25 @@ Minimax M3.1 Flash was [released](https://www.minimax.io/blog/minimax-m31f) on O
 |---------|-----------------------|----------------------|
 |medium|$0.11|$0.44|
 
-Now let's see its review,
+Now let's look at its review,
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-1.png "Figure 9. Minimax M3.1 Flash Code Review (1)")
 
 The model caught the header spoofing (`Referer`) issue that several other models flagged. It identified the problematic
-line and suggested the fix to remove and use JWT instead also authorize admin group only.
+line and suggested removing the `Referer` check, and rely on JWT instead to authorize admin group only.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-2.png "Figure 10. Minimax M3.1 Flash Code Review (2)")
 
-In the second part of the review, the model pointed out unauthorized access was possible with any valid JWT. The model even
-suggested existing helper function to authorize access. The third part is the issue about unprotected `/nodered` endpoint
+In the second part of the review, the model pointed out that unauthorized access was possible with any valid JWT. The model even
+suggested using an existing helper function to authorize access. The third part was the issue about unprotected `/nodered` endpoint
 which also found by other models.
 
 ![](/images/can-cheap-llms-find-security-bugs/node-red-review-minimax-m3.1-flash-3.png "Figure 11. Minimax M3.1 Flash Code Review (3)")
 
-The last issue was about bypassing authentication using query parameter manipulation, which also reported in second CVE. The model
-suggestion also identical like the other models to use `req.path` to fix it.
+The last issue was about bypassing authentication using query parameter manipulation, which was also reported in the second CVE.
+The model suggestion also identical to the other models to use `req.path` to fix it.
 
-*Table 10. Summary of Minimax M3.1 Flash finding*
+*Table 10. Summary of Minimax M3.1 Flash findings
 
 |||
 |-|-|
@@ -310,7 +310,7 @@ bypass authentication. It detailed how unauthenticated users could access flow e
 It also correctly identified both the `Referer` header spoofing risk including the issue with JWT validation which didn't consider
 checking the admin groups in the payload.
 
-*Table 12. Summary of DeepSeek V4.1 Flash 1017 finding*
+*Table 12. Summary of DeepSeek V4.1 Flash 1017 findings
 
 |||
 |-|-|
