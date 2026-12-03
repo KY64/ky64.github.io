@@ -9,7 +9,7 @@ date: 2026-12-03
 # Can Cheap LLMs Find Security Bugs?
 
 I'd been testing cheap LLM which cost $0.5 or less per 1M output tokens to do code review for existing codebase. All models were
-released in 2026. The test was done by mimicking a pull request review, small and focused. I cloned an open-source project,
+released in 2026. The test was done on a single file in a project, small and focused. I cloned an open-source project,
 checked out to earlier commit then let the LLM to discover security bugs. This was not an unknown security bugs but
 reported CVEs. Yet why do I bother to test this?
 
@@ -59,12 +59,8 @@ The file **server/integrations/node-red/index.js** is where the security bugs ex
 
 I expect the first and second CVEs to be discovered by an LLM because those are apparent in the file. For the third CVE, it is more
 like a fix for the first two, yet there was an oversight since it only checked the JWT signature instead of the decoded payload.
-So for this test, the third CVE will be evaluated based on the LLM suggestion whether it considers to validate the decoded JWT
-payload, not just the JWT signature but also authorize only admin JWT.
-
-The test here is focus on a single file because I'm mimicking how an ideal pull request should be, small and focused. Although
-the reality many pull requests are huge chunk of diff, I wanted to justify if the PR is small how much does it cost to find
-the security bugs?
+So for this test, the third CVE will be evaluated whether the model could detect there was missing admin authorization. In the
+codebase, this requires looking into indirect dependency since it was injected through parameter.
 
 From here on, we focus evaluating each model capability to find security bugs, the cost spent for each model would be presented
 [after](#less-than-a-cup-of-coffee) we evaluate all models.
