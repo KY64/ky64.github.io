@@ -3,7 +3,7 @@ layout: 'blog.njk'
 title: Can Cheap LLMs Find Security Bugs?
 description: We often hear about frontier LLM find vulnerabilities which cost a lot of money, can cheaper LLM do it?
 tags: blog
-date: 2026-12-01
+date: 2026-12-03
 ---
 
 # Can Cheap LLMs Find Security Bugs?
