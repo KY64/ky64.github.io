@@ -1,27 +1,26 @@
 ---
 layout: 'blog.njk'
 title: Scam Alert! Advisory Panel Position
-description: A fake advisory panel position with compensation from an hijacked LinkedIn HRD account
+description: A fake advisory panel position offer from an impersonated HRD account in LinkedIn
 tags: blog
 date: 2026-12-21
 ---
 
 # Scam Alert! Advisory Panel Position
 
-I updated my status for a while in LinkedIn to show I'm open to work. Then on Tuesday, December 15, 2026, someone reached out to me
-to offer position as Advisory Panel at a Fintech platform company overseas. The company was legitimate and had been operating
-for over a decade, the person's account had a verified badge in LinkedIn. This was a credible senior recruiter account from
-the company.
+For a while, I had my LinkedIn status set to show I was open to work. Then on Tuesday, December 15, 2026, someone messaged me
+to offer me a position on an advisory panel at an overseas fintech company. The company was legitimate and had been operating
+for over a decade. The message came from a senior recruiter's account with a verified badge on LinkedIn.
 
-However, in the private message the account somehow included a google site link to share the job description and mentioned
-it was a confidential offering. I wonder if the account was actually operated by the same person or not. If this was a
-confidential offering, why the person didn't send it via email? I did ask but never got any reply.
+Yet something was odd. The account's message somehow included a Google Sites link to the job description and described
+the offer as confidential. I wondered whether the real recruiter was actually the person behind the account. If the offer was
+confidential, why the person didn't send it via email? I asked, but I never got any reply.
 
-I'm writing this to share my experience on how I almost got scammed and the trick they used.
+I'm writing this to share how I almost got scammed and the trick they used.
 
-> _**Disclaimer:** The person's LinkedIn account was impersonated, and this post doesn't intend to roast the person who owns it but to
-> give awareness how we should be agile to check and verify every job offering we get from LinkedIn, despite it comes from a
-> legitimate account. I tried to reach out to the person to clarify but seems the account had been deactivated/hidden._
+> _**Disclaimer:** The person's LinkedIn account was impersonated, and this post is not meant to roast the person who owns it but to
+> raise awareness about checking and verifying job offers we receive on LinkedIn, even when it comes from a legitimate account.
+> I tried to contact the recruiter for clarification, but it seems the account has been deactivated or hidden._
 
 ## You've Got A Message!
 
@@ -29,32 +28,32 @@ When I signed in to LinkedIn, I got a message like this:
 
 ![A message offering advisory panel position](/images/scam-alert-advisory-panel-position/a-message.png "Figure 1. A message to offer advisory panel position")
 
-I never heard about Advisory Panel before, neither a company named Adyen. Turns out it was a legitimate company that offer
-Fintech platform [founded](https://www.adyen.com/about) in Amsterdam. The offer seems interesting to me since my background
-was including building payment service in blockchain. I also noticed the badge "Verified recruiter" under her role name and
-shield symbol with a check beside the account's name, indicating it was a verified account. These two were quite convincing
-to lower my skepticism. Until I read the rest of the paragraph.
+I'd never heard of an advisory panel before, or a company named Adyen. It turned out to be a legitimate fintech company
+[founded](https://www.adyen.com/about) in Amsterdam. The offer seemed interesting to me since my background included building
+a blockchain-based payment service. I also noticed the badge "Verified recruiter" under her role name and the shield icon
+beside the account's name, indicating it was a verified account. These two were enough to lower my skepticism.
+Until I read the rest of the paragraph.
 
-![The continuation of message inclduing Google Meet link to book a call](/images/scam-alert-advisory-panel-position/a-link-in-message.png "Figure 2. Continuation of message")
+![The continuation of message including Google Meet link to book a call](/images/scam-alert-advisory-panel-position/a-link-in-message.png "Figure 2. Continuation of message")
 
-I stopped reading right when I saw a link `share.google`. That doesn't look right. It was a link from Google which, so far I
-know, never used to post a job offer. It should be a job portal or their own official domain. So my skepticism rose again,
+I stopped reading right when I saw a link `share.google`. That didn't look right. I had never seen a company use a Google link
+like that to post a job offer. It should be a job portal or their own official domain. My skepticism rose again.
 I felt like this could be a scam. Hence I decided to open a new 'Guest Mode' window to paste the link, just to find out what
-is actually inside. Playing as an amateur detective I guess.
+was actually inside. Playing amateur detective, I guess.
 
-![](/images/scam-alert-advisory-panel-position/job-description-website.png "Figure 3. A job offering hosted in Google Site")
+![](/images/scam-alert-advisory-panel-position/job-description-website.png "Figure 3. A job offering hosted on a Google Sites page")
 
-I was redirected to a Google Sites that contained the job description. For a company as big and tech-savvy like Adyen,
-that was unexpected to happen. They had their own career page under their domain and used an official job portal.
+The link took me to a Google Sites page containing the job description. For a company as big and tech-savvy as Adyen,
+that was unexpected. They had their own career page on their domain and used an official job portal.
 
-The word _'confidential'_ in the corners of the page also increased my doubt. If this was confidential, why not the job
-description was explained through official email address. Before proceeding further, I went back to find more about the account
-to confirm if this was sent by a real person.
+The word _'confidential'_ in the corners of the page also increased my doubt. If the offer was confidential, why didn't they just
+send it through an official email address? Before going further, I returned to the account to confirm if the message was sent by
+the real recruiter who owned the account.
 
 ## Are You Real?
 
-I checked the profile, the location was in San Fransisco Bay Area and graduated from University of California,
-Los Angeles. The "About" section was simple and straightforward. It also has many connections.
+I checked the profile. The person was based in the San Francisco Bay Area and had graduated from the University of California,
+Los Angeles. The "About" section was simple and straightforward. It also had many connections.
 
 ![](/images/scam-alert-advisory-panel-position/linkedin-profile-cropped.png "Figure 4. Recruiter LinkedIn Profile")
 
@@ -62,77 +61,88 @@ I scrolled down to find out the person's experience and it looked much cooler th
 
 ![](/images/scam-alert-advisory-panel-position/linkedin-experience-profile.png "Figure 5. LinkedIn Profile Experience")
 
-As I kept scrolling down beyond the experience section, what's surprised me was the account had LinkedIn certificate. I thought
-this could be just a fake one, like a PDF or uploaded image. Yet it wasn't, the certificate looked legitimate and I already
-checked the LinkedIn URL pointed to this certificate.
+As I kept scrolling down beyond the experience section, what surprised me was that the account had a LinkedIn certificate.
+I thought this could be just a fake one, like a PDF or uploaded image.
 
 ![](/images/scam-alert-advisory-panel-position/linkedin-certificate.png "Figure 6. LinkedIn Certificate")
 
-The completion date also seems it was already done few years ago. The persons seems did really put an effort to add
-credibility.
+It was a legitimate certificate and I verified that the LinkedIn URL pointed to it. The completion date also showed that it
+had been issued a few years earlier.
 
-Beside that, I also looked into the account posts, trying to find pattern whether there was any older posts that could
-convince me if this account was a real person and a legitimate recruiter.
+Besides that, I also looked into the account posts, trying to find patterns in the older posts that could convince me that this
+account belonged to a real person and a legitimate recruiter.
 
 ![](/images/scam-alert-advisory-panel-position/account-posts.png "Figure 7. Old Posts")
 
-I stumbled into these posts. Hiring announcements. It had consistent patterns, the recruiter used `greenhouse.io`
-to recruit talents. There was also a timeline gap between annoucements. This told me the account was actually a
-legitimate recruiter. Yet I kept wondering why all of sudden the account offered a job that was hosted it on Google Sites?
+I stumbled into these posts. Hiring announcements. The posts had a consistent pattern: the recruiter used `greenhouse.io`
+to recruit talents. There was also a timeline gap between announcements. I visited the company career [page](https://careers.adyen.com/)
+and tried to click on some of the job openings. All of them pointed to `greenhouse.io`. I asked an AI agent to check each
+of the job openings and visit the links. It told me Adyen was using Greenhouse as its recruitment tool provider, which was
+also [stated](https://www.adyen.com/policies-and-disclaimer/applicant-privacy-notice#:~:text=recruitment%20tool%20provider-,Greenhouse,-\(who%20has%20access)
+in its privacy notice. If this was the case, then why did the account all of a sudden offer a job where the details were hosted on
+a Google Sites page?
 
-Since this moment, my suspicious was this account could be hijacked. It was a legitimate account but 'who' was behind the
-account was somebody else. They took advatange from the account credibility and launched their operation.
+![](/images/scam-alert-advisory-panel-position/privacy-notice.png "Figure 8. Snippet of Adyen Privacy Notice")
+
+From that moment on, my suspicious was that this account could be misused.
 
 ## Getting Curious
 
-I went back to the job description on Google site, not for interest but curious how this hiring operation worked.
+I went back to the job description on Google Sites, not because I was interested, but just curious how this hiring operation
+worked.
 
-After clicking 'Register Interest' button as shown on Figure 3, it asked me to fill a form with my identity, email and LinkedIn
+After clicking 'Register Interest' button as shown on Figure 3, it asked me to fill out a form with my identity, email and LinkedIn
 profile URL.
 
-![](/images/scam-alert-advisory-panel-position/input-identity.png "Figure 8. Identity Form")
+![](/images/scam-alert-advisory-panel-position/input-identity.png "Figure 9. Identity Form")
 
-I no longer had any interest to put my details here so I just use random two letters as the name, an invalid email, and the
+I no longer had any interest in putting my details there, so I just used random two letters as the name, an invalid email, and the
 recruiter's LinkedIn URL.
 
-![](/images/scam-alert-advisory-panel-position/after-submitting-identity.png "Figure 9. After Submitting Identity")
+![](/images/scam-alert-advisory-panel-position/after-submitting-identity.png "Figure 10. After Submitting Identity")
 
-Oh, it worked? Well, that's a relief. Alright, let's see what happen if I click the button.
+Oh, it worked? Well, that's a relief. Alright, let's see what happens if I click the button.
 
-![](/images/scam-alert-advisory-panel-position/google-meet-clone.png "Figure 10. Google Meet Clone")
+![](/images/scam-alert-advisory-panel-position/google-meet-clone.png "Figure 11. Google Meet Clone")
 
-Hold on, was this Google Meet? I kept glancing between the URL and the logo. My lips couldn't resist to be pulled wide, amused
-by how much effort they put an effort into this. What's interesting here was the embedded photo was exactly the one used
-in the real Google Meet. Using visual cue to show its legitimacy. Yet the DNS couldn't lie.
+Hold on, was this Google Meet? I kept glancing between the URL and the logo. The Google Meet hostname should be `meet.google.com`
+yet this site's hostname was `sites.google.com`. What's interesting here was that the embedded photo was exactly the same as
+the one used in real Google Meet. It used a visual cue to show its legitimacy. Yet while one is real, the other was just
+a Google Sites page imitating Google Meet.
 
 After staring at the cloning page for a while, I clicked the button to schedule a meeting.
 
-![](/images/scam-alert-advisory-panel-position/setup-schedule.png "Figure 11. Setup Meeting Schedule")
+![](/images/scam-alert-advisory-panel-position/setup-schedule.png "Figure 12. Setup Meeting Schedule")
 
-I didn't know if this was the flow in real Google Meet, it had been a while I haven't used Google Meet. The last time I used
-it, the scheduling was always done using Google Calendar and the UI wasn't exactly like this. So on a whim, I chose christmas
-as the best time to have serious job interview. Just to look busy, I hope.
+I didn't know if this was the flow in real Google Meet. It had been a while since I had used Google Meet. The last time I used
+it, the scheduling was always done using Google Calendar and the UI wasn't exactly like this. So on a whim, I chose Christmas
+as the best time to have a serious job interview. Just to look busy, I hope.
 
-![](/images/scam-alert-advisory-panel-position/google-meet-identity-form.png "Figure 12. Google Meet Clone Identity Form")
+![](/images/scam-alert-advisory-panel-position/google-meet-identity-form.png "Figure 13. Google Meet Clone Identity Form")
 
-After choosing the interview date, I faced with another form to fill my identity, email address, phone number, and
+After choosing the interview date, I was faced with another form asking for my identity, email address, phone number, and
 additional notes.
 
-I admitted this was redundant, I already filled it before. Except this was requesting a phone number. Which is quite alarming
-since it may be used to sent MFA code.
+I admitted this was redundant. I had already filled it in before. Except this one  asked for a phone number, which is quite
+alarming since it may be used to send an MFA code.
 
-So I stopped to explore more at this point. I have no more interest to continue clicking around. Instead, I replied the chat
-by asking if the offer could be sent through email instead. So I can tell from the email address if it was legitimate.
+So I stopped exploring at this point. I had no more interest in clicking around. Instead, I replied in the chat
+by asking if the offer could be sent through email instead. So I could tell from the email address whether it was legitimate.
 
 ## Revelation
 
 Around Friday, December 18, 2026. If I remembered correctly, I went back to LinkedIn to check any new message. I didn't get
 any reply. So I looked into the account's post again if there was any news. Turned out, my suspicion was confirmed.
 
-![](/images/scam-alert-advisory-panel-position/announcement.png "Figure 13. Clarification Post from Recruiter Account")
+![](/images/scam-alert-advisory-panel-position/announcement.png "Figure 14. Clarification Post from Recruiter Account")
 
-The owner stated someone was impersonating the owner using the account. That was quite unfortunate. I wanted to know how
-it could happen and when she started notice it, yet seems the account was unreachable at the time I'm writing this.
+The owner stated:
+
+> _Hi LinkedIn network - If you recently received a message from me inviting you to join an advisory panel, please disregard it.
+> Do not click any links or share personal information. It’s come to my attention that **someone is impersonating me online.**"_
+
+That was quite unfortunate. I wanted to know how it could happen and when she started notice it, yet seems the account was
+unreachable at the time I'm writing this.
 
 Anyway, I felt thankful for the owner to notice it then post a clarification so it cleared up any suspicion. Apparently,
 I wasn't the only one, some people posted a comment to share their screenshots and told her their experience.
@@ -146,11 +156,22 @@ Since then, I always being skeptical when someone I didn't know suddenly offered
 to connect with me before sending me a message. This ever happened after I ignored it for weeks then accepted the connection.
 The account suddenly sent a chat to request my expertise to work on a project.
 
-So lessons to take:
+Here are the lessons I take from this experience:
 
-1. Stop looking at the money, this is usually the trigger that could trap our brain to accept it.
-2. Check the profile, even a legitimate recruiter account could be hijacked so look at the patterns from old posts and experiences.
-3. Verify the official recruitment channel, this should be obvious since every company should have an official job portal.
-4. Ask to reach out from email if possible, this could help us to easily catch the odds if they happen to send from personal email.
+1. **Verify the offer through the company's official recruitment channel.** Do not rely only on the link sent in the message.
+Find the company's career page yourself and check whether the role is listed there. In my case, Adyen's career page and
+privacy notice showed that the company used Greenhouse, while this offer asked me to continue through Google Sites.
+
+2. **A legitimate account does not always mean a legitimate offer.** The profile, certificate, and old posts made the recruiter's
+account convincing, but those facts did not prove who was sending the current message. Looking at someone's history can give us
+clues, but it should not be the only way we verify an offer.
+
+3. **Pay attention when the recruitment process does not match the company's usual process.** A confidential role or an overseas
+position is not automatically a scam. But when an unexpected link and an unusual process appear together, slow down and ask
+more questions.
+
+4. **Use email as an additional check, not the only check.** It should be normal to prefer if the offer to be sent from an official
+company email. It can help us notice something odd. But we should still verify the role through the company's own career page or
+official job portal.
 
 More guide to help us staying sharp when considering job offering can be found [here](https://unemployment.vidol.gov/wp-content/uploads/Employment-Scams.pdf).
