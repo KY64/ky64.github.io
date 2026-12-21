@@ -84,7 +84,7 @@ a Google Sites page?
 
 ![Adyen's applicant privacy notice under "When you provide DEI Information to us," with "Greenhouse" highlighted as its recruitment tool provider.](/images/scam-alert-advisory-panel-position/applicant-privacy-notice.png "Figure 8. Snippet of Adyen Hiring Privacy Notice")
 
-From that moment on, my suspicioun was that this account could be misused.
+From that moment on, my suspicion was that this account could be misused.
 
 ## Getting Curious
 
@@ -136,7 +136,7 @@ which mentioned they were using Zoom to do interview.
 
 ## Revelation
 
-Around Friday, December 18, 2026, If I remembered correctly, I went back to LinkedIn to check for any new messages. I didn't
+Around Friday, December 18, 2026, If I remember correctly, I went back to LinkedIn to check for any new messages. I didn't
 get any reply. So I looked at the account's posts again to see if there was any news. It turned out my suspicion was confirmed.
 
 ![LinkedIn post from Lior Flint warning her network to disregard advisory panel messages and stating that someone is impersonating her online.](/images/scam-alert-advisory-panel-position/announcement.png "Figure 15. Clarification Post from Recruiter Account")
