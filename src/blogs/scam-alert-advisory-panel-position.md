@@ -84,7 +84,7 @@ a Google Sites page?
 
 ![Adyen's applicant privacy notice under "When you provide DEI Information to us," with "Greenhouse" highlighted as its recruitment tool provider.](/images/scam-alert-advisory-panel-position/applicant-privacy-notice.png "Figure 8. Snippet of Adyen Hiring Privacy Notice")
 
-From that moment on, my suspicious was that this account could be misused.
+From that moment on, my suspicioun was that this account could be misused.
 
 ## Getting Curious
 
