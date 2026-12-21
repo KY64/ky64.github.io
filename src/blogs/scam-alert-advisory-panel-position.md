@@ -9,17 +9,17 @@ date: 2026-12-21
 # Scam Alert! Advisory Panel Position
 
 I updated my status for a while in LinkedIn to show I'm open to work. Then on Tuesday, December 15, 2026, someone reached out to me
-to offer position as Advisory Panel at a Fintech platform company overseas. The company looked legitimate and had been operating
-for over a decade, the person's account also looked reliable with legitimate LinkedIn certificate and a normal chronological posts
-containing open positions in the company. A typical HRD activity in LinkedIn.
+to offer position as Advisory Panel at a Fintech platform company overseas. The company was legitimate and had been operating
+for over a decade, the person's account had a verified badge in LinkedIn. This was a credible senior recruiter account from
+the company.
 
-Yet the odd was, even if the account was legitimate, it somehow placed a google site link to share the job description
-and mentioned it was a confidential offering. If this was confidential, why it wasn't sent through email instead? I did ask
-in the chat and never got replied.
+However, in the private message the account somehow included a google site link to share the job description and mentioned
+it was a confidential offering. I wonder if the account was actually operated by the same person or not. If this was a
+confidential offering, why the person didn't send it via email? I did ask but never got any reply.
 
 I'm writing this to share my experience on how I almost got scammed and the trick they used.
 
-> _**Disclaimer:** The person's LinkedIn account was hijacked, and this post doesn't intend to roast the person who owns it but to
+> _**Disclaimer:** The person's LinkedIn account was impersonated, and this post doesn't intend to roast the person who owns it but to
 > give awareness how we should be agile to check and verify every job offering we get from LinkedIn, despite it comes from a
 > legitimate account. I tried to reach out to the person to clarify but seems the account had been deactivated/hidden._
 
