@@ -44,13 +44,12 @@ is actually inside. Playing as an amateur detective I guess.
 
 ![](/images/scam-alert-advisory-panel-position/job-description-website.png "Figure 3. A job offering hosted in Google Site")
 
-One habit everytime I got suspicious from a link is always looking at the URL as the first thing to verify. Google sites should
-not be used to host job description, even a link to invite a google meet. For a company as big and tech-savvy like Adyen, that
-is unlikely to happen.
+I was redirected to a Google Sites that contained the job description. For a company as big and tech-savvy like Adyen,
+that was unexpected to happen. They had their own career page under their domain and used an official job portal.
 
-I find the word _'confidential'_ being put on the corners is weird since this should be sent through email if it is, which
-is more personal and formal. Before proceeding further, I go back to find more about the account to confirm if this was sent
-by a real person.
+The word _'confidential'_ in the corners of the page also increased my doubt. If this was confidential, why not the job
+description was explained through official email address. Before proceeding further, I went back to find more about the account
+to confirm if this was sent by a real person.
 
 ## Are You Real?
 
