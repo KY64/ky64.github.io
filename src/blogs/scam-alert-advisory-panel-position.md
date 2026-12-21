@@ -91,7 +91,7 @@ From that moment on, my suspicious was that this account could be misused.
 I went back to the job description on Google Sites, not because I was interested, but just curious how this hiring operation
 worked.
 
-After clicking 'Register Interest' button as shown on Figure 3, it asked me to fill out a form with my identity, email and LinkedIn
+After clicking the 'Register Interest' button as shown on Figure 3, it asked me to fill out a form with my identity, email and LinkedIn
 profile URL.
 
 ![](/images/scam-alert-advisory-panel-position/input-identity.png "Figure 9. Identity Form")
@@ -106,7 +106,7 @@ Oh, it worked? Well, that's a relief. Alright, let's see what happens if I click
 ![](/images/scam-alert-advisory-panel-position/google-meet-clone.png "Figure 11. Google Meet Clone")
 
 Hold on, was this Google Meet? I kept glancing between the URL and the logo. The Google Meet hostname should be `meet.google.com`
-yet this site's hostname was `sites.google.com`. What's interesting here was that the embedded photo was exactly the same as
+yet this site's hostname was `sites.google.com`. What was interesting here was that the embedded photo was exactly the same as
 the one used in real Google Meet. It used a visual cue to show its legitimacy. Yet while one is real, the other was just
 a Google Sites page imitating Google Meet.
 
@@ -123,29 +123,29 @@ as the best time to have a serious job interview. Just to look busy, I hope.
 After choosing the interview date, I was faced with another form asking for my identity, email address, phone number, and
 additional notes.
 
-I admitted this was redundant. I had already filled it in before. Except this one  asked for a phone number, which is quite
+I admitted this was redundant. I had already filled it in before. Except this one asked for a phone number, which is quite
 alarming since it may be used to send an MFA code.
 
-So I stopped exploring at this point. I had no more interest in clicking around. Instead, I replied in the chat
-by asking if the offer could be sent through email instead. So I could tell from the email address whether it was legitimate.
+So I stopped exploring at this point. I had no more interest in clicking around. Instead, I replied in the chat by asking if
+the offer could be sent through email. So I could tell from the email address whether it was legitimate.
 
 ## Revelation
 
-Around Friday, December 18, 2026. If I remembered correctly, I went back to LinkedIn to check any new message. I didn't get
-any reply. So I looked into the account's post again if there was any news. Turned out, my suspicion was confirmed.
+Around Friday, December 18, 2026, If I remembered correctly, I went back to LinkedIn to check for any new messages. I didn't
+get any reply. So I looked at the account's posts again to see if there was any news. It turned out my suspicion was confirmed.
 
 ![](/images/scam-alert-advisory-panel-position/announcement.png "Figure 14. Clarification Post from Recruiter Account")
 
 The owner stated:
 
-> _Hi LinkedIn network - If you recently received a message from me inviting you to join an advisory panel, please disregard it.
-> Do not click any links or share personal information. It’s come to my attention that **someone is impersonating me online.**"_
+> _"Hi LinkedIn network - If you recently received a message from me inviting you to join an advisory panel, please disregard it._
+> _Do not click any links or share personal information. It’s come to my attention that **someone is impersonating me online.**"_
 
-That was quite unfortunate. I wanted to know how it could happen and when she started notice it, yet seems the account was
-unreachable at the time I'm writing this.
+That was quite unfortunate. I wanted to know how it could happen and when she first noticed it, yet the account seemed to be
+unreachable when I was writing this.
 
-Anyway, I felt thankful for the owner to notice it then post a clarification so it cleared up any suspicion. Apparently,
-I wasn't the only one, some people posted a comment to share their screenshots and told her their experience.
+Anyway, I was thankful that the owner noticed it and posted a clarification. It cleared up any suspicion. Apparently,
+I wasn't the only one. Some people posted comments sharing their screenshots and told her about their experiences.
 
 ## Lessons
 
