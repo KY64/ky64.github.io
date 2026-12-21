@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import CleanCSS from "clean-css";
 import markdownIt from "markdown-it";
 
@@ -153,6 +156,32 @@ export default function (eleventyConfig) {
     if (!caption) return `${trigger}${overlay}`;
     return `<figure>${trigger}${overlay}<figcaption>${md.utils.escapeHtml(caption)}</figcaption></figure>`;
   };
+
+  // GitHub Pages serves every file with a fixed `Cache-Control:
+  // max-age=600` and offers no way to set custom headers, so a replaced
+  // image at the same URL can stay stale in browser and CDN caches.
+  // Append a short content hash to /images/ URLs in rendered HTML
+  // (?v=...): when the image bytes change, the URL changes and every
+  // cache misses automatically. Pages ignores the query and serves the
+  // same file. No Markdown changes are needed when updating an image.
+  const imageHashCache = new Map();
+  const imageVersion = (src) => {
+    if (!imageHashCache.has(src)) {
+      const file = path.join(process.cwd(), "src", src);
+      const hash = existsSync(file)
+        ? createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8)
+        : "missing";
+      imageHashCache.set(src, hash);
+    }
+    return imageHashCache.get(src);
+  };
+  eleventyConfig.addTransform("imageCacheBust", function (content) {
+    if (!this.page?.outputPath?.endsWith(".html")) return content;
+    return content.replace(
+      /(<img[^>]*\ssrc=")(\/images\/[^"?]+)(\?[^"]*)?(")/g,
+      (_match, prefix, src, _query, suffix) => `${prefix}${src}?v=${imageVersion(src)}${suffix}`,
+    );
+  });
 
   eleventyConfig.setLibrary("md", md);
 }
