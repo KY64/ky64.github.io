@@ -176,7 +176,8 @@ export default function (eleventyConfig) {
     return imageHashCache.get(src);
   };
   eleventyConfig.addTransform("imageCacheBust", function (content) {
-    if (!this.page?.outputPath?.endsWith(".html")) return content;
+    const outputPath = this.page?.outputPath;
+    if (typeof outputPath !== "string" || !outputPath.endsWith(".html")) return content;
     return content.replace(
       /(<img[^>]*\ssrc=")(\/images\/[^"?]+)(\?[^"]*)?(")/g,
       (_match, prefix, src, _query, suffix) => `${prefix}${src}?v=${imageVersion(src)}${suffix}`,
