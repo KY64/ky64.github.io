@@ -78,7 +78,7 @@ I stumbled into these posts. Hiring announcements. The posts had a consistent pa
 to recruit talents. There was also a timeline gap between announcements. I visited the company career [page](https://careers.adyen.com/)
 and tried to click on some of the job openings. All of them pointed to `greenhouse.io`. I asked an AI agent to check each
 of the job openings and visit the links. It told me Adyen was using Greenhouse as its recruitment tool provider, which was
-also [stated](https://www.adyen.com/policies-and-disclaimer/applicant-privacy-notice#:~:text=recruitment%20tool%20provider-,Greenhouse,-(who%20has%20access)
+also [stated](https://www.adyen.com/policies-and-disclaimer/applicant-privacy-notice#:~:text=recruitment%20tool%20provider-,Greenhouse,-\(who%20has%20access)
 in its privacy notice. If this was the case, then why did the account all of a sudden offer a job where the details were hosted on
 a Google Sites page?
 
