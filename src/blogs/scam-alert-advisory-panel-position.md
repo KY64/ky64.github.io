@@ -26,7 +26,7 @@ I'm writing this to share how I almost got scammed and the trick they used.
 
 When I signed in to LinkedIn, I got a message like this:
 
-![LinkedIn message from Lior Flint with a "Verified recruiter" badge and shield icon, offering a compensated advisory panel role at Adyen](/images/scam-alert-advisory-panel-position/a-message.png "Figure 1. A message to offer advisory panel position")
+![LinkedIn message from a recruiter account with a "Verified recruiter" badge and shield icon, offering a compensated advisory panel role at Adyen.](/images/scam-alert-advisory-panel-position/a-message.png "Figure 1. A message to offer advisory panel position")
 
 I'd never heard of an advisory panel before, or a company named Adyen. It turned out to be a legitimate fintech company
 [founded](https://www.adyen.com/about) in Amsterdam. The offer seemed interesting to me since my background included building
@@ -34,7 +34,7 @@ a blockchain-based payment service. I also noticed the badge "Verified recruiter
 beside the account's name, indicating it was a verified account. These two were enough to lower my skepticism.
 Until I read the rest of the paragraph.
 
-![Continuation of Lior Flint's LinkedIn message detailing payment options and a share.google link to book a 30-minute Google Meet call.](/images/scam-alert-advisory-panel-position/a-link-in-message.png "Figure 2. Continuation of message")
+![Continuation of the LinkedIn message detailing payment options and a share.google link to book a 30-minute Google Meet call.](/images/scam-alert-advisory-panel-position/a-link-in-message.png "Figure 2. Continuation of message")
 
 I stopped reading right when I saw a link `share.google`. That didn't look right. I had never seen a company use a Google link
 like that to post a job offer. It should be a job portal or their own official domain. My skepticism rose again.
@@ -55,16 +55,16 @@ the real recruiter who owned the account.
 I checked the profile. The person was based in the San Francisco Bay Area and had graduated from the University of California,
 Los Angeles. The "About" section was simple and straightforward. It also had many connections.
 
-![Lior Flint's LinkedIn profile showing a verified shield icon, Senior Recruiter at Adyen, UCLA, 500+ connections, and a brief About section.](/images/scam-alert-advisory-panel-position/linkedin-profile-cropped.png "Figure 4. Recruiter LinkedIn Profile")
+![Recruiter's LinkedIn profile showing a verified shield icon, Senior Recruiter at Adyen, UCLA, 500+ connections, and a brief About section.](/images/scam-alert-advisory-panel-position/linkedin-profile-cropped.png "Figure 4. Recruiter LinkedIn Profile")
 
 I scrolled down to find out the person's experience and it looked much cooler than mine.
 
-![Lior Flint's LinkedIn Experience section listing roles at Adyen, Gates Foundation, Amazon, and Flique Editorial.](/images/scam-alert-advisory-panel-position/linkedin-experience-profile.png "Figure 5. LinkedIn Profile Experience")
+![Recruiter's LinkedIn Experience section listing roles at Adyen, Gates Foundation, Amazon, and Flique Editorial.](/images/scam-alert-advisory-panel-position/linkedin-experience-profile.png "Figure 5. LinkedIn Profile Experience")
 
 As I kept scrolling down beyond the experience section, what surprised me was that the account had a LinkedIn certificate.
 I thought this could be just a fake one, like a PDF or uploaded image.
 
-![LinkedIn Learning Certificate of Completion for Lior Flint in "Project Management Foundations: Requirements," dated November 21, 2022.](/images/scam-alert-advisory-panel-position/linkedin-certificate.png "Figure 6. LinkedIn Certificate")
+![LinkedIn Learning Certificate of Completion in "Project Management Foundations: Requirements," dated November 21, 2022.](/images/scam-alert-advisory-panel-position/linkedin-certificate.png "Figure 6. LinkedIn Certificate")
 
 It was a legitimate certificate and I verified that the LinkedIn URL pointed to it. The completion date also showed that it
 had been issued a few years earlier.
@@ -72,7 +72,7 @@ had been issued a few years earlier.
 Besides that, I also looked into the account posts, trying to find patterns in the older posts that could convince me that this
 account belonged to a real person and a legitimate recruiter.
 
-![Lior Flint's LinkedIn activity feed showing past hiring posts from 6 to 7 months ago, each linking to job-boards.greenhouse.io.](/images/scam-alert-advisory-panel-position/account-posts.png "Figure 7. Old Posts")
+![Recruiter's LinkedIn activity feed showing past hiring posts from 6 to 7 months ago, each linking to job-boards.greenhouse.io.](/images/scam-alert-advisory-panel-position/account-posts.png "Figure 7. Old Posts")
 
 I stumbled into these posts. Hiring announcements. The posts had a consistent pattern: the recruiter used `greenhouse.io`
 to recruit talents. There was also a timeline gap between announcements. I visited the company career [page](https://careers.adyen.com/)
@@ -139,7 +139,7 @@ which mentioned they were using Zoom to do interview.
 Around Friday, December 18, 2026, If I remember correctly, I went back to LinkedIn to check for any new messages. I didn't
 get any reply. So I looked at the account's posts again to see if there was any news. It turned out my suspicion was confirmed.
 
-![LinkedIn post from Lior Flint warning her network to disregard advisory panel messages and stating that someone is impersonating her online.](/images/scam-alert-advisory-panel-position/announcement.png "Figure 15. Clarification Post from Recruiter Account")
+![Clarification post from the recruiter's LinkedIn account warning their network to disregard advisory panel messages and noting online impersonation.](/images/scam-alert-advisory-panel-position/announcement.png "Figure 15. Clarification Post from Recruiter Account")
 
 The owner stated:
 
