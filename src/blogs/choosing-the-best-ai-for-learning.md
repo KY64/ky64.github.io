@@ -64,6 +64,11 @@ and understand tradeoff. I choose a model with strong reasoning capabilities tha
 challenge my assumptions, and point out logical flaws. I use Qwen here as well, giving it a custom prompt
 to turn it into a thorough examiner.
 
+> _**Update December 24, 2026**: Since the release of [Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+> and [Task mode](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/) feature in Gemini App, 
+> I started using Gemini for all types of learning. It has better context understanding and higher intelligence. Not to mention
+> the response speed is superb._
+
 ## Beyond Default
 
 Most people repeatedly typing instructions like 'keep it brief' or 'explain simply' in every new
