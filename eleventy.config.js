@@ -108,6 +108,9 @@ export default function (eleventyConfig) {
   // figure with a visible caption, so posts stay plain Markdown:
   //   ![alt](/images/post/a.png)              -> lightbox image
   //   ![alt](/images/post/a.png "Figure 1.")  -> lightbox image + figcaption
+  // Captions are plain text (image titles are never parsed as Markdown),
+  // except [text](https://...) which is converted to a real link so
+  // sources can be cited inline, e.g. "Figure 1. Roadmap [(source)](url)".
   // Images outside /images/ (badges, avatars) and images already inside a
   // link are passed through untouched. The overlay has an empty alt so
   // screen readers do not announce the same image twice.
@@ -136,6 +139,13 @@ export default function (eleventyConfig) {
 
     const alt = token.content || "";
     const caption = (token.attrGet("title") || "").trim();
+    // Escape first, then turn [text](https://...) into a link. Escaping
+    // before replacing keeps any other caption text inert, and a URL
+    // containing & stays valid as &amp; inside the href attribute.
+    const captionHtml = md.utils.escapeHtml(caption).replace(
+      /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>',
+    );
 
     // Same image twice in one post gets a numbered id so both stay unique.
     env.lightboxSeq = env.lightboxSeq || new Map();
@@ -154,7 +164,7 @@ export default function (eleventyConfig) {
     const overlay = `<img popover id="${id}" src="${md.utils.escapeHtml(src)}" alt="">`;
 
     if (!caption) return `${trigger}${overlay}`;
-    return `<figure>${trigger}${overlay}<figcaption>${md.utils.escapeHtml(caption)}</figcaption></figure>`;
+    return `<figure>${trigger}${overlay}<figcaption>${captionHtml}</figcaption></figure>`;
   };
 
   // GitHub Pages serves every file with a fixed `Cache-Control:
