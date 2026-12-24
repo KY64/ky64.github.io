@@ -42,4 +42,4 @@ A few months passed, I saw people in LinkedIn started showcasing their craft usi
 me to checkout a website. It was a live tracking [website](https://opentransum.randspace0.com/) of public transportation
 on almost every region, except my city. It showed the map, but was not tracking the movement. Weeks after, I stumbled upon
 yet another website. This time, it was specifically focus on public transportation in my city. There were TWO of them,
-klacak.id and tfsurabaya.web.id. Both were live tracking the transportation movement. Someone already solved the problem!
+klacak.id and tfsurabaya.web.id. Both were live tracking the public transportation movement. Someone already solved the problem!
