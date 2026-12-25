@@ -23,7 +23,7 @@ hobby project. So I tried to find alternatives to cut cost.
 
 I write this for myself about what I had done to circumvent the free limit and why it's still fail.
 
-![](/images/failed-attempt-getting-direction-without-a-map/cropped-roadmap.png "Figure 1. Public Transportation Roadmap ([source](https://drive.google.com/file/d/1ItGg1wTeG_AGRnDy7ou7pl6NY2oATm0S/view?pli=1))")
+![](/images/failed-attempt-getting-direction-without-a-map/cropped-roadmap.png "Figure 1. Public transportation roadmap ([source](https://drive.google.com/file/d/1ItGg1wTeG_AGRnDy7ou7pl6NY2oATm0S/view?pli=1))")
 
 ## Backlog
 
@@ -65,8 +65,8 @@ even put an estimated speed for each vehicle. We could click each bus stop repre
 I started to think there was no point to continue my idea. Until I tried to look for navigation feature.
 
 Unlike Google Maps where we can search our destination and it will tell us which bus stops we need to stop by. The website didn't
-have that yet, we needed to know which transport would stop near our destination. Which means, we had to open each route
-and checked if that route was what we looked for.
+have that yet, we needed to know which bus would stop near our destination. Which means, we had to open each route and checked
+if that route was what we looked for.
 
 Knowing that someone could make this, there was no reason to think it was not possible. I emailed one of the creator to ask
 whether they had an API that I could use for my website. Despite I could see the request through my browser, I should ask them
@@ -75,3 +75,70 @@ first if I could use any. No response after a week.
 ![](/images/failed-attempt-getting-direction-without-a-map/klacak-web.png "Figure 3. Screenshot of klacak.id")
 
 ## Being Pragmatic
+
+Their websites solved many issues that I mentioned except the third one. People who couldn't read map wouldn't be able to
+use it. So my idea was much simpler, people typed their origin and destination then they would get a list of steps they needed
+to follow. No interactive map, or animated bus, just neatly organised text.
+
+![](/images/failed-attempt-getting-direction-without-a-map/experimental-user-flow.png "Figure 4. User flow for navigation feature")
+
+As we can see on Figure 4, the new feature will be a dedicated page for helping user navigated using public transportation in
+the city. People who visited the website could also download the PDF map file if they prefer for offline navigation. There are
+several problems need to be addressed before adding the navigation feature.
+
+### Finding The Best Route
+
+When I wanted to go somewhere with a bus, I looked into the map which bus stop nearby that would take me there. Usually I
+compared between Google Maps suggestion and the roadmap in the PDF. Quite often, Google Maps could help me find the best
+route. However, on some case there was a better route that was not part of its suggestions.
+
+![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon.png "Figure 5. Transit suggestion from ITS to Pakuwon Mall")
+
+Let's take a look at Figure 5, I picked a random origin from a university named [ITS](https://www.its.ac.id/en/) and the
+destination was [Pakuwon Mall](https://pakuwonmall.com/). The bus stop in ITS was used as transit to 4 routes, yet only one
+route would take people to Pakuwon Mall. In this case, Google Maps was able to suggest the fastest route and which bus we
+need to take.
+
+While R2 was indeed the best route to reach Pakuwon Mall, it missed a subtle detail which often cause people faced with
+bigger hurdle after dropping from the last stop.
+
+![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon-last-stop.png "Figure 6. The bus last stop to reach Pakuwon Mall")
+
+Notice "PTC B" in Figure 6? That was what Google Maps suggested people to drop there. At a glance, that made sense since the
+mall was just across the bus stop. They could just walk, right?
+
+![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-streetview.png "Figure 7. Streetview of the last bus stop to Pakuwon Mall")
+
+_"Ey yo! Why do we dropped here?"_ that was my impression when I checked the last stop in Google Maps. The building across there
+in Figure 7 was Pakuwon Mall but that street wasn't meant for people to cross the street. A lot of moderate speed traffic
+with no zebra cross and pedestrian overpass. People who never ride a bus before always got tricked to drop here, then faced
+with a bigger hurdle to risk their life as the fun awaited before their eyes. Just because Google Maps told them so.
+
+So what did people learn from Google Maps? Let's take a look at the roadmap created by community which based on update from
+government.
+
+![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-roadmap.png "Figure 8. Roadmap of bus stop near Pakuwon Mall")
+
+On Figure 8, the route for bus R2 was the one people took to reach Pakuwon Mall from ITS. The label pointed where the bus stop
+suggested by Google Maps. The reality was, there was another bus stop which much closer to Pakuwon Mall so people didn't need
+to risk their life crossing the roundabout street. However, as shown on the roadmap, the bus had to go further before making
+a U-turn to where people usually dropped, which was where the dedicated bus stop for Pakuwon Mall was.
+
+That was the challenge when relying on Google Maps for finding transit route, some suggestions were a bit off. I tried to
+report the issue but couldn't find a way to do it.
+
+### Inclusive Area
+
+The next problem here was how to limit the search only within the city area. I was so naive and thought I needed to index all
+street names, district, and places in the city. The plan was to scour the government public data and hoped for the best. However,
+why didn't I ask a second opinion from the one who already slurped most information in the internet, LLM.
+
+The suggestion was to consider geoboundary.
+
+## Where Do We Stop?
+
+## Here Comes A Doubt
+
+When Google Maps was not keeping up with the latest roadmap.
+
+## Meh
