@@ -238,4 +238,33 @@ I was still aware on Google Maps limitation when suggesting transit route, that 
 to achieve. However, I didn't want to release this yet because of issues that I already mentioned in the [Backlog](#backlog)
 section before.
 
+At the time I was doing this experiment, there were two new routes for our public transportations, FD13 and FD14. When I tried
+to check in Google Maps, those routes didn't exist yet. Which means, people who lived close to the new bus stop wouldn't be
+suggested to wait there. They instead suggested to move, maybe hundred meters away from their place to ride a bus. I didn't
+want that to happen.
+
+So I was thinking, what if I just collected all coordinates of each bus stop so I could stop relying on Google Maps to get
+direction? The idea was, Google Maps only return the coordinate for origin and destination. After that, I used an algorithm
+to find nearby bus stops where there was a bus that would take them to their destination.
+
+## Tell Me How Can I Get It
+
+I went back to consult LLM how could I get list of existing bus stops, hoping to get its latitude and longitude, or
+each address, name, and the transportation unit code. I searched in the government website that listed public [data](https://ckan.surabaya.go.id/fa_IR/dataset/?organization=dishub),
+reminded myself to keep my composure when seeing HTTP 504 status after minutes of no respond, a frequent blank page, even after
+repeated failure status I got a single line of CSV file with nothing to extract. Good heavens!
+
+There was one data that listed the bus station, but it was only the big one like about 10 while the roadmap had hundreds of
+bus stops. I couldn't find any public data other than instagram [posts](https://www.instagram.com/dishubsurabaya/p/DfqTiecj3ga/)
+from government account.
+
+Fine, I decided to use the community roadmap in this case and some instagram posts from government. How? Well, I was curious
+how far multimodal LLM could go. So I used the model to extract information from a PDF file and image from instagram posts.
+At that time, [Gemini Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
+already released and the Gemini app had a [Task mode](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/)
+feature. I told the model to generate a CSV files that contains a list of bus stop. One CSV for one route only, so in the
+end I'd have 14 CSVs in total.
+
+![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 14. Gemini Task to compile CSV from the roadmap PDF file")
+
 ## Meh
