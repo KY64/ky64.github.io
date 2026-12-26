@@ -183,6 +183,23 @@ case, I added an additional coordinate of the respective bus stop and included 5
 
 ## Where Do We Stop?
 
+At this stage, I wanted to rely on Google Maps to give direction. After setting up the boundary, I integrated [another](https://developers.google.com/maps/documentation/routes)
+Google Maps API to find the best transit route people could take to reach their destination. I did this because I was eager
+to see how my idea would look like despite the limitation of using Google Maps.
+
+I tested the boundary first, how would it response if I input a place outside the covered area. I sent the following request
+
+```json
+{
+  "origin": "Negev",
+  "destination": "Pakuwon Mall"
+}
+```
+
+![](/images/failed-attempt-getting-direction-without-a-map/test-direction-outside-border.png "Figure 11. Test getting direction from outside city")
+
+Oh cool, it rejected my request.
+
 ## Here Comes A Doubt
 
 When Google Maps was not keeping up with the latest roadmap.
