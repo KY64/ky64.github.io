@@ -143,19 +143,31 @@ describe it formally in a code. In this case, I used latitude and longitude as a
 From here, it could be known whether a certain point was outside or inside the boundary. Yet how to 'draw' this boundary in
 a map?
 
-I didn't know what I'm looking for so I went back to agent to ask for suggestion, it pointed me to visit a website which
+I didn't know what I'm looking for so I went back to LLM to ask for suggestion, it pointed me to visit a website which
 operated by government and stored [public data](https://ckan.surabaya.go.id/id/dataset/peta-batas-administrasi-kecamatan)
-for each district in my city. The file that I needed to draw the boundary was called _**shapefile**_ which has format `.shp`.
+for each district in my city. The file that I needed to draw the boundary was called _**shapefile**_ which had a format `.shp`.
 Quoting from [maptionnaire](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp), _"it's a geospatial
 file format containing vector data such as polygons, lines, and points"_. Which could give the following visualization
 
 ![](/images/failed-attempt-getting-direction-without-a-map/shapefile-visualization-sample.png "Figure 9. Sample of visualization using shapefile ([source](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp))")
 
-#### Setting The Boundary
+## Setting The Boundary
 
-Now that we had the raw data that could be used to draw the boundary. The data from the government was not a shapefile for the city
-but for each "kecamatan" or district. Which means it could be used to draw the boundary for each district, similar to what we
-saw in the Figure 9.
+Now that we had the raw data that could be used to draw the boundary. The data from the government was not a shapefile for
+the city but for each "kecamatan" or district. So the result would be similar to what we saw in Figure 9. The logic was
+simple, if the latitude and longitude were outside the area it would be rejected.
+
+![](/images/failed-attempt-getting-direction-without-a-map/navigation-flow-chart.png "Figure 10. Navigation feature flow chart")
+
+To test the idea, I used Google Maps [API](https://developers.google.com/maps/documentation/places/web-service) to get the
+place's latitude and longitude. Yet first, I need to tackle one more problem: we can't directly compare latitude/longitude to
+data stored in shapefile. The shapefile held vector data (lines, points, and polygons). It had coordinates which pointed to
+real places, just like latitude and longitude. However, these coordinates weren't the same kind. The vector data in the
+shapefile was measured in meters. Suppose we looked for the coordinate of ITS, and we grabbed a map then turned it into a flat
+grid and put a ruler on the left side and the bottom side. Just like a basic Cartesian diagram, except the X and Y units were
+meters. So telling where ITS was would be answered by saying, _"It is 198,291 meters east of the reference line and about
+805,000 meters south of the horizontal line across the middle of the map."_ While in Google Maps it would be answered by
+saying, _"Its latitude is -7.2821 and its longitude is 112.7961."_
 
 ## Where Do We Stop?
 
