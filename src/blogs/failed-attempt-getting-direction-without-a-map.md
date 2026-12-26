@@ -165,9 +165,21 @@ data stored in shapefile. The shapefile held vector data (lines, points, and pol
 real places, just like latitude and longitude. However, these coordinates weren't the same kind. The vector data in the
 shapefile was measured in meters. Suppose we looked for the coordinate of ITS, and we grabbed a map then turned it into a flat
 grid and put a ruler on the left side and the bottom side. Just like a basic Cartesian diagram, except the X and Y units were
-meters. So telling where ITS was would be answered by saying, _"It is 198,291 meters east of the reference line and about
+meters. If I wanted to tell where ITS was in the shapefile, it said _"It is 198,291 meters east of the reference line and about
 805,000 meters south of the horizontal line across the middle of the map."_ While in Google Maps it would be answered by
 saying, _"Its latitude is -7.2821 and its longitude is 112.7961."_
+
+Knowing this different, I needed to convert either of them so it could be used to check the boundary. How? Based on this [reference](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/fundamentals-of-a-shapefiles-coordinate-system.htm),
+_"a shapefile doesn't have any information that identifies which coordinate system was used to define its features."_ Which means
+I needed to find what coordinate system it was using in the shapefile, so it could be used to calculate the boundary using latitude
+and longitude from Google Maps. This critical piece can be found in `.prj` file. Fortunately, the public data included it in
+the ZIP file that I downloaded.
+
+I learned that the coordinate system in the shapefile was called **UTM Zone 49S** while Google Maps coordinate system was **WGS 84**.
+We could learn more [here](https://www.coordinately.org/learn/utm-coordinate-system). Let's focus on solving the problem. The
+boundary could be checked by converting the latitude and longitude to UTM Zone 49S, then it could be known whether it was outside
+or inside the area. There was an exception though, one of the bus stop was outside the area covered by the shapefile. So in this
+case, I added an additional coordinate of the respective bus stop and included 500 meters radius.
 
 ## Where Do We Stop?
 
