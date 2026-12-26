@@ -198,7 +198,39 @@ I tested the boundary first, how would it response if I input a place outside th
 
 ![](/images/failed-attempt-getting-direction-without-a-map/test-direction-outside-border.png "Figure 11. Test getting direction from outside city")
 
-Oh cool, it rejected my request.
+Oh cool, it rejected my request. Now let's test another input using one of the bus stop outside the covered area.
+
+```json
+{
+  "origin": "Terminal Purabaya",
+  "destination": "Pakuwon Mall"
+}
+```
+
+![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border.png "Figure 11. Test getting direction from bus stop outside city")
+
+Look at that, the API response included a list of instructions on where to go, whether walking left or right, the
+distance, the unit code of the public transportation, plus the departure time. It's all using local language and easy to read.
+It would help people who could't read a map, they could just following the instructions.
+
+Now what if someone looked for direction from their own place within the city and wanted to use public transportation to reach
+their destination. Let's pick a hospital this time.
+
+```json
+{
+  "origin": "Jl. Petemon III",
+  "destination": "RS Darmo"
+}
+```
+
+![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border-from-a-street.png "Figure 12. Test getting direction from a street")
+
+It worked too! The response was much longer than what's shown in Figure 12. There was a single transit from R5 bus to R2 bus,
+Google Maps included the instructions in its response. If I put it in a website it would look like this,
+
+![](/images/failed-attempt-getting-direction-without-a-map/rendered-direction-result.png "Figure 13. HTML render of navigation feature")
+
+When I managed to go this far, I was so glad I could make it. This was really like what I had imagined.
 
 ## Here Comes A Doubt
 
