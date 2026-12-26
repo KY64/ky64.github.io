@@ -234,6 +234,8 @@ When I managed to go this far, I was so glad I could make it. This was really li
 
 ## Here Comes A Doubt
 
-When Google Maps was not keeping up with the latest roadmap.
+I was still aware on Google Maps limitation when suggesting transit route, that experiment was a proof if my idea was possible
+to achieve. However, I didn't want to release this yet because of issues that I already mentioned in the [Backlog](#backlog)
+section before.
 
 ## Meh
