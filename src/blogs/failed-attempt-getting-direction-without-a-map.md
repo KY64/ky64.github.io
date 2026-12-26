@@ -18,7 +18,7 @@ admitted they got the roadmap but didn't know what to look for.
 I thought, the map was so clear but why was it confusing for others? From that moment, I attempted to simplify the roadmap.
 Instead of splitting the route into a dedicated poster for each unit's roadmap, I made a sequence of text that guided the
 reader where to wait, which unit to ride, and where to drop. Using free quotas from maps provider to get directions.
-However, once the free quota reached its limit, people won't be able to use it. I don't want to pay a single penny for this
+However, once the free quota reached its limit, people won't be able to use it. I didn't want to pay a single penny for this
 hobby project. So I tried to find alternatives to cut cost.
 
 I write this for myself about what I had done to circumvent the free limit and why it's still fail.
@@ -99,7 +99,7 @@ destination was [Pakuwon Mall](https://pakuwonmall.com/). The bus stop in ITS wa
 route would take people to Pakuwon Mall. In this case, Google Maps was able to suggest the fastest route and which bus we
 need to take.
 
-While R2 was indeed the best route to reach Pakuwon Mall, it missed a subtle detail which often cause people faced with
+While R2 was indeed the best route to reach Pakuwon Mall, Google Maps missed a subtle detail which often cause people faced with
 bigger hurdle after dropping from the last stop.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon-last-stop.png "Figure 6. The bus last stop to reach Pakuwon Mall")
@@ -109,7 +109,7 @@ mall was just across the bus stop. They could just walk, right?
 
 ![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-streetview.png "Figure 7. Streetview of the last bus stop to Pakuwon Mall")
 
-_"Ey yo! Why do we dropped here?"_ that was my impression when I checked the last stop in Google Maps. The building across there
+_"Ey yo! Why do we drop here!?"_ that was my impression when I checked the last stop in Google Maps. The building across there
 in Figure 7 was Pakuwon Mall but that street wasn't meant for people to cross the street. A lot of moderate speed traffic
 with no zebra cross and pedestrian overpass. People who never ride a bus before always got tricked to drop here, then faced
 with a bigger hurdle to risk their life as the fun awaited before their eyes. Just because Google Maps told them so.
@@ -130,10 +130,32 @@ report the issue but couldn't find a way to do it.
 ### Inclusive Area
 
 The next problem here was how to limit the search only within the city area. I was so naive and thought I needed to index all
-street names, district, and places in the city. The plan was to scour the government public data and hoped for the best. However,
-why didn't I ask a second opinion from the one who already slurped most information in the internet, LLM.
+street names, district, and places in the city. The plan was to scour the government public data and hoped for the best.
 
-The suggestion was to consider geoboundary.
+Wait, why didn't I ask a second opinion from the one who already slurped most information in the internet, an LLM.
+
+It suggested to consider geoboundary. I didn't stop asking at one model but three frontier models altogether from different
+company. They suggested the same thing. Other people who had deal with map applications may thought the answer was pretty
+obvious, yet here I was being clueless how to deal with a map in a computer.
+
+When dealing with a map, I needed to be able to measure it first so I could set a boundary. Otherwise, it would be hard to
+describe it formally in a code. In this case, I used latitude and longitude as a way to point the location. Pretty common.
+From here, it could be known whether a certain point was outside or inside the boundary. Yet how to 'draw' this boundary in
+a map?
+
+I didn't know what I'm looking for so I went back to agent to ask for suggestion, it pointed me to visit a website which
+operated by government and stored [public data](https://ckan.surabaya.go.id/id/dataset/peta-batas-administrasi-kecamatan)
+for each district in my city. The file that I needed to draw the boundary was called _**shapefile**_ which has format `.shp`.
+Quoting from [maptionnaire](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp), _"it's a geospatial
+file format containing vector data such as polygons, lines, and points"_. Which could give the following visualization
+
+![](/images/failed-attempt-getting-direction-without-a-map/shapefile-visualization-sample.png "Figure 9. Sample of visualization using shapefile ([source](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp))")
+
+#### Setting The Boundary
+
+Now that we had the raw data that could be used to draw the boundary. The data from the government was not a shapefile for the city
+but for each "kecamatan" or district. Which means it could be used to draw the boundary for each district, similar to what we
+saw in the Figure 9.
 
 ## Where Do We Stop?
 
