@@ -261,10 +261,16 @@ from government account.
 Fine, I decided to use the community roadmap in this case and some instagram posts from government. How? Well, I was curious
 how far multimodal LLM could go. So I used the model to extract information from a PDF file and image from instagram posts.
 At that time, [Gemini Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
-already released and the Gemini app had a [Task mode](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/)
+was already released and the Gemini app had a [Task mode](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/)
 feature. I told the model to generate a CSV files that contains a list of bus stop. One CSV for one route only, so in the
 end I'd have 14 CSVs in total.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 14. Gemini Task to compile CSV from the roadmap PDF file")
+
+The result was good, it met my expecations. Although it sometimes confused when the route was intertwined with other routes, or
+when there was a lot of text close to each other like in Figure 8. So even if the model managed to generate the CSV, I  spent
+time to manually check one by one in Google Maps. It took a boring two days. I found some inconsistency on naming between
+the community roadmap and the name in Google Maps. There was also an error in the community road map where the bus stop name
+order was reversed.
 
 ## Meh
