@@ -274,3 +274,70 @@ the community roadmap and the name in Google Maps. There was also an error in th
 order was reversed.
 
 ## Meh
+
+After collecting each bus stops and its coordinates, I started to rewrite the feature to find nearby bus stops from origin
+and near the destination. I didn't rely on Google Maps but merely coordinates between existing bus stops. Think of a large
+blank paper with many pins scattered around as the bus stops. The CSV had information about the direction of the bus stops,
+like what was the next bus stop after the current one. So I kind of created an imaginary route between bus stops to reach
+its destination.
+
+First test, I checked whether the geoboundary was still working.
+
+```json
+{
+  "origin": "Tel Aviv",
+  "destination": "Pakuwon Mall"
+}
+```
+
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-outside-border.png "Figure 15. Test getting nearby bus stops from outside the city")
+
+Geoboundary worked. Checked. Next was getting transit information from bus stop outside the city,
+
+
+```json
+{
+  "origin": "Terminal Purabaya",
+  "destination": "Pakuwon Mall, Wiyung"
+}
+```
+
+I added "Wiyung" as the name of the district so it could tell which one I was looking. This was because I was using Places API
+from Google Maps. It would mistakenly returned with different mall if I didn't add it. The transit suggestion should be either
+took R1 then transit to R2 bus, or took R1 then transit to FD6.
+
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 16. Test getting nearby bus stops from inside the city")
+
+There were many suggestions, though there was one correctly recommendation. It suggested me to take R1 then transit to Feeder
+Wirawiri 6 (FD6). The other suggestions were weird, one of the suggestion was to take R1 then transit to FD9 then to R2.
+
+Let's test the real input, just like we tried before.
+
+```json
+{
+  "origin": "Jl. Petemon III",
+  "destination": "RS Darmo"
+}
+```
+
+The suggestions should be either took R5 then transit to R2 or R5 then took R1.
+
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border-from-a-street.png "Figure 17. Test getting nearby bus stops from a street inside the city")
+
+Well, it could correctly suggested which bus we should take. Yet that was not the only suggestion. The rest of suggestions were
+not accurate. It suggested to take R5 bus only to stop midway and transit to another R5 which went to opposite direction then took
+R2.
+
+I considered this a failure. Why? Because the second test on Figure 16 was not the first suggestion but second suggestion. While
+my last test on Figure 17 was the result of first suggestion. How could I determine which one was the correct one automatically?
+If less transit was the correct one, there still a fundamental flaw in how it suggested the transit. The code didn't have
+data about the road in the map. It couldn't know if the bus would need to take U-turn, went through one-way, or need to cross
+a bridge.
+
+People would be puzzled when receiving the recommendation. What if they live in a resident near highway and the nearby bus stop
+was not the one across their backyard but near the redisent entrance? There could be a case where near their backyard was a river,
+or a lines of skyscraper, or a land of mines. Who knows. This kind of informations couldn't be captured by a mere coordinate.
+There was a single missing piece that I didn't realise was so essential to help people navigate the city. A direction. How could
+I give direction to people when my map had no direction at all?
+
+## Back To Basic
