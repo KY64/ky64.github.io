@@ -275,11 +275,11 @@ end I'd have 14 CSVs in total.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 15. Gemini Task to compile CSV from the roadmap PDF file")
 
-The result was good, it met my expecations. Although it sometimes confused when the route was intertwined with other routes, or
+The result was good enough. Although it sometimes confused when the route was intertwined with other routes, or
 when there was a lot of text close to each other like in Figure 8. So even if the model managed to generate the CSV, I  spent
 time to manually check one by one in Google Maps. It took a boring two days. I found some inconsistency on naming between
 the community roadmap and the name in Google Maps. There was also an error in the community road map where the bus stop name
-order was reversed.
+order was reversed. After fixing those issues, the dataset was ready to use.
 
 ## Meh
 
