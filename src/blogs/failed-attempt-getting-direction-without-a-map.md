@@ -185,8 +185,9 @@ the ZIP file that I downloaded.
 I learned that the coordinate system in the shapefile was called **UTM Zone 49S** while Google Maps coordinate system was **WGS 84**.
 We could learn more [here](https://www.coordinately.org/learn/utm-coordinate-system). Let's focus on solving the problem. The
 boundary could be checked by converting the latitude and longitude to UTM Zone 49S, then it could be known whether it was outside
-or inside the area. There was an exception though, one of the bus stop was outside the area covered by the shapefile. So in this
-case, I added an additional coordinate of the respective bus stop and included 500 meters radius.
+or inside the area. There was an exception though, one of the bus stop was outside the area covered by the shapefile. It was
+Terminal Purabaya. It served people travelling to and from Surabaya. So in this case, I added its coordinate and a 500-meter radius
+so origins near the terminal would still be accepted. This made the boundary define the service area rather than the city limits.
 
 ## Where Do We Stop?
 
