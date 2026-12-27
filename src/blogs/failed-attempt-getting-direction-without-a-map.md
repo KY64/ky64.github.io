@@ -137,25 +137,26 @@ report the issue but couldn't find a way to do it.
 
 ### How Should I Measure a City?
 
-The next problem here was how to limit the search only within the city area. I was so naive and thought I needed to index all
-street names, district, and places in the city. The plan was to scour the government public data and hoped for the best.
+The next problem here was how to limit the search to the city area. I was so naive and thought I needed to index all
+street names, districts, and places in the city. The plan was to scour the government public data and hope for the best.
 
-Wait, why didn't I ask a second opinion from the one who already slurped most information in the internet, an LLM.
+Wait, why didn't I ask a second opinion from something that had already slurped up most of the information on the internet,
+an LLM?
 
-It suggested to consider geoboundary. I didn't stop asking at one model but three frontier models altogether from different
-company. They suggested the same thing. Other people who had deal with map applications may thought the answer was pretty
-obvious, yet here I was being clueless how to deal with a map in a computer.
+It suggested considering a geoboundary. I didn't stop at one model; I asked three frontier models from different companies.
+They suggested the same thing. Other people who had dealt with map applications might have thought the answer was pretty obvious,
+yet here I was, being clueless about how to deal with a map on a computer.
 
 When dealing with a map, I needed to be able to measure it first so I could set a boundary. Otherwise, it would be hard to
-describe it formally in a code. In this case, I used latitude and longitude as a way to point the location. Pretty common.
-From here, it could be known whether a certain point was outside or inside the boundary. Yet how to 'draw' this boundary in
+describe it formally in code. In this case, I used latitude and longitude to represent a location. Pretty common.
+From here, I could determine whether a certain point was outside or inside the boundary. Yet how to 'draw' this boundary on
 a map?
 
-I didn't know what I'm looking for so I went back to LLM to ask for suggestion, it pointed me to visit a website which
-operated by government and stored [public data](https://ckan.surabaya.go.id/id/dataset/peta-batas-administrasi-kecamatan)
-for each district in my city. The file that I needed to draw the boundary was called _**shapefile**_ which had a format `.shp`.
+I didn't know what I was looking for so I went back to LLM to ask for suggestions. It pointed me to a website operated by
+the government that stored [public data](https://ckan.surabaya.go.id/id/dataset/peta-batas-administrasi-kecamatan)
+for each district in my city. The file that I needed to draw the boundary was called _**shapefile**_ which uses `.shp` format.
 Quoting from [maptionnaire](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp), _"it's a geospatial
-file format containing vector data such as polygons, lines, and points"_. Which could give the following visualization
+file format containing vector data such as polygons, lines, and points"_. It could create the following visualization:
 
 ![](/images/failed-attempt-getting-direction-without-a-map/shapefile-visualization-sample.png "Figure 9. Sample of visualization using shapefile ([source](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp))")
 
