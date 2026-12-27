@@ -134,7 +134,7 @@ a U-turn to where people usually dropped, which was where the dedicated bus stop
 That was the challenge when relying on Google Maps for finding transit route, some suggestions were a bit off. I tried to
 report the issue but couldn't find a way to do it.
 
-### Inclusive Area
+### How Should I Measure a City?
 
 The next problem here was how to limit the search only within the city area. I was so naive and thought I needed to index all
 street names, district, and places in the city. The plan was to scour the government public data and hoped for the best.
