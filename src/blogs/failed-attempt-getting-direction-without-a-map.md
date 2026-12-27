@@ -285,13 +285,12 @@ was reversed. After fixing those issues, the dataset was ready to use.
 
 ## Meh
 
-After collecting each bus stops and its coordinates, I started to rewrite the feature to find nearby bus stops from origin
-and near the destination. I didn't rely on Google Maps but merely coordinates between existing bus stops. Think of a large
-blank paper with many pins scattered around as the bus stops. The CSV had information about the direction of the bus stops,
-like what was the next bus stop after the current one. So I kind of created an imaginary route between bus stops to reach
-its destination.
+After collecting the coordinates of each bus stop, I started to rewrite the feature to find bus stops near the origin
+and destination. I no longer relied on Google Maps for routing, only coordinates between existing bus stops. Think of a large
+blank piece of paper with many pins scattered around as the bus stops. The CSV contained information about the order of the bus
+stops, like which stop came next. So I kind of created an imaginary route between bus stops toward their destination.
 
-First test, I checked whether the geoboundary was still working.
+For the first test, I checked whether the geoboundary was still working.
 
 ```json
 {
@@ -302,8 +301,7 @@ First test, I checked whether the geoboundary was still working.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/test-transit-outside-border.png "Figure 16. Test getting nearby bus stops from outside the city")
 
-Geoboundary worked. Checked. Next was getting transit information from bus stop outside the city,
-
+The geoboundary was still working. Next, getting transit information from bus stop outside the city,
 
 ```json
 {
@@ -312,14 +310,14 @@ Geoboundary worked. Checked. Next was getting transit information from bus stop 
 }
 ```
 
-I added "Wiyung" as the name of the district so it could tell which one I was looking. This was because I was using Places API
-from Google Maps. It would mistakenly returned with different mall if I didn't add it. The transit suggestion should be either
-took R1 then transit to R2 bus, or took R1 then transit to FD6.
+I added "Wiyung" as the name of the district so it could tell which mall I meant. This was because I was using the Places API
+from Google Maps. It would mistakenly return a different mall if I didn't add it. The expected transit suggestion was either
+to take R1 then transfer to R2 bus, or to take R1 then transfer to FD6.
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 17. Test getting nearby bus stops from inside the city")
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 17. Test getting nearby bus stops from outside the city")
 
-There were many suggestions, though there was one correctly recommendation. It suggested me to take R1 then transit to Feeder
-Wirawiri 6 (FD6). The other suggestions were weird, one of the suggestion was to take R1 then transit to FD9 then to R2.
+There were many suggestions, though there was one correct recommendation. It suggested me to take R1 then transit to Feeder
+Wirawiri 6 (FD6). The other suggestions were weird, one of the suggestions was to take R1 then transit to FD9 then to R2.
 
 Let's test the real input, just like we tried before.
 
@@ -330,28 +328,28 @@ Let's test the real input, just like we tried before.
 }
 ```
 
-The suggestions should be either took R5 then transit to R2 or R5 then took R1.
+The expected suggestions were either to take R5 then transfer to R2, or to take R5 and then R1.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border-from-a-street.png "Figure 18. Test getting nearby bus stops from a street inside the city")
 
-Well, it could correctly suggested which bus we should take. Yet that was not the only suggestion. The rest of suggestions were
-not accurate. It suggested to take R5 bus only to stop midway and transit to another R5 which went to opposite direction then took
-R2.
+Well, it correctly suggested which bus we should take. Yet that was not the only suggestion. The remaining suggestions were
+not accurate. It suggested to take R5 only to stop midway, transferring to another R5 which went to opposite direction, and
+then taking R2.
 
-Could people actually follow that transit suggestion? The algorithm suggested transit route based two variables: travel distance
-and walk distance. Travel distance was how far you'd need to ride the bus, while walk distance was how long you needed to walk
-either from origin to bus stop, between transit, or from bus stop to your destination. The problem with the incoherent suggestion
-was because the algorithm was missing one data. The road in the map. It couldn't know if the bus would need to take U-turn,
-went through one-way, or need to cross a bridge. Beside that, the second test on Figure 17 was not the first suggestion but
-second suggestion. While my last test on Figure 18 was the result of first suggestion. How could I determine which one was
-the correct one automatically?
+Could people actually follow that transit suggestion? The algorithm suggested transit routes based on two variables: travel
+distance and walking distance. Travel distance was how far you'd need to ride the bus, while walking distance was how long you
+needed to walk either from origin to bus stop, between transfers, or from bus stop to your destination. The incoherent suggestion
+occured because the algorithm was missing one key input. The road in the map. It couldn't know whether the bus would need to make
+a U-turn, travel along a one-way street, or cross a bridge. Besides that, in the second test shown in Figure 17, the correct
+suggestion appeared in the second rather than first suggestion. While my last test in Figure 18 was the result of first suggestion.
+How could I determine which one was the correct one automatically?
 
 Even if the bus routing was fixed, another problem remained: a nearby stop was not always an accessible stop. People would be
-puzzled when receiving the recommendation. What if they live in a resident near highway and the nearby bus stop was not the
-one across their backyard but near the redisent entrance? There could be a case where near their backyard was a river,
-or a lines of skyscraper, or a land of mines. Who knows. This kind of informations couldn't be captured by a mere coordinate.
-There was a single missing piece that I didn't realise was so essential to help people navigate the city. A direction. How could
-I give direction to people when my map had no direction at all?
+puzzled when receiving the recommendation. What if they live in a residential area near highway and the nearby bus stop was
+not the one across their backyard but near the resident entrance? There could be a river behind their backyard, or a row of
+skyscrapers, or a land of mines. Who knows. This kind of information couldn't be represented by mere coordinate. There was a
+single missing piece that I didn't realise was so essential to help people navigate the city. A direction. How could I give
+direction to people when my map had no direction at all?
 
 ## Back To Basic
 
