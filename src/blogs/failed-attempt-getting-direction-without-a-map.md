@@ -380,9 +380,12 @@ several gatherings. I wanted to learn more how they made it.
 
 While they were solving the bigger problem, I focused on a smaller one, static information that could be indexed by search engine
 and LLM. Not exciting since other platform like [moovit](https://moovitapp.com/index/en/public_transit-line-r2-Surabaya-4524-2843701-326923619-0)
-was already solved it and more trusted by search engine. Yet I did this as the groundwork once I had a better idea.
+was already solved it and more trusted by search engine. Yet I did this as the groundwork once I had a better idea. This would
+let people search for bus stops for now and knew what bus stopped there and where it would take them. Later, if I found a better
+approach for the navigation feature, they would be able to get suggestion from their current position on where to go. The
+suggestion could also be tweaked so they could reach their destination safely. Preventing the case of PTC B's stop occured.
 
-The idea was simple: people come to the website, then they have 3 options. First they could type the bus stop they were
+For now, the idea was simple: people come to the website, then they have 3 options. First they could type the bus stop they were
 looking for and it would filter all bus that stopped there. The data was cached in local so the result should return in less
 than a second.
 
