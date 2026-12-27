@@ -353,70 +353,69 @@ direction to people when my map had no direction at all?
 
 ## Back To Basic
 
-I was aware there were a lot of alternative like LeafletJS, OpenStreet and something similar which used by others. Yet I still
-couldn't find the best way to give direction for people who couldn't read a map. Instead of brute-forcing ideas to solve the problem,
-I focus on a smaller problem that I found on existing alternatives.
+I was aware there were alternatives tools such as LeafletJS, OpenStreet and something similar which used by others. Yet I still
+couldn't find the best way to give directions to people who couldn't read a map. Instead of brute-forcing ideas to solve the
+problem, I focused on a smaller problem that I found on existing alternatives.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo.png "Figure 19. Terminal Joyoboyo information")
 
-Notice the colorful rectangles with text like 6A/6B, 9A/9B on "Bus" section in Figure 19? Those were a list of public transportation unit that stopped
-at [Terminal Joyoboyo](https://maps.app.goo.gl/moRCdhqCMRTgwev19). Can we look at where 6A/6B stop next?
+Notice the colorful rectangles with text like 6A/6B, 9A/9B in the "Bus" section in Figure 19? Those were a list of public transportation
+units that stopped at [Terminal Joyoboyo](https://maps.app.goo.gl/moRCdhqCMRTgwev19). Can we look at where 6A/6B stop next?
 
 ![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo-6a-route.png "Figure 20. Terminal Joyoboyo arrival schedule")
 
-Well, I tried to click at the rectangle which I thought was a button yet apparently it wasn't. I could only find its arrival time
-at Terminal Joyoboyo as shown in Figure 20. While in the community website like tfsurabaya.web.id and klacak.id we could get
-a list of stops for particular route in the website. The most interesting to me was from tfsurabaya.web.id where we could
-set origin dan destination then it would draw the route in the map including the transit information.
+Well, I tried to click on the rectangle which I thought was a button yet apparently it wasn't. I could only find its arrival time
+at Terminal Joyoboyo as shown in Figure 20. On the community website like tfsurabaya.web.id and klacak.id, we could see
+a list of stops for a particular route. The most interesting feature to me was from tfsurabaya.web.id where we could set our
+origin dan destination then it would draw the route on the map, including the transit information.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-transit-guide.png "Figure 21. TFSurabaya transit guide")
 
-This was practically my end goal excluding the interactive map. They were getting a head start. Though some of the transit
-suggestion was a bit ineffective. For example when taking bus from Graha Famili A stop to ITS we should just take R2 bus but
-the web suggested to take FD5 then transit to R2. The search also limited to bus stops instead of people current location.
-However, the result was still promising since it was including the live tracking of the bus. I happened to join a community where
-some of the member were also part of [TFSurabaya](https://www.instagram.com/tfsurabaya) community, yet I haven't met them after
-several gatherings. I wanted to learn more how they made it.
+This was practically my end goal, minus the interactive map. They were getting a head start. Though some of the transit
+suggestions were a bit inefficient. For example, when taking bus from Graha Famili A stop to ITS, we could have taken R2, but
+the website suggested taking FD5 then transferring to R2. The search was also limited to bus stops instead of people's current
+locations. However, the result was still promising because it included live bus tracking. I happened to join a community
+where some of the member were also part of [TFSurabaya](https://www.instagram.com/tfsurabaya) community, yet I hadn't met
+them after several gatherings. I wanted to learn more how they made it.
 
-While they were solving the bigger problem, I focused on a smaller one, static information that could be indexed by search engine
-and LLM. Not exciting since other platform like [moovit](https://moovitapp.com/index/en/public_transit-line-r2-Surabaya-4524-2843701-326923619-0)
-was already solved it and more trusted by search engine. Yet I did this as the groundwork once I had a better idea. This would
-let people search for bus stops for now and knew what bus stopped there and where it would take them. Later, if I found a better
-approach for the navigation feature, they would be able to get suggestion from their current position on where to go. The
-suggestion could also be tweaked so they could reach their destination safely. Preventing the case of PTC B's stop occured.
+While they were solving the bigger problem, I focused on a smaller one, static information that could be indexed by search engines
+and LLMs. Not exciting since other platform like [moovit](https://moovitapp.com/index/en/public_transit-line-r2-Surabaya-4524-2843701-326923619-0)
+had already solved thhis problem and were more trusted by search engines. Yet I did this as groundwork until I had a better idea.
+This would let people search for bus stops for now and know which buses stopped there and where they went. Later, if I found
+a better approach for the navigation feature, they would be able to get suggestion about where to go based on their current position.
+The suggestion could also be adjusted so people could reach their destination safely. Preventing another case like the one at
+the PTC B's stop.
 
-For now, the idea was simple: people come to the website, then they have 3 options. First they could type the bus stop they were
-looking for and it would filter all bus that stopped there. The data was cached in local so the result should return in less
+For now, the idea was simple: people would come to the website, and have 3 options. First they could type the bus stop they were
+looking for and it would filter all buses that stopped there. The data was cached locally so the results would return in less
 than a second.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/redesign-website-for-transit-feature.png "Figure 22. Redesign page for transit feature")
 
-When javascript was disabled, the website still rendered but the search feature wouldn't work. They still had the second
-option. Which was by clicking any of the bus stop list to get a full preview where it stopped and what other bus they could
-take for transit.
+When Javascript was disabled, the website was still rendered but the search feature wouldn't work. They still had the second
+option: clicking any of the bus stop list to get a full preview where it stopped and which other buses they could transfer to
 
 ![](/images/failed-attempt-getting-direction-without-a-map/list-of-r1-stops.png "Figure 23. List of R1 stops")
 
-In case they prefer to read the roadmap without internet access, they could download it from the website which redirect
+In case they preferred to read the roadmap without internet access, they could download it from the website which redirected
 them to Google Drive that was maintained by the community.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/button-to-download-map.png "Figure 24. A button to download roadmap in PDF")
 
-So that was it. Nothing fancy here. Just a basic website with text and links. No Google Maps API, just a plain JSON being cached
-in local. No sophisticated algorithm to find the shortest transit route. Just keyword filtering and list of text. There were
-so much things I didn't know and couldn't comprehend yet to build a useful guidance for people to use public transportation.
+So that was it. Nothing fancy here. Just a basic website with text and links. No Google Maps routing API, just a plain JSON
+being cached locally. No sophisticated algorithm to find the shortest transit route. Just keyword filtering and a list of text.
+There were so many things I didn't know and couldn't comprehend yet to build a useful guidance for people to use public transportation.
 
 ## Off The Record
 
-There was substantial effort from the community to solve problem with low-tech solution like creating a poster and attached
-it in the bus stop so people knew which bus would come and where it would take them. They even donated benches for people to
-sit down and a DIY canopy so people would be covered from sunlight and rain while waiting for a bus. People were trying to help
-other people with their capacity to make taking a public transportation a more convenient experience. See their action [here](https://www.instagram.com/tfsurabaya).
+There was substantial effort from the community to solve the problem with low-tech solutions like creating posters and attaching
+them at bus stops so people knew which bus would come and where it would take them. They even donated benches for people and
+built a DIY canopy so people could sit and covered from sunlight and rain while waiting for a bus. People were trying to help
+other people with their resources to make taking public transportation a more convenient experience. See their actions [here](https://www.instagram.com/tfsurabaya).
 
-They were the one that inspired me to make a contribution. I liked commuting with public transportation, and learned from other
-people's story while we rode the bus. Many people, even those who own cars enjoyed riding a bus. However, there still many things
-that could be improved. My capacity here was to help providing them accessible information digitally. The government used instagram
-as their channel to share latest route and built a mobile apps. The community drew integrated roadmap and shared it in PDF,
-they also built a website that tracked the bus with interactive map. While I focused on a subtler problem, it was not always
-a lack of information. Sometimes the information existed, but people still struggled to make sense of it at the bus stop.
-I saw that making information easier to digest was worth doing.
+They were the ones who inspired me to make a contribution. I liked commuting with public transportation, and learned from other
+people's stories while we rode the bus. Many people, even those who own cars, enjoyed riding a bus. However, there were still
+many things that could be improved. The government used Instagram to share latest route and built mobile apps. The community
+drew an integrated roadmap and shared it as a PDF. They also built a website that tracked buses on an interactive map. I focused
+on a subtler problem: it was not always a lack of information. Sometimes the information existed, but people still struggled
+to make sense of it at the bus stop. I saw that making information easier to digest was worth doing.
