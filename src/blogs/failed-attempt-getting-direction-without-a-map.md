@@ -95,43 +95,44 @@ several problems that need to be addressed before adding the navigation feature.
 
 ### The Fastest Route, Yet an Unsafe Stop
 
-When I wanted to go somewhere with a bus, I looked into the map which bus stop nearby that would take me there. Usually I
-compared between Google Maps suggestion and the roadmap in the PDF. Quite often, Google Maps could help me find the best
-route. However, on some case there was a better route that was not part of its suggestions.
+When I wanted to go somewhere by a bus, I looked at the map to find nearby bus stop that would take me there. Usually I
+compared Google Maps' suggestions with the roadmap in the PDF. Quite often, Google Maps could help me find the best
+route. However, in some cases, there was a better route that was not part of its suggestions.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon.png "Figure 5. Transit suggestion from ITS to Pakuwon Mall")
 
-Let's take a look at Figure 5, I picked a random origin from a university named [ITS](https://www.its.ac.id/en/) and the
-destination was [Pakuwon Mall](https://pakuwonmall.com/). The bus stop in ITS was used as transit to 4 routes, yet only one
+Let's take a look at Figure 5. I picked a random origin at a university named [ITS](https://www.its.ac.id/en/) and the
+destination was [Pakuwon Mall](https://pakuwonmall.com/). The bus stop at ITS was used by four bus routes, yet only one
 route would take people to Pakuwon Mall. In this case, Google Maps was able to suggest the fastest route and which bus we
-need to take.
+needed to take.
 
-While R2 was indeed the best route to reach Pakuwon Mall, Google Maps missed a subtle detail which often cause people faced with
+While R2 was indeed the best route to reach Pakuwon Mall, Google Maps missed a subtle detail that often caused people faced a
 bigger hurdle after dropping from the last stop.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon-last-stop.png "Figure 6. The bus last stop to reach Pakuwon Mall")
 
-Notice "PTC B" in Figure 6? That was what Google Maps suggested people to drop there. At a glance, that made sense since the
-mall was just across the bus stop. They could just walk, right?
+Notice "PTC B" in Figure 6? That was where Google Maps suggested people to drop from the bus. At a glance, that made sense
+since the mall was just across from the bus stop. They could just walk, right?
 
 ![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-streetview.png "Figure 7. Streetview of the last bus stop to Pakuwon Mall")
 
-_"Ey yo! Why do we drop here!?"_ that was my impression when I checked the last stop in Google Maps. The building across there
-in Figure 7 was Pakuwon Mall but that street wasn't meant for people to cross the street. A lot of moderate speed traffic
-with no zebra cross or pedestrian overpass. People who never ride a bus before always got tricked to drop here, then faced
-with a bigger hurdle to risk their life as the fun awaited before their eyes. Just because Google Maps told them so.
+_"Ey yo! Why do we drop here!?"_ that was my reaction when I checked the last stop in Google Maps. The building across from the
+stop in Figure 7 was Pakuwon Mall, but that street wasn't meant for pedestrian to cross. A lot of moderate-speed traffic,
+no zebra crossing, and no pedestrian overpass. People who had never ridden a bus before always got tricked to drop here,
+then faced with a bigger hurdle to risk their lives as the fun awaited before their eyes. Just because Google Maps told them
+so.
 
-So what did people learn from Google Maps? Let's take a look at the roadmap created by community which based on update from
+So what did people learn from Google Maps? Let's take a look at the roadmap created by community based on updates from the
 government.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-roadmap.png "Figure 8. Roadmap of bus stop near Pakuwon Mall")
 
-On Figure 8, the route for bus R2 was the one people took to reach Pakuwon Mall from ITS. The label pointed where the bus stop
-suggested by Google Maps. The reality was, there was another bus stop which much closer to Pakuwon Mall so people didn't need
-to risk their life crossing the roundabout street. However, as shown on the roadmap, the bus had to go further before making
-a U-turn to where people usually dropped, which was where the dedicated bus stop for Pakuwon Mall was.
+In Figure 8, the route for bus R2 was the one people took to reach Pakuwon Mall from ITS. The label pointed to the stop
+suggested by Google Maps. In reality, there was another bus stop that was much closer to Pakuwon Mall so people didn't need
+to risk their lives crossing the roundabout. However, as shown on the roadmap, the bus had to continue farther before making
+a U-turn to where people usually dropped, the dedicated bus stop for Pakuwon Mall.
 
-That was the challenge when relying on Google Maps for finding transit route, some suggestions were a bit off. I tried to
+That was the challenge when relying on Google Maps for finding transit route: some suggestions were a bit off. I tried to
 report the issue but couldn't find a way to do it.
 
 ### How Should I Measure a City?
