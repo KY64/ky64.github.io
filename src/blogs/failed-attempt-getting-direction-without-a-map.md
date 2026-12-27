@@ -60,7 +60,8 @@ me to checkout a website. It was a live tracking [website](https://opentransum.r
 on almost every region, except my city. It showed the map, but was not tracking the bus movement. Weeks after, I stumbled upon
 yet another website. This time, it was specifically focus on public transportation in my city. There were TWO of them,
 klacak.id and tfsurabaya.web.id. Both were live tracking the public transportation movement in an interactive map. Someone
-already solved the problem!
+had already solved the live-tracking problem! People wouldn't have to rely on mobile apps anymore to estimate the bus arrival
+time. Did that solve everything?
 
 ![](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-web.png "Figure 2. Screenshot of tfsurabaya.web.id")
 
@@ -70,13 +71,13 @@ Well, partly. I explored their website, admiring how the animated vehicle telepo
 even put an estimated speed for each vehicle. We could click each bus stop represented as dots and found the transit information.
 I started to think there was no point to continue my idea. Until I tried to look for navigation feature.
 
-Unlike Google Maps where we can search our destination and it will tell us which bus stops we need to stop by. The website didn't
+Unlike Google Maps where we can search our destination and it would tell us which bus stops we need to stop by. The website didn't
 have that yet, we needed to know which bus would stop near our destination. Which means, we had to open each route and checked
 if that route was what we looked for.
 
 Knowing that someone could make this, there was no reason to think it was not possible. I emailed one of the creator to ask
 whether they had an API that I could use for my website. Despite I could see the request through my browser, I should ask them
-first if I could use any. No response after a week.
+first if I could use any. No response after a week. Well, I didn't wait any longer, so I decided to test my idea independently.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/klacak-web.png "Figure 3. Screenshot of klacak.id")
 
