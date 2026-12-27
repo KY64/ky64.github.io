@@ -336,14 +336,17 @@ Well, it could correctly suggested which bus we should take. Yet that was not th
 not accurate. It suggested to take R5 bus only to stop midway and transit to another R5 which went to opposite direction then took
 R2.
 
-I considered this a failure. Why? Because the second test on Figure 17 was not the first suggestion but second suggestion. While
-my last test on Figure 18 was the result of first suggestion. How could I determine which one was the correct one automatically?
-If less transit was the correct one, there still a fundamental flaw in how it suggested the transit. The code didn't have
-data about the road in the map. It couldn't know if the bus would need to take U-turn, went through one-way, or need to cross
-a bridge.
+Could people actually follow that transit suggestion? The algorithm suggested transit route based two variables: travel distance
+and walk distance. Travel distance was how far you'd need to ride the bus, while walk distance was how long you needed to walk
+either from origin to bus stop, between transit, or from bus stop to your destination. The problem with the incoherent suggestion
+was because the algorithm was missing one data. The road in the map. It couldn't know if the bus would need to take U-turn,
+went through one-way, or need to cross a bridge. Beside that, the second test on Figure 17 was not the first suggestion but
+second suggestion. While my last test on Figure 18 was the result of first suggestion. How could I determine which one was
+the correct one automatically?
 
-People would be puzzled when receiving the recommendation. What if they live in a resident near highway and the nearby bus stop
-was not the one across their backyard but near the redisent entrance? There could be a case where near their backyard was a river,
+Even if the bus routing was fixed, another problem remained: a nearby stop was not always an accessible stop. People would be
+puzzled when receiving the recommendation. What if they live in a resident near highway and the nearby bus stop was not the
+one across their backyard but near the redisent entrance? There could be a case where near their backyard was a river,
 or a lines of skyscraper, or a land of mines. Who knows. This kind of informations couldn't be captured by a mere coordinate.
 There was a single missing piece that I didn't realise was so essential to help people navigate the city. A direction. How could
 I give direction to people when my map had no direction at all?
