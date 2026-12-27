@@ -1,9 +1,9 @@
 ---
 layout: 'blog.njk'
 title: "Failed Attempt: Getting Direction Without A Map"
-description: Short summary of the post for search results and link previews.
+description: My attempt to provide text-based public transportation directions for Surabaya using free map API quota, and why it didn't work without 3rd party maps provider.
 tags: blog
-date: 2026-12-25
+date: 2026-12-27
 ---
 
 # Failed Attempt: Getting Direction Without A Map
@@ -207,7 +207,7 @@ Oh cool, it rejected my request. Now let's test another input using one of the b
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border.png "Figure 11. Test getting direction from bus stop outside city")
+![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border.png "Figure 12. Test getting direction from bus stop outside city")
 
 Look at that, the API response included a list of instructions on where to go, whether walking left or right, the
 distance, the unit code of the public transportation, plus the departure time. It's all using local language and easy to read.
@@ -223,12 +223,12 @@ their destination. Let's pick a hospital this time.
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border-from-a-street.png "Figure 12. Test getting direction from a street")
+![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border-from-a-street.png "Figure 13. Test getting direction from a street")
 
-It worked too! The response was much longer than what's shown in Figure 12. There was a single transit from R5 bus to R2 bus,
+It worked too! The response was much longer than what's shown in Figure 13. There was a single transit from R5 bus to R2 bus,
 Google Maps included the instructions in its response. If I put it in a website it would look like this,
 
-![](/images/failed-attempt-getting-direction-without-a-map/rendered-direction-result.png "Figure 13. HTML render of navigation feature")
+![](/images/failed-attempt-getting-direction-without-a-map/rendered-direction-result.png "Figure 14. HTML render of navigation feature")
 
 When I managed to go this far, I was so glad I could make it. This was really like what I had imagined.
 
@@ -254,7 +254,7 @@ each address, name, and the transportation unit code. I searched in the governme
 reminded myself to keep my composure when seeing HTTP 504 status after minutes of no respond, a frequent blank page, even after
 repeated failure status I got a single line of CSV file with nothing to extract. Good heavens!
 
-There was one data that listed the bus station, but it was only the big one like about 10 while the roadmap had hundreds of
+There was one data that listed the bus station, but it was only the big terminal like about 10 while the roadmap had hundreds of
 bus stops. I couldn't find any public data other than instagram [posts](https://www.instagram.com/dishubsurabaya/p/DfqTiecj3ga/)
 from government account.
 
@@ -265,7 +265,7 @@ was already released and the Gemini app had a [Task mode](https://blog.google/in
 feature. I told the model to generate a CSV files that contains a list of bus stop. One CSV for one route only, so in the
 end I'd have 14 CSVs in total.
 
-![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 14. Gemini Task to compile CSV from the roadmap PDF file")
+![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 15. Gemini Task to compile CSV from the roadmap PDF file")
 
 The result was good, it met my expecations. Although it sometimes confused when the route was intertwined with other routes, or
 when there was a lot of text close to each other like in Figure 8. So even if the model managed to generate the CSV, I  spent
@@ -290,7 +290,7 @@ First test, I checked whether the geoboundary was still working.
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-outside-border.png "Figure 15. Test getting nearby bus stops from outside the city")
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-outside-border.png "Figure 16. Test getting nearby bus stops from outside the city")
 
 Geoboundary worked. Checked. Next was getting transit information from bus stop outside the city,
 
@@ -306,7 +306,7 @@ I added "Wiyung" as the name of the district so it could tell which one I was lo
 from Google Maps. It would mistakenly returned with different mall if I didn't add it. The transit suggestion should be either
 took R1 then transit to R2 bus, or took R1 then transit to FD6.
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 16. Test getting nearby bus stops from inside the city")
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 17. Test getting nearby bus stops from inside the city")
 
 There were many suggestions, though there was one correctly recommendation. It suggested me to take R1 then transit to Feeder
 Wirawiri 6 (FD6). The other suggestions were weird, one of the suggestion was to take R1 then transit to FD9 then to R2.
@@ -322,14 +322,14 @@ Let's test the real input, just like we tried before.
 
 The suggestions should be either took R5 then transit to R2 or R5 then took R1.
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border-from-a-street.png "Figure 17. Test getting nearby bus stops from a street inside the city")
+![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border-from-a-street.png "Figure 18. Test getting nearby bus stops from a street inside the city")
 
 Well, it could correctly suggested which bus we should take. Yet that was not the only suggestion. The rest of suggestions were
 not accurate. It suggested to take R5 bus only to stop midway and transit to another R5 which went to opposite direction then took
 R2.
 
-I considered this a failure. Why? Because the second test on Figure 16 was not the first suggestion but second suggestion. While
-my last test on Figure 17 was the result of first suggestion. How could I determine which one was the correct one automatically?
+I considered this a failure. Why? Because the second test on Figure 17 was not the first suggestion but second suggestion. While
+my last test on Figure 18 was the result of first suggestion. How could I determine which one was the correct one automatically?
 If less transit was the correct one, there still a fundamental flaw in how it suggested the transit. The code didn't have
 data about the road in the map. It couldn't know if the bus would need to take U-turn, went through one-way, or need to cross
 a bridge.
@@ -341,3 +341,18 @@ There was a single missing piece that I didn't realise was so essential to help 
 I give direction to people when my map had no direction at all?
 
 ## Back To Basic
+
+I was aware there were a lot of alternative like LeafletJS, OpenStreet and something similar which used by others. Yet I still
+couldn't find the best way to give direction for people who couldn't read a map. Instead of brute-forcing ideas to solve the problem,
+I focus on a smaller problem that I found on existing alternatives.
+
+![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo.png "Figure 19. Terminal Joyoboyo information")
+
+Notice the colorful rectangles with text like 6A/6B, 9A/9B on "Bus" section in Figure 19? Those were a list of public transportation unit that stopped
+at [Terminal Joyoboyo](https://maps.app.goo.gl/moRCdhqCMRTgwev19). Can we look at where 6A/6B stop next?
+
+![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo-6a-route.png "Figure 20. Terminal Joyoboyo arrival schedule")
+
+Well, I tried to click at the rectangle which I thought was a button yet apparently it wasn't. I could only find its arrival time
+at Terminal Joyoboyo as shown in Figure 20. I wonder what if I could provide information where each of the bus stops in a text
+instead of a map. Just like klacak.id and tfsurabaya.web.id.
