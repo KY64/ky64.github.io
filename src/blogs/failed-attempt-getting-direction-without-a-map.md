@@ -259,29 +259,29 @@ would use an algorithm to find nearby bus stops and suggest a bus that would tak
 
 ## Tell Me How Can I Get It
 
-I went back to consult LLM how could I get list of existing bus stops, hoping to get its latitude and longitude, or
-each address, name, and the transportation unit code. I searched in the government website that listed public [data](https://ckan.surabaya.go.id/fa_IR/dataset/?organization=dishub),
-reminded myself to keep my composure when seeing HTTP 504 status after minutes of no respond, a frequent blank page, even after
-repeated failure status I got a single line of CSV file with nothing to extract. Good heavens!
+I went back to ask an LLM how could I get list of existing bus stops, hoping to get their coordinates, or each stop's address,
+name, and transportation unit code. I searched on the government website that listed public [data](https://ckan.surabaya.go.id/fa_IR/dataset/?organization=dishub),
+reminded myself to keep my composure when seeing HTTP 504 status after minutes of no response, a frequent blank page, and after
+repeated failure statuses I got a single line of CSV file with nothing to extract. Good heavens!
 
-There was one data that listed the bus station, but it was only the big terminal like about 10 while the roadmap had hundreds of
-bus stops. I couldn't find any public data other than instagram [posts](https://www.instagram.com/dishubsurabaya/p/DfqTiecj3ga/)
-from government account.
+There was one data that listed the bus station, but it included only the large terminal: around ten of them, while the roadmap
+had hundreds of bus stops. I couldn't find any public data other than Instagram [posts](https://www.instagram.com/dishubsurabaya/p/DfqTiecj3ga/)
+from government's account.
 
-Fine, I decided to use the community roadmap in this case and some instagram posts from government. How? Well, I was curious
-how far multimodal LLM could go. So I used the model to extract information from a PDF file and image from instagram posts.
+Fine, I decided to use the community roadmap in this case and some Instagram posts from government. How? Well, I was curious
+how far multimodal LLM could go. So I used the model to extract information from a PDF file and images from Instagram posts.
 At that time, [Gemini Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
 was already released and the Gemini app had a [Task mode](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/)
-feature. I told the model to generate a CSV files that contains a list of bus stop. One CSV for one route only, so in the
-end I'd have 14 CSVs in total.
+feature. I told the model to generate CSV files containing a list of bus stops. One CSV per route, so in the end I'd have 14
+CSVs in total.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 15. Gemini Task to compile CSV from the roadmap PDF file")
 
-The result was good enough. Although it sometimes confused when the route was intertwined with other routes, or
-when there was a lot of text close to each other like in Figure 8. So even if the model managed to generate the CSV, I  spent
-time to manually check one by one in Google Maps. It took a boring two days. I found some inconsistency on naming between
-the community roadmap and the name in Google Maps. There was also an error in the community road map where the bus stop name
-order was reversed. After fixing those issues, the dataset was ready to use.
+The result was good enough. Although the model sometimes became confused when routes were intertwined with other routes, or
+when there was a lot of text close to each other like in Figure 8. So even if the model managed to generate the CSV, I spent
+time manually checking each stop in Google Maps. It took two boring days. I found some inconsistencies in naming between
+the community roadmap and Google Maps. There was also an error in the community roadmap where the order of bus stop names
+was reversed. After fixing those issues, the dataset was ready to use.
 
 ## Meh
 
