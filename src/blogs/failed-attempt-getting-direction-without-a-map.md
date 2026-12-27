@@ -1,7 +1,7 @@
 ---
 layout: 'blog.njk'
 title: "Failed Attempt: Getting Direction Without A Map"
-description: My attempt to provide text-based public transportation directions for Surabaya using free map API quota, and why it didn't work without 3rd party maps provider.
+description: How I tried to build text-based Surabaya transit directions without a routing API, why stop coordinates alone failed, and what I built instead.
 tags: blog
 date: 2026-12-27
 ---
@@ -28,7 +28,7 @@ for alternatives.
 I'm writing this for myself about how I built the feature, what I tried along the way, and why it still failed when I stopped
 relying on a maps provider for routing.
 
-![](/images/failed-attempt-getting-direction-without-a-map/cropped-roadmap.png "Figure 1. Public transportation roadmap ([source](https://drive.google.com/file/d/1ItGg1wTeG_AGRnDy7ou7pl6NY2oATm0S/view?pli=1))")
+![Schematic public transportation map of Surabaya showing color-coded bus and feeder routes, stop labels, and a legend listing Suroboyo Bus, Feeder Wirawiri, Trans Jatim, and Bus Bandara DAMRI lines](/images/failed-attempt-getting-direction-without-a-map/cropped-roadmap.png "Figure 1. Public transportation roadmap ([source](https://drive.google.com/file/d/1ItGg1wTeG_AGRnDy7ou7pl6NY2oATm0S/view?pli=1))")
 
 ## Backlog
 
@@ -62,7 +62,7 @@ klacak.id and tfsurabaya.web.id. Both had a live-tracking feature of the public 
 Someone had already solved the live-tracking problem! People would no longer have to rely on mobile apps to estimate
 bus arrival times. Did that solve everything?
 
-![](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-web.png "Figure 2. Screenshot of tfsurabaya.web.id")
+![Screenshot of tfsurabaya.web.id displaying route 2 (PNR Mayjend to Balai Kota) on an interactive street map, with a left sidebar listing stops, transfer badges, and live vehicle statuses showing WW84 and WW88 stopped at 0 km/h.](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-web.png "Figure 2. Screenshot of tfsurabaya.web.id")
 
 ## Rumination
 
@@ -79,7 +79,7 @@ I emailed one of the creators to ask whether they had an API that I could use fo
 through my browser, I should ask them first whether I could use it. No response after a week. I didn't wait any longer,
 so I decided to test my idea independently.
 
-![](/images/failed-attempt-getting-direction-without-a-map/klacak-web.png "Figure 3. Screenshot of klacak.id")
+![Screenshot of klacak.id showing route 8 (TOW to UNESA) with a vertical stop list and transfer badges on the left, and an interactive map on the right with a popup displaying vehicle WW49 moving at speed 10.](/images/failed-attempt-getting-direction-without-a-map/klacak-web.png "Figure 3. Screenshot of klacak.id")
 
 ## Being Pragmatic
 
@@ -87,7 +87,7 @@ Their websites solved many of the issues that I mentioned, except the third one.
 use it. So my idea was much simpler: people typed their origin and destination, then received a list of steps to follow.
 No interactive map or animated bus. Just neatly organised text.
 
-![](/images/failed-attempt-getting-direction-without-a-map/experimental-user-flow.png "Figure 4. User flow for navigation feature")
+![Flowchart showing the navigation feature user flow: from Enter homepage to Go to bus route page, branching either to View the map file and Download map file, or to Input destination and origin and Get suggestions of nearby bus stops.](/images/failed-attempt-getting-direction-without-a-map/experimental-user-flow.png "Figure 4. User flow for navigation feature")
 
 As we can see in Figure 4, the new feature will be a dedicated page to help user navigate using public transportation around
 the city. People who visited the website could also download the PDF map file if they preferred to navigate offline. There are
@@ -99,7 +99,7 @@ When I wanted to go somewhere by a bus, I looked at the map to find nearby bus s
 compared Google Maps' suggestions with the roadmap in the PDF. Quite often, Google Maps could help me find the best
 route. However, in some cases, there was a better route that was not part of its suggestions.
 
-![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon.png "Figure 5. Transit suggestion from ITS to Pakuwon Mall")
+![Google Maps transit directions from ITS to Pakuwon Mall Surabaya showing a 6-minute walk to ITS stop, a 39-minute (24-stop) ride on bus R2 to PTC B, and a 5-minute walk to the mall, totaling 1 hr 5 min at IDR 6,200.](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon.png "Figure 5. Transit suggestion from ITS to Pakuwon Mall")
 
 Let's take a look at Figure 5. I picked a random origin at a university named [ITS](https://www.its.ac.id/en/) and the
 destination was [Pakuwon Mall](https://pakuwonmall.com/). The bus stop at ITS was used by four bus routes, yet only one
@@ -109,12 +109,12 @@ needed to take.
 While R2 was indeed the best route to reach Pakuwon Mall, Google Maps missed a subtle detail that often caused people faced a
 bigger hurdle after dropping from the last stop.
 
-![](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon-last-stop.png "Figure 6. The bus last stop to reach Pakuwon Mall")
+![Zoomed-in Google Maps view showing bus R2 dropping passengers at the PTC B stop, with a dotted walking path crossing the road to reach Pakuwon Mall Surabaya across the street.](/images/failed-attempt-getting-direction-without-a-map/transit-its-pakuwon-last-stop.png "Figure 6. Close-up of Google Maps instructing riders to get off at PTC B and walk across to Pakuwon Mall")
 
 Notice "PTC B" in Figure 6? That was where Google Maps suggested people to drop from the bus. At a glance, that made sense
 since the mall was just across from the bus stop. They could just walk, right?
 
-![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-streetview.png "Figure 7. Streetview of the last bus stop to Pakuwon Mall")
+![Google Street View at 3 Jl. Mayjend. Jonosewojo looking across a wide, busy multi-lane road with cars and motorcycles toward Pakuwon Mall's high-rise buildings, showing no crosswalk or pedestrian overpass.](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-streetview.png "Figure 7. Street View at PTC B stop")
 
 _"Ey yo! Why do we drop here!?"_ that was my reaction when I checked the last stop in Google Maps. The building across from the
 stop in Figure 7 was Pakuwon Mall, but that street wasn't meant for pedestrian to cross. A lot of moderate-speed traffic,
@@ -125,7 +125,7 @@ so.
 So what did people learn from Google Maps? Let's take a look at the roadmap created by community based on updates from the
 government.
 
-![](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-roadmap.png "Figure 8. Roadmap of bus stop near Pakuwon Mall")
+![Annotated section of the community transit roadmap near Pakuwon Mall with two red arrows: one pointing to the stop next to Graha Family Barat labeled "Google Maps suggested to get off here," and another pointing to the dedicated stop beside Pakuwon Mall and PTC labeled "Where people usually get off."](/images/failed-attempt-getting-direction-without-a-map/pakuwon-bus-stop-roadmap.png "Figure 8. Roadmap of bus stop near Pakuwon Mall")
 
 In Figure 8, the route for bus R2 was the one people took to reach Pakuwon Mall from ITS. The label pointed to the stop
 suggested by Google Maps. In reality, there was another bus stop that was much closer to Pakuwon Mall so people didn't need
@@ -158,7 +158,7 @@ for each district in my city. The file that I needed to draw the boundary was ca
 Quoting from [maptionnaire](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp), _"it's a geospatial
 file format containing vector data such as polygons, lines, and points"_. It could create the following visualization:
 
-![](/images/failed-attempt-getting-direction-without-a-map/shapefile-visualization-sample.png "Figure 9. Sample of visualization using shapefile ([source](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp))")
+![Sample shapefile visualization showing adjacent translucent, multi-colored polygon boundaries overlaid on a grayscale base map.](/images/failed-attempt-getting-direction-without-a-map/shapefile-visualization-sample.png "Figure 9. Example of administrative boundary polygons rendered from a shapefile ([source](https://support.maptionnaire.com/hc/en-us/articles/360012580460-Shapefiles-shp))")
 
 ## Setting The Boundary
 
@@ -166,7 +166,7 @@ Now that we had the raw data that could be used to draw the boundary, the data f
 the whole city, but for each "kecamatan" or district. So the result would be similar to what we saw in Figure 9. The logic was
 simple: any point outside the area would be rejected.
 
-![](/images/failed-attempt-getting-direction-without-a-map/navigation-flow-chart.png "Figure 10. Navigation feature flow chart")
+![Flowchart of backend validation logic: check input length (return HTTP 400 if not between 2 and 39 characters), fetch latitude and longitude, check geo-boundary against Surabaya or Terminal Purabaya (return HTTP 422 if outside), and then find nearby bus stops.](/images/failed-attempt-getting-direction-without-a-map/navigation-flow-chart.png "Figure 10. Navigation feature flow chart")
 
 To test the idea, I used Google Maps [API](https://developers.google.com/maps/documentation/places/web-service) to get the
 place's latitude and longitude. Yet first, I needed to tackle one more problem: we couldn't directly compare latitude/longitude to
@@ -206,7 +206,7 @@ I tested the boundary first: how would it respond if I entered a place outside t
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-direction-outside-border.png "Figure 11. Test getting direction from outside city")
+![API client screenshot of a POST request to /functions/v1/directions with origin "Negev" and destination "Pakuwon Mall", returning HTTP 404 Not Found with the error "Could not resolve 'Negev'".](/images/failed-attempt-getting-direction-without-a-map/test-direction-outside-border.png "Figure 11. Test getting direction from outside service area")
 
 Oh cool, it rejected my request. Now let's test another input using one of the bus stops outside the service area.
 
@@ -217,7 +217,7 @@ Oh cool, it rejected my request. Now let's test another input using one of the b
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border.png "Figure 12. Test getting direction from bus stop outside city")
+![Annotated API client response (200 OK) for a POST request from Terminal Purabaya to Pakuwon Mall, with arrows highlighting JSON fields for instruction, walk distance (0.022 km), unit code (12A / 12B), and departure time.](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border.png "Figure 12. Test getting direction from bus stop outside city")
 
 Look at that! the API response included a list of instructions on what to do, including the distance, the unit code of the
 public transportation, plus the departure time. It was all using local language and easy to read. It would help people who
@@ -233,12 +233,12 @@ to reach their destination. Let's pick a hospital this time.
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border-from-a-street.png "Figure 13. Test getting direction from a street")
+![API client response (200 OK) for a POST request from Jl. Petemon III to RS Darmo, showing numbered JSON steps with Indonesian walking directions, distances in kilometers, and the start of a bus transit step.](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border-from-a-street.png "Figure 13. Test getting direction from a street")
 
 It worked too! The response was much longer than what's shown in Figure 13. There was a single transfer from R5 to R2, Google
 Maps included the instructions in its response. If I put it on a website, it would look like this:
 
-![](/images/failed-attempt-getting-direction-without-a-map/rendered-direction-result.png "Figure 14. HTML render of navigation feature")
+![Rendered HTML directions page titled "Rekomendasi Rute" for a trip from Jalan Petemon III to RS Darmo, displaying a summary (11.29 km, 56 min 50 sec, 1 transfer, 18 stops) followed by numbered walking steps with landmarks and bus legs on R5 and R2.](/images/failed-attempt-getting-direction-without-a-map/rendered-direction-result.png "Figure 14. HTML render of navigation feature")
 
 When I managed to go this far, I was so glad that I could make it. This was really like what I had imagined.
 
@@ -275,7 +275,7 @@ was already released and the Gemini app had a [Task mode](https://blog.google/in
 feature. I told the model to generate CSV files containing a list of bus stops. One CSV per route, so in the end I'd have 14
 CSVs in total.
 
-![](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 15. Gemini Task to compile CSV from the roadmap PDF file")
+![Screenshot of Gemini's Task mode showing a prompt asking to populate google_maps_name columns for Suroboyo Bus R1, R2, and R4 CSV files, followed by Gemini's confirmation and downloadable CSV chips.](/images/failed-attempt-getting-direction-without-a-map/gemini-task-compile-csv.png "Figure 15. Gemini Task to compile CSV from the roadmap PDF file")
 
 The result was good enough. Although the model sometimes became confused when routes were intertwined with other routes, or
 when there was a lot of text close to each other like in Figure 8. So even if the model managed to generate the CSV, I spent
@@ -299,7 +299,7 @@ For the first test, I checked whether the geoboundary was still working.
 }
 ```
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-outside-border.png "Figure 16. Test getting nearby bus stops from outside the city")
+![API client screenshot of a POST request to /functions/v1/transit with origin "Tel Aviv" and destination "Pakuwon Mall", returning HTTP 422 Unprocessable Entity with the error "Origin is outside the service area".](/images/failed-attempt-getting-direction-without-a-map/test-transit-outside-border.png "Figure 16. Test getting nearby bus stops from outside the service area")
 
 The geoboundary was still working. Next, getting transit information from bus stop outside the city,
 
@@ -314,7 +314,7 @@ I added "Wiyung" as the name of the district so it could tell which mall I meant
 from Google Maps. It would mistakenly return a different mall if I didn't add it. The expected transit suggestion was either
 to take R1 then transfer to R2 bus, or to take R1 then transfer to FD6.
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 17. Test getting nearby bus stops from outside the city")
+![API client response (200 OK, 14.2 KB) for a POST request to /functions/v1/transit from Terminal Purabaya to Pakuwon Mall, Wiyung, showing a 1-transfer recommendation taking Suroboyo Bus R1 from Dukuh Menanggal to Terminal Joyoboyo, then Feeder Wirawiri route 6.](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border.png "Figure 17. Test getting nearby bus stops from outside the city")
 
 There were many suggestions, though there was one correct recommendation. It suggested me to take R1 then transit to Feeder
 Wirawiri 6 (FD6). The other suggestions were weird, one of the suggestions was to take R1 then transit to FD9 then to R2.
@@ -330,7 +330,7 @@ Let's test the real input, just like we tried before.
 
 The expected suggestions were either to take R5 then transfer to R2, or to take R5 and then R1.
 
-![](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border-from-a-street.png "Figure 18. Test getting nearby bus stops from a street inside the city")
+![API client response (200 OK, 7.9 KB) for a POST request to /functions/v1/transit from Jl. Petemon III to RS Darmo, showing a 1-transfer JSON recommendation using Suroboyo Bus R5 from Wonorejo to Tunjungan, then R1 inbound.](/images/failed-attempt-getting-direction-without-a-map/test-transit-inside-border-from-a-street.png "Figure 18. Test getting nearby bus stops from a street inside the city")
 
 Well, it correctly suggested which bus we should take. Yet that was not the only suggestion. The remaining suggestions were
 not accurate. It suggested to take R5 only to stop midway, transferring to another R5 which went to opposite direction, and
@@ -357,19 +357,19 @@ I was aware there were alternatives tools such as LeafletJS, OpenStreet and some
 couldn't find the best way to give directions to people who couldn't read a map. Instead of brute-forcing ideas to solve the
 problem, I focused on a smaller problem that I found on existing alternatives.
 
-![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo.png "Figure 19. Terminal Joyoboyo information")
+![Google Maps listing for Terminal Intermoda Joyoboyo displaying its address, map location, and a "Bus" section filled with color-coded route badges such as 6A/6B, 9A/9B, FD3A/FD3B, FD4A/FD4B, and R1, above a departure schedule button.](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo.png "Figure 19. Terminal Intermoda Joyoboyo on Google Maps showing color-coded bus route badges")
 
 Notice the colorful rectangles with text like 6A/6B, 9A/9B in the "Bus" section in Figure 19? Those were a list of public transportation
 units that stopped at [Terminal Joyoboyo](https://maps.app.goo.gl/moRCdhqCMRTgwev19). Can we look at where 6A/6B stop next?
 
-![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo-6a-route.png "Figure 20. Terminal Joyoboyo arrival schedule")
+![Google Maps schedule list for Terminal Intermoda Joyoboyo showing upcoming arrival times and frequencies for multiple routes, including 6A/6B at 09.49, 09.51, 09.56, and 10.04, with no option to inspect upcoming stops.](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo-6a-route.png "Figure 20. Terminal Joyoboyo arrival schedule in Google Maps")
 
 Well, I tried to click on the rectangle which I thought was a button yet apparently it wasn't. I could only find its arrival time
 at Terminal Joyoboyo as shown in Figure 20. On the community website like tfsurabaya.web.id and klacak.id, we could see
 a list of stops for a particular route. The most interesting feature to me was from tfsurabaya.web.id where we could set our
 origin dan destination then it would draw the route on the map, including the transit information.
 
-![](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-transit-guide.png "Figure 21. TFSurabaya transit guide")
+![Screenshot of the TFSurabaya journey planner routing from Babatan A to Amir Hamzah A (9.9 km, 3 routes: 6 to R2 to 2), with step-by-step stop lists on the left and the plotted route on an interactive map on the right.](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-transit-guide.png "Figure 21. TFSurabaya transit guide")
 
 This was practically my end goal, minus the interactive map. They were getting a head start. Though some of the transit
 suggestions were a bit inefficient. For example, when taking bus from Graha Famili A stop to ITS, we could have taken R2, but
@@ -390,17 +390,17 @@ For now, the idea was simple: people would come to the website, and have 3 optio
 looking for and it would filter all buses that stopped there. The data was cached locally so the results would return in less
 than a second.
 
-![](/images/failed-attempt-getting-direction-without-a-map/redesign-website-for-transit-feature.png "Figure 22. Redesign page for transit feature")
+![Screenshot of the redesigned transit web page featuring a "CARI HALTE" search box at the top, followed by a clean list of Suroboyo Bus routes (R1, R2, R4, R5) and Feeder Wirawiri route 2 with stop counts and route endpoints.](/images/failed-attempt-getting-direction-without-a-map/redesign-website-for-transit-feature.png "Figure 22. Redesign page for transit feature")
 
 When Javascript was disabled, the website was still rendered but the search feature wouldn't work. They still had the second
 option: clicking any of the bus stop list to get a full preview where it stopped and which other buses they could transfer to
 
-![](/images/failed-attempt-getting-direction-without-a-map/list-of-r1-stops.png "Figure 23. List of R1 stops")
+![Route detail page for Suroboyo Bus R1 (Terminal Purabaya to Tanjung Perak) showing numbered outbound stops with transfer badges (such as Transit ke R4, R9, and R12) and individual Google Maps links.](/images/failed-attempt-getting-direction-without-a-map/list-of-r1-stops.png "Figure 23. List of R1 outbound stops in a static page")
 
 In case they preferred to read the roadmap without internet access, they could download it from the website which redirected
 them to Google Drive that was maintained by the community.
 
-![](/images/failed-attempt-getting-direction-without-a-map/button-to-download-map.png "Figure 24. A button to download roadmap in PDF")
+![Bottom of the transit web page showing Feeder Wirawiri routes 12 to 14 above a "PETA RESMI" section with a bordered "Peta Rute (PDF)" button for viewing or downloading the offline bus map.](/images/failed-attempt-getting-direction-without-a-map/button-to-download-map.png "Figure 24. Offline PDF roadmap download button at the bottom of the redesigned transit page")
 
 So that was it. Nothing fancy here. Just a basic website with text and links. No Google Maps routing API, just a plain JSON
 being cached locally. No sophisticated algorithm to find the shortest transit route. Just keyword filtering and a list of text.
