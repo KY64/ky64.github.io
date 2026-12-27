@@ -15,13 +15,19 @@ standing near the bus stop, I often heard people asking the route for specific u
 take them to their destination, even asked whether the bus they've been waiting will stop at where they stand. One of them
 admitted they got the roadmap but didn't know what to look for.
 
-I thought, the map was so clear but why was it confusing for others? From that moment, I attempted to simplify the roadmap.
-Instead of splitting the route into a dedicated poster for each unit's roadmap, I made a sequence of text that guided the
-reader where to wait, which unit to ride, and where to drop. Using free quotas from maps provider to get directions.
-However, once the free quota reached its limit, people won't be able to use it. I didn't want to pay a single penny for this
-hobby project. So I tried to find alternatives to cut cost.
+I thought, the map was so clear but why was it confusing for others? I'd also been using Google Maps to get transit information
+like other people. Yet overtime I realise some of those suggestions could put people life at risk, like dropping at a bus
+stop and had to cross a street with moderate speed traffic without zebra cross and pedestrian overpass. I didn't find any way
+to suggest a better route for transit in the application.
 
-I write this for myself about what I had done to circumvent the free limit and why it's still fail.
+From that moment, I attempted to simplify the roadmap with more reliable and safe transit information. Instead of creating an
+interactive roadmap like Google Maps, I made a sequence of text that guided the reader where to wait, which unit to ride, and
+where to drop. Using free quotas from maps provider to get directions. However, once the free quota reached its limit, people
+won't be able to use it. I didn't want to pay a single penny for this hobby project. So I tried to find alternatives to cut
+cost.
+
+I write this for myself about how I built the feature, what I tried along the way, and why it still failed when I stopped
+relying on a maps provider for routing.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/cropped-roadmap.png "Figure 1. Public transportation roadmap ([source](https://drive.google.com/file/d/1ItGg1wTeG_AGRnDy7ou7pl6NY2oATm0S/view?pli=1))")
 
