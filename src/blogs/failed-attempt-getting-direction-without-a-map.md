@@ -252,8 +252,8 @@ suggested to wait there. They instead suggested to move, maybe hundred meters aw
 want that to happen.
 
 So I was thinking, what if I just collected all coordinates of each bus stop so I could stop relying on Google Maps to get
-direction? The idea was, Google Maps only return the coordinate for origin and destination. After that, I used an algorithm
-to find nearby bus stops where there was a bus that would take them to their destination.
+direction? The idea was, Google Maps would return only the coordinates for origin and destination. After that, my new feature
+would use an algorithm to find nearby bus stops and suggest a bus that would take them to their destination.
 
 ## Tell Me How Can I Get It
 
