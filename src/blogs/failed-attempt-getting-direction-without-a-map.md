@@ -93,7 +93,7 @@ As we can see on Figure 4, the new feature will be a dedicated page for helping 
 the city. People who visited the website could also download the PDF map file if they prefer for offline navigation. There are
 several problems need to be addressed before adding the navigation feature.
 
-### Finding The Best Route
+### The Fastest Route, Yet an Unsafe Stop
 
 When I wanted to go somewhere with a bus, I looked into the map which bus stop nearby that would take me there. Usually I
 compared between Google Maps suggestion and the roadmap in the PDF. Quite often, Google Maps could help me find the best
