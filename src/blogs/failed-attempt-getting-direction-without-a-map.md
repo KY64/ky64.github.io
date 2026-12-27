@@ -354,5 +354,47 @@ at [Terminal Joyoboyo](https://maps.app.goo.gl/moRCdhqCMRTgwev19). Can we look a
 ![](/images/failed-attempt-getting-direction-without-a-map/terminal-joyoboyo-6a-route.png "Figure 20. Terminal Joyoboyo arrival schedule")
 
 Well, I tried to click at the rectangle which I thought was a button yet apparently it wasn't. I could only find its arrival time
-at Terminal Joyoboyo as shown in Figure 20. I wonder what if I could provide information where each of the bus stops in a text
-instead of a map. Just like klacak.id and tfsurabaya.web.id.
+at Terminal Joyoboyo as shown in Figure 20. While in the community website like tfsurabaya.web.id and klacak.id we could get
+a list of stops for particular route in the website. The most interesting to me was from tfsurabaya.web.id where we could
+set origin dan destination then it would draw the route in the map including the transit information.
+
+![](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-transit-guide.png "Figure 21. TFSurabaya transit guide")
+
+This was practically my end goal excluding the interactive map. They were getting a head start. Though some of the transit
+suggestion was a bit ineffective. For example when taking bus from Graha Famili A stop to ITS we should just take R2 bus but
+the web suggested to take FD5 then transit to R2. The search also limited to bus stops instead of people current location.
+However, the result was still promising since it was including the live tracking of the bus. I happened to join a community where
+some of the member were also part of [TFSurabaya](https://www.instagram.com/tfsurabaya) community, yet I haven't met them after
+several gatherings. I wanted to learn more how they made it.
+
+While they were solving the bigger problem, I focused on a smaller one, static information that could be indexed by search engine
+and LLM. Not exciting since other platform like [moovit](https://moovitapp.com/index/en/public_transit-line-r2-Surabaya-4524-2843701-326923619-0)
+was already solved it and more trusted by search engine. Yet I did this as the groundwork once I had a better idea.
+
+The idea was simple: people come to the website, then they have 3 options. First they could type the bus stop they were
+looking for and it would filter all bus that stopped there. The data was cached in local so the result should return in less
+than a second.
+
+![](/images/failed-attempt-getting-direction-without-a-map/redesign-website-for-transit-feature.png "Figure 22. Redesign page for transit feature")
+
+When javascript was disabled, the website still rendered but the search feature wouldn't work. They still had the second
+option. Which was by clicking any of the bus stop list to get a full preview where it stopped and what other bus they could
+take for transit.
+
+![](/images/failed-attempt-getting-direction-without-a-map/list-of-r1-stops.png "Figure 23. List of R1 stops")
+
+In case they prefer to read the roadmap without internet access, they could download it from the website which redirect
+them to Google Drive that was maintained by the community.
+
+![](/images/failed-attempt-getting-direction-without-a-map/button-to-download-map.png "Figure 24. A button to download roadmap in PDF")
+
+So that was it. Nothing fancy here. Just a basic website with text and links. No Google Maps API, just a plain JSON being cached
+in local. No sophisticated algorithm to find the shortest transit route. Just keyword filtering and list of text. There were
+so much things I didn't know and couldn't comprehend yet to build a useful guidance for people to use public transportation.
+
+## Off The Record
+
+There was substantial effort from the community to solve problem with low-tech solution like creating a poster and attached
+it in the bus stop so people knew which bus would come and where it would take them. They even donated benches for people to
+sit down and a DIY canopy so people would be covered from sunlight and rain while waiting for a bus. People were trying to help
+other people with their capacity to make taking a public transportation a more convenient experience. See their action [here](https://www.instagram.com/tfsurabaya).
