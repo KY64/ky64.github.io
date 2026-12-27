@@ -162,34 +162,34 @@ file format containing vector data such as polygons, lines, and points"_. It cou
 
 ## Setting The Boundary
 
-Now that we had the raw data that could be used to draw the boundary. The data from the government was not a shapefile for
-the city but for each "kecamatan" or district. So the result would be similar to what we saw in Figure 9. The logic was
-simple, if the latitude and longitude were outside the area it would be rejected.
+Now that we had the raw data that could be used to draw the boundary, the data from the government was not a shapefile for
+the whole city, but for each "kecamatan" or district. So the result would be similar to what we saw in Figure 9. The logic was
+simple: any point outside the area would be rejected.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/navigation-flow-chart.png "Figure 10. Navigation feature flow chart")
 
 To test the idea, I used Google Maps [API](https://developers.google.com/maps/documentation/places/web-service) to get the
-place's latitude and longitude. Yet first, I need to tackle one more problem: we can't directly compare latitude/longitude to
-data stored in shapefile. The shapefile held vector data (lines, points, and polygons). It had coordinates which pointed to
-real places, just like latitude and longitude. However, these coordinates weren't the same kind. The vector data in the
-shapefile was measured in meters. Suppose we looked for the coordinate of ITS, and we grabbed a map then turned it into a flat
-grid and put a ruler on the left side and the bottom side. Just like a basic Cartesian diagram, except the X and Y units were
-meters. If I wanted to tell where ITS was in the shapefile, it said _"It is 198,291 meters east of the reference line and about
-805,000 meters south of the horizontal line across the middle of the map."_ While in Google Maps it would be answered by
-saying, _"Its latitude is -7.2821 and its longitude is 112.7961."_
+place's latitude and longitude. Yet first, I needed to tackle one more problem: we couldn't directly compare latitude/longitude to
+data stored in a shapefile. The shapefile held vector data (lines, points, and polygons). It had coordinates which pointed to
+real places, just like latitude and longitude. However, these coordinates weren't the same type. The coordinates in this
+shapefile were measured in meters. Suppose we wanted to locate ITS in the shapefile. Imagine grabbing a map, turning it into
+a flat grid, and putting a ruler along the left and bottom edges. Just like a basic Cartesian diagram, except the X and Y units
+were meters. To locate ITS in the shapefile, the coordinates would read as _"It is 198,291 meters east of the reference line
+and about 805,000 meters south of the horizontal line across the middle of the map."_ While Google Maps would express
+the location as _"Its latitude is -7.2821 and its longitude is 112.7961."_
 
-Knowing this different, I needed to convert either of them so it could be used to check the boundary. How? Based on this [reference](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/fundamentals-of-a-shapefiles-coordinate-system.htm),
-_"a shapefile doesn't have any information that identifies which coordinate system was used to define its features."_ Which means
-I needed to find what coordinate system it was using in the shapefile, so it could be used to calculate the boundary using latitude
-and longitude from Google Maps. This critical piece can be found in `.prj` file. Fortunately, the public data included it in
-the ZIP file that I downloaded.
+Knowing that the two were different, I needed to convert one set of coordinates so they could be compared. How? Based on this [reference](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/fundamentals-of-a-shapefiles-coordinate-system.htm),
+_"a shapefile doesn't have any information that identifies which coordinate system was used to define its features."_ That meant
+I needed to find out what coordinate system it was using in the shapefile, so it could be used to calculate the boundary using latitude
+and longitude from Google Maps. This critical piece could be found in the `.prj` file. Fortunately, the public data included
+it in the ZIP file that I downloaded.
 
-I learned that the coordinate system in the shapefile was called **UTM Zone 49S** while Google Maps coordinate system was **WGS 84**.
-We could learn more [here](https://www.coordinately.org/learn/utm-coordinate-system). Let's focus on solving the problem. The
-boundary could be checked by converting the latitude and longitude to UTM Zone 49S, then it could be known whether it was outside
-or inside the area. There was an exception though, one of the bus stop was outside the area covered by the shapefile. It was
-Terminal Purabaya. It served people travelling to and from Surabaya. So in this case, I added its coordinate and a 500-meter radius
-so origins near the terminal would still be accepted. This made the boundary define the service area rather than the city limits.
+I learned that the coordinate system in the shapefile was called **UTM Zone 49S** while Google Maps' coordinate system was **WGS 84**.
+We could learn more [here](https://www.coordinately.org/learn/utm-coordinate-system). Let's focus on solving the problem. I could
+check whether a point fell inside or outside the boundary by converting its latitude and longitude to UTM Zone 49S. There was
+an exception though, one of the bus stops was outside the area covered by the shapefile. It was Terminal Purabaya. It served
+people travelling to and from Surabaya. So in this case, I added its coordinate and a 500-meter radius so origins near the
+terminal would still be accepted. This made the boundary define the service area rather than the city limits.
 
 ## Where Do We Stop?
 
