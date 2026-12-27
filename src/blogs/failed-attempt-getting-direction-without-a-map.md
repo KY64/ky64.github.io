@@ -412,3 +412,11 @@ There was substantial effort from the community to solve problem with low-tech s
 it in the bus stop so people knew which bus would come and where it would take them. They even donated benches for people to
 sit down and a DIY canopy so people would be covered from sunlight and rain while waiting for a bus. People were trying to help
 other people with their capacity to make taking a public transportation a more convenient experience. See their action [here](https://www.instagram.com/tfsurabaya).
+
+They were the one that inspired me to make a contribution. I liked commuting with public transportation, and learned from other
+people's story while we rode the bus. Many people, even those who own cars enjoyed riding a bus. However, there still many things
+that could be improved. My capacity here was to help providing them accessible information digitally. The government used instagram
+as their channel to share latest route and built a mobile apps. The community drew integrated roadmap and shared it in PDF,
+they also built a website that tracked the bus with interactive map. While I focused on a subtler problem, it was not always
+a lack of information. Sometimes the information existed, but people still struggled to make sense of it at the bus stop.
+I saw that making information easier to digest was worth doing.
