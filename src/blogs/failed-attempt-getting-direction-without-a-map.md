@@ -33,7 +33,7 @@ relying on a maps provider for routing.
 ## Backlog
 
 This idea had been in my mind for a year. Building a website to inform people how to use public transportation to navigate
-the city. Back then, I hadn't found an LLM could give a straight answer about which bus stop I need to go, and where would
+around the city. Back then, I hadn't found an LLM could give a straight answer about which bus stop I need to go, and where would
 I need to take transit. There were existing alternatives, people could find it using their preferred maps provider, and
 there were also mobile apps created by the government to track the bus and show the roadmap. However, I found the following
 issues with existing alternatives:
@@ -83,15 +83,15 @@ so I decided to test my idea independently.
 
 ## Being Pragmatic
 
-Their websites solved many issues that I mentioned except the third one. People who couldn't read map wouldn't be able to
-use it. So my idea was much simpler, people typed their origin and destination then they would get a list of steps they needed
-to follow. No interactive map, or animated bus, just neatly organised text.
+Their websites solved many of the issues that I mentioned, except the third one. People who couldn't read the map wouldn't be able to
+use it. So my idea was much simpler: people typed their origin and destination, then received a list of steps to follow.
+No interactive map or animated bus. Just neatly organised text.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/experimental-user-flow.png "Figure 4. User flow for navigation feature")
 
-As we can see on Figure 4, the new feature will be a dedicated page for helping user navigated using public transportation in
-the city. People who visited the website could also download the PDF map file if they prefer for offline navigation. There are
-several problems need to be addressed before adding the navigation feature.
+As we can see in Figure 4, the new feature will be a dedicated page to help user navigate using public transportation around
+the city. People who visited the website could also download the PDF map file if they preferred to navigate offline. There are
+several problems that need to be addressed before adding the navigation feature.
 
 ### The Fastest Route, Yet an Unsafe Stop
 
