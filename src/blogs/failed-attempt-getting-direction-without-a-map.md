@@ -195,9 +195,9 @@ terminal would still be accepted. This made the boundary define the service area
 
 At this stage, I wanted to rely on Google Maps to give direction. After setting up the boundary, I integrated [another](https://developers.google.com/maps/documentation/routes)
 Google Maps API to find the best transit route people could take to reach their destination. I did this because I was eager
-to see how my idea would look like despite the limitation of using Google Maps.
+to see how my idea would look like despite the limitations of using Google Maps.
 
-I tested the boundary first, how would it response if I input a place outside the covered area. I sent the following request
+I tested the boundary first: how would it respond if I entered a place outside the service area? I sent the following request
 
 ```json
 {
@@ -208,7 +208,7 @@ I tested the boundary first, how would it response if I input a place outside th
 
 ![](/images/failed-attempt-getting-direction-without-a-map/test-direction-outside-border.png "Figure 11. Test getting direction from outside city")
 
-Oh cool, it rejected my request. Now let's test another input using one of the bus stop outside the covered area.
+Oh cool, it rejected my request. Now let's test another input using one of the bus stops outside the service area.
 
 ```json
 {
@@ -219,12 +219,12 @@ Oh cool, it rejected my request. Now let's test another input using one of the b
 
 ![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border.png "Figure 12. Test getting direction from bus stop outside city")
 
-Look at that, the API response included a list of instructions on where to go, whether walking left or right, the
-distance, the unit code of the public transportation, plus the departure time. It's all using local language and easy to read.
-It would help people who could't read a map, they could just following the instructions.
+Look at that! the API response included a list of instructions on what to do, including the distance, the unit code of the
+public transportation, plus the departure time. It was all using local language and easy to read. It would help people who
+couldn't read a map, they could just simply follow the instructions.
 
-Now what if someone looked for direction from their own place within the city and wanted to use public transportation to reach
-their destination. Let's pick a hospital this time.
+Now what if someone looked for directions from their current location within the service area and wanted to use public transportation
+to reach their destination. Let's pick a hospital this time.
 
 ```json
 {
@@ -235,12 +235,12 @@ their destination. Let's pick a hospital this time.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/test-direction-inside-border-from-a-street.png "Figure 13. Test getting direction from a street")
 
-It worked too! The response was much longer than what's shown in Figure 13. There was a single transit from R5 bus to R2 bus,
-Google Maps included the instructions in its response. If I put it in a website it would look like this,
+It worked too! The response was much longer than what's shown in Figure 13. There was a single transfer from R5 to R2, Google
+Maps included the instructions in its response. If I put it on a website, it would look like this:
 
 ![](/images/failed-attempt-getting-direction-without-a-map/rendered-direction-result.png "Figure 14. HTML render of navigation feature")
 
-When I managed to go this far, I was so glad I could make it. This was really like what I had imagined.
+When I managed to go this far, I was so glad that I could make it. This was really like what I had imagined.
 
 ## Here Comes A Doubt
 
