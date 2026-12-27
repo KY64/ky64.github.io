@@ -66,17 +66,18 @@ bus arrival times. Did that solve everything?
 
 ## Rumination
 
-Well, partly. I explored their website, admiring how the animated vehicle teleported by few inches periodically, and how they
-even put an estimated speed for each vehicle. We could click each bus stop represented as dots and found the transit information.
-I started to think there was no point to continue my idea. Until I tried to look for navigation feature.
+Well, partly. I explored their websites, admiring how the animated vehicle teleported by a few inches periodically, and how they
+even put an estimated speed for each vehicle. We could click each bus stop represented as dots and saw the transit information.
+I started to think there was no point to continue my idea. Until I tried to look for the navigation feature.
 
-Unlike Google Maps where we can search our destination and it would tell us which bus stops we need to stop by. The website didn't
-have that yet, we needed to know which bus would stop near our destination. Which means, we had to open each route and checked
-if that route was what we looked for.
+Unlike Google Maps, where we can search our destination and see which stops we need to drop by. The website didn't have that
+yet. We needed to know which bus would stop near our destination. That meant we had to open each route and checked whether it
+was the route we were looking for.
 
-Knowing that someone could make this, there was no reason to think it was not possible. I emailed one of the creator to ask
-whether they had an API that I could use for my website. Despite I could see the request through my browser, I should ask them
-first if I could use any. No response after a week. Well, I didn't wait any longer, so I decided to test my idea independently.
+Knowing that someone could make a custom map with live-tracking feature, there was no reason to think it was not possible.
+I emailed one of the creators to ask whether they had an API that I could use for my website. Although I could see the request
+through my browser, I should ask them first whether I could use it. No response after a week. I didn't wait any longer,
+so I decided to test my idea independently.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/klacak-web.png "Figure 3. Screenshot of klacak.id")
 
