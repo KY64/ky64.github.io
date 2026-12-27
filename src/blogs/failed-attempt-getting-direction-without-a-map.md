@@ -244,17 +244,17 @@ When I managed to go this far, I was so glad that I could make it. This was real
 
 ## Here Comes A Doubt
 
-I was still aware on Google Maps limitation when suggesting transit route, that experiment was a proof if my idea was possible
-to achieve. However, I didn't want to release this yet because of issues that I already mentioned in the [Backlog](#backlog)
-section before.
+I was still aware of Google Maps' limitations when suggesting transit route, and that experiment was a proof that my idea was
+possible to achieve. However, I didn't want to release this yet because of issues that I already mentioned in the [Backlog](#backlog)
+section.
 
-At the time I was doing this experiment, there were two new routes for our public transportations, FD13 and FD14. When I tried
-to check in Google Maps, those routes didn't exist yet. Which means, people who lived close to the new bus stop wouldn't be
-suggested to wait there. They instead suggested to move, maybe hundred meters away from their place to ride a bus. I didn't
+At the time I was doing this experiment, there were two new public transportation routes, FD13 and FD14. When I tried
+to check in Google Maps, those routes didn't exist yet. This meant people living near the new bus stops wouldn't be
+told to wait there. It would instead suggested that they walk perhaps a hundred meters from their home to catch a bus. I didn't
 want that to happen.
 
-So I was thinking, what if I just collected all coordinates of each bus stop so I could stop relying on Google Maps to get
-direction? The idea was, Google Maps would return only the coordinates for origin and destination. After that, my new feature
+So I was thinking, what if I just collected the coordinates of every bus stop so I could stop relying on Google Maps to get
+directions? The idea was that Google Maps would return only the coordinates for origin and destination. After that, my new feature
 would use an algorithm to find nearby bus stops and suggest a bus that would take them to their destination.
 
 ## Tell Me How Can I Get It
