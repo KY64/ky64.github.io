@@ -6,27 +6,26 @@ tags: blog
 date: 2026-12-27
 ---
 
-# Failed Attempt: Getting Direction Without A Map
+# Failed Attempt: Getting Direction Without a Map
 
-I've been working on a feature for my [website](https://di-surabaya.com/) to provide information related to public transportation
+I've been working on a feature for my [website](https://di-surabaya.com/) to provide information about public transportation
 in a city where I live. The website already has a link to download the latest public transportation roadmap in PDF format.
 However, a mere PDF file is not enough since not everyone can easily recognise the route just by looking at the map. When I was
-standing near the bus stop, I often heard people asking the route for specific unit, when will the bus come, which unit should
-take them to their destination, even asked whether the bus they've been waiting will stop at where they stand. One of them
+standing near the bus stop, I often heard people asking the route for specific bus, when will the bus come, which bus should
+take them to their destination, even asked whether the bus they had been waiting for will stop at where they stand. One of them
 admitted they got the roadmap but didn't know what to look for.
 
-I thought, the map was so clear but why was it confusing for others? I'd also been using Google Maps to get transit information
-like other people. Yet overtime I realise some of those suggestions could put people life at risk, like dropping at a bus
-stop and had to cross a street with moderate speed traffic without zebra cross and pedestrian overpass. I didn't find any way
-to suggest a better route for transit in the application.
+I thought the map was so clear, but why was it confusing for others? I'd also been using Google Maps to get transit information
+like everyone else. Yet over time, I realised some of those suggestions could put people's lives at risk, for example, some suggestions
+told people to drop at a bus stop and then cross a street with moderate-speed traffic without a zebra crossing or pedestrian
+overpass. I didn't find any way to suggest a better route for transit in the application.
 
-From that moment, I attempted to simplify the roadmap with more reliable and safe transit information. Instead of creating an
-interactive roadmap like Google Maps, I made a sequence of text that guided the reader where to wait, which unit to ride, and
-where to drop. Using free quotas from maps provider to get directions. However, once the free quota reached its limit, people
-won't be able to use it. I didn't want to pay a single penny for this hobby project. So I tried to find alternatives to cut
-cost.
+From that moment, I attempted to simplify the roadmap with more reliable and safer transit information. Instead of creating an
+interactive roadmap like Google Maps, I made a sequence of text that guided readers where to wait, which unit to ride, and
+where to drop. I initially used a maps provider's free quota, but I didn't want to pay for a hobby project, so I began looking
+for alternatives.
 
-I write this for myself about how I built the feature, what I tried along the way, and why it still failed when I stopped
+I'm writing this for myself about how I built the feature, what I tried along the way, and why it still failed when I stopped
 relying on a maps provider for routing.
 
 ![](/images/failed-attempt-getting-direction-without-a-map/cropped-roadmap.png "Figure 1. Public transportation roadmap ([source](https://drive.google.com/file/d/1ItGg1wTeG_AGRnDy7ou7pl6NY2oATm0S/view?pli=1))")
@@ -34,34 +33,34 @@ relying on a maps provider for routing.
 ## Backlog
 
 This idea had been in my mind for a year. Building a website to inform people how to use public transportation to navigate
-the city. Back then, I didn't find LLM could give a straight answer which bus stop I need to go, and where would I need to
-take transit. Yet considering existing alternatives, people could find it using their preferred maps provider, and there was
-also mobile apps created by government to track the bus and show the roadmap. However, I found the following issues with existing
-alternatives:
+the city. Back then, I hadn't found an LLM could give a straight answer about which bus stop I need to go, and where would
+I need to take transit. There were existing alternatives, people could find it using their preferred maps provider, and
+there were also mobile apps created by the government to track the bus and show the roadmap. However, I found the following
+issues with existing alternatives:
 
-1. The existing maps provider couldn't give accurate estimation of bus arrival time
-2. The transit route in existing maps provider could desync from reality. There was a time when the bus stopped not where
+1. The existing maps provider couldn't provide accurate estimates of bus arrival time.
+2. Transit routes in existing map providers could be out of sync from reality. There was a time when the bus stopped not where
 it should be.
-3. Some people frequently use map application but they can't read it, they only use the navigation feature to get direction.
-4. The goverment released a mobile apps, but it was limited to specific operating system.
-5. Since this information was public, I personally perceived mobile apps as sealing the information. Despite the benefit of
-GPS feature or anything.
+3. Some people use map applications frequently but can't read it. They only use the navigation feature to get directions.
+4. The government released mobile apps, but it was limited to a specific operating system.
+5. Since this information was public, I personally felt that the mobile apps were restricting access to it, despite the benefits
+of features such as GPS tracking.
 6. It's not uncommon for people to use mobile devices with outdated operating systems, limited hardware specifications, or
 even insufficient storage space.
 
-These issues were the reason why I wanted to simplify the maps and put it in the website. A website could be accessed through
-mobile and desktop. Since it was only showing texts and pictures, any browser could support it. However, my only hurdle was
-I couldn't get the latest transit route through API which used in the government's mobile apps. I could only use PDF file and
-extracted information, looked for what was new and changed. At that time, I didn't have a lot of time to do it manually. So
+These issues were the reason why I wanted to simplify the maps and put them on the website. A website could be accessed on
+mobile and desktop. Since it only showed texts and images, any browser could support it. However, my only hurdle was that
+I couldn't get the latest transit route through the API used by the government's mobile apps. I could only use the PDF file,
+extract information from it, look for what was new and changed. At that time, I didn't have a lot of time to do it manually. So
 it ended up as an idea only.
 
-A few months passed, I saw people in LinkedIn started showcasing their craft using LLM. A friend in a group chat mentioned
-me to checkout a website. It was a live tracking [website](https://opentransum.randspace0.com/) of public transportation
-on almost every region, except my city. It showed the map, but was not tracking the bus movement. Weeks after, I stumbled upon
-yet another website. This time, it was specifically focus on public transportation in my city. There were TWO of them,
-klacak.id and tfsurabaya.web.id. Both were live tracking the public transportation movement in an interactive map. Someone
-had already solved the live-tracking problem! People wouldn't have to rely on mobile apps anymore to estimate the bus arrival
-time. Did that solve everything?
+A few months later, I saw people in LinkedIn showcasing their craft using LLMs. A friend in a group chat suggested me to
+checkout a website. It was a live-tracking [website](https://opentransum.randspace0.com/) of public transportation in almost
+every region, except my city. It showed the map, but didn't track bus movements. Weeks later, I stumbled upon
+yet another website. This time, it was specifically focused on public transportation in my city. There were TWO of them,
+klacak.id and tfsurabaya.web.id. Both had a live-tracking feature of the public transportation movements in an interactive map.
+Someone had already solved the live-tracking problem! People would no longer have to rely on mobile apps to estimate
+bus arrival times. Did that solve everything?
 
 ![](/images/failed-attempt-getting-direction-without-a-map/tfsurabaya-web.png "Figure 2. Screenshot of tfsurabaya.web.id")
 
@@ -118,7 +117,7 @@ mall was just across the bus stop. They could just walk, right?
 
 _"Ey yo! Why do we drop here!?"_ that was my impression when I checked the last stop in Google Maps. The building across there
 in Figure 7 was Pakuwon Mall but that street wasn't meant for people to cross the street. A lot of moderate speed traffic
-with no zebra cross and pedestrian overpass. People who never ride a bus before always got tricked to drop here, then faced
+with no zebra cross or pedestrian overpass. People who never ride a bus before always got tricked to drop here, then faced
 with a bigger hurdle to risk their life as the fun awaited before their eyes. Just because Google Maps told them so.
 
 So what did people learn from Google Maps? Let's take a look at the roadmap created by community which based on update from
