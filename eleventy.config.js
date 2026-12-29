@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import EleventyRssPlugin from "@11ty/eleventy-plugin-rss";
 import CleanCSS from "clean-css";
 import markdownIt from "markdown-it";
 
 export default function (eleventyConfig) {
   eleventyConfig.setInputDirectory("src");
+  eleventyConfig.addPlugin(EleventyRssPlugin);
   eleventyConfig.addFilter("cssmin", (code) =>
     new CleanCSS({level: 2}).minify(code).styles);
   eleventyConfig.addPassthroughCopy("src/css/mobile.css");
@@ -40,6 +42,14 @@ export default function (eleventyConfig) {
       )
       .join("");
     return `<ol>${items}</ol>`;
+  });
+
+  // Feed excerpt: the first paragraph of a post as plain text. Used by
+  // the RSS feed so items link out to the full post instead of
+  // duplicating it.
+  eleventyConfig.addFilter("excerpt", (html) => {
+    const match = String(html).match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+    return (match ? match[1] : String(html)).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   });
 
   const md = markdownIt({ html: true, linkify: true, typographer: true });
