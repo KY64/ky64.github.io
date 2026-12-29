@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<h1> Blogs </h1>
+<h1>Blogs<span class="rss-bracket">[</span><a class="font-sans-serif rss-link" href="/feed.xml">RSS</a><span class="rss-bracket">]</span></h1>
 <ul id="blogs" class="no-style">
 {%- for blog in collections.blog | reverse -%}
   <li>

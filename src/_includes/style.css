@@ -94,6 +94,22 @@ nav > ul > li {
   font-weight: bold;
 }
 
+/* RSS link rendered as a superscript marker on the page title, e.g.
+ * Blogs[RSS]. Sized like the header navigation links (12pt) so it reads
+ * as part of the same UI, raised above the title baseline. Only the
+ * RSS letters keep the link color; the surrounding brackets are plain
+ * text in the title color so the link target reads clearly. */
+.rss-link {
+  font-size: 12pt;
+  vertical-align: super;
+  color: var(--link-color);
+}
+
+.rss-bracket {
+  font-size: 12pt;
+  vertical-align: super;
+}
+
 .font-sans-serif {
   font-family: sans-serif;
 }
